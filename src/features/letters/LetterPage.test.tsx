@@ -86,7 +86,7 @@ describe('экран письма', () => {
     expect(screen.queryByRole('link', { name: label('editor.edit') })).toBeNull()
   })
 
-  it('конверт в пути показывает отправителя, но не текст и не время доставки', async () => {
+  it('конверт в пути показывает отправителя и день прилёта, но не текст и не время', async () => {
     singleLetterServer(envelope)
     await renderLetter(envelope.id)
 
@@ -99,7 +99,8 @@ describe('экран письма', () => {
     expect(letter.getByText(label('status.in_transit'))).toBeInTheDocument()
     expect(letter.getByText(label('letter.inTransitHint'))).toBeInTheDocument()
     expect(letter.queryByText('Привет')).toBeNull()
-    expect(letter.queryByText(new RegExp(label('when.deliver')))).toBeNull()
+    const date = letter.getByText(new RegExp(label('when.deliver')))
+    expect(date).toHaveTextContent(formatDate('2026-01-10T00:00', i18n.language))
   })
 
   it('доставленное письмо показывает получателю текст и дату доставки', async () => {

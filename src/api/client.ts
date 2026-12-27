@@ -108,7 +108,11 @@ export class ApiClient {
     options: RequestOptions,
     token: string | null,
   ): Promise<Response> {
-    const headers: Record<string, string> = { Accept: 'application/json' }
+    const headers: Record<string, string> = {
+      Accept: 'application/json',
+      // День прилёта письма сервер считает в поясе устройства: момент он не раскрывает.
+      'X-Time-Zone': Intl.DateTimeFormat().resolvedOptions().timeZone,
+    }
     let body: BodyInit | undefined
 
     if (options.form) {

@@ -45,14 +45,15 @@ async function renderInbox() {
 }
 
 describe('входящие', () => {
-  it('показывает конверт без текста и без времени доставки', async () => {
+  it('показывает конверт без текста, с днём прилёта, но не временем', async () => {
     inboxServer([envelope])
     await renderInbox()
 
     expect(await screen.findByText(sender)).toBeInTheDocument()
     expect(screen.getByText(label('status.in_transit'))).toBeInTheDocument()
-    expect(screen.getByText(label('inbox.onTheWay'))).toBeInTheDocument()
-    expect(screen.queryByText(new RegExp(label('when.deliver')))).toBeNull()
+    const date = screen.getByText(new RegExp(label('when.deliver')))
+    expect(date).toHaveTextContent(formatDate('2026-01-10T00:00', i18n.language))
+    expect(date).not.toHaveTextContent(/\d:\d\d/)
   })
 
   it('показывает доставленное и прочитанное письмо с их датами', async () => {

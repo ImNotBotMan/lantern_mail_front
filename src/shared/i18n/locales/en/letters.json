@@ -1,8 +1,7 @@
 {
   "inbox": {
     "title": "Inbox",
-    "empty": "No letters yet — a delivered letter will appear here on its own",
-    "onTheWay": "on the way to you"
+    "empty": "No letters yet — a delivered letter will appear here on its own"
   },
   "sent": {
     "title": "Sent",
@@ -17,6 +16,7 @@
     "unknownSender": "unknown sender",
     "missing": "No such letter: it may have been deleted or the link is stale",
     "path": "{{from}} → {{to}}",
+    "open": "Unfold the letter",
     "inTransitHint": "The letter is on its way. The recipient will see it only after delivery — a surprise kept.",
     "stamp": "Stamp",
     "stampOf": "Stamp: {{name}}"

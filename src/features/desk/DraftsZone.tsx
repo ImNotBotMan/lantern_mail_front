@@ -7,6 +7,7 @@ import { LinkButton, usePhone } from '../../shared/ui'
 import { lettersPaths } from '../letters/paths'
 import { useSession } from '../session'
 import styles from './desk.module.css'
+import { deskItem } from './deskItem'
 import { ZoneHeader } from './ZoneHeader'
 
 /** Столько записок помещается в ряд; остальные — в отправленных. */
@@ -25,7 +26,7 @@ export function DraftsZone({ letters, now }: { letters: LetterResponse[]; now: n
   }
 
   return (
-    <section aria-labelledby="desk-drafts">
+    <section aria-labelledby="desk-drafts" {...deskItem('drafts')}>
       <ZoneHeader
         id="desk-drafts"
         glyph="✒"

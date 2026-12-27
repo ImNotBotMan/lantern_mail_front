@@ -170,7 +170,7 @@ recipient_city | null, created_at, sealed_at | null, sent_at | null, deliver_at 
 `IncomingLetter`: `{ view, id, status, sender_username | null, body, wrapper, sender_city | null,
 recipient_city | null, delivered_at, read_at | null, stamp_transferred_at | null }`.
 `IncomingLetterPreview`: `{ view, id, status: "in_transit", sender_username | null, wrapper,
-sender_city | null, recipient_city | null }`.
+sender_city | null, recipient_city | null, deliver_on }`.
 
 `sender_city` / `recipient_city` — **снимок** городов на момент отправки: у черновика и
 запечатанного письма их нет, у летящего и доставленного — есть, если оба пользователя выбрали
@@ -178,8 +178,9 @@ sender_city | null, recipient_city | null }`.
 `wrapper`: `{ postcard_id | null, seal_id | null, stamp_id | null }`.
 
 `status` ∈ `draft | sealed | in_transit | delivered | read | cancelled`. Статус вычисляется
-сервером на момент ответа; клиент его не считает. `deliver_at` получателю не отдаётся —
-в конверте нет и не должно быть времени доставки.
+сервером на момент ответа; клиент его не считает. `deliver_at` получателю не отдаётся:
+в конверте только день прилёта `deliver_on` (`YYYY-MM-DD`). День считает сервер в поясе из
+заголовка `X-Time-Zone` (имя IANA, клиент шлёт его с каждым запросом; без него — UTC).
 
 `postcard_id` / `seal_id` — идентификаторы ещё не созданного каталога печатей и открыток:
 сервер их не проверяет, каталога нет. `stamp_id` — марка из каталога, и её сервер проверяет:
@@ -247,7 +248,8 @@ ConversationFeed   { conversation: { id, is_self, peer_username | null, can_writ
 
 - Чат — диалог пары участников (письма принадлежат ему по совпадению пары), поэтому список
   отдаётся целиком, без пагинации. Порядок задаёт сервер: по `last_event_at` новые вперёд,
-  чат «Себе» — в конце. Момент письма в ленте: своё — `sent_at`, чужое — `deliver_at`.
+  чат «Себе» — в конце. В чате «Себе» автор — получатель: письма приходят в формах
+  `incoming_preview` / `incoming`. Момент письма в ленте: своё — `sent_at`, чужое — `deliver_at`.
 - `peer_username` у чата «Себе» — `null`; `can_write: false` после удаления из друзей: история
   читается, писать нельзя.
 - `preview` есть всегда: чат без видимых мне писем в список не попадает. `preview.body`

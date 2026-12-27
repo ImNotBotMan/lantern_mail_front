@@ -20,7 +20,7 @@
     "empty": "Nothing is flying right now.",
     "incoming": "To me",
     "outgoing": "From me",
-    "surprise": "arrival time is a surprise",
+    "day": "arriving {{when}}",
     "landing": "about to land",
     "timer": "~{{left}} · {{when}}"
   },

@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next'
 
 import type { IncomingLetter, IncomingLetterView, LetterResponse } from '../../api'
-import { formatDate } from '../../shared/i18n/formatDate'
+import { dayStart, formatDate } from '../../shared/i18n/formatDate'
 
 export interface LetterDate {
   label: string
@@ -42,16 +42,11 @@ export function sentDateLine(letter: LetterResponse, t: TFunction, language: str
   }
 }
 
-/**
- * Строка «когда» для входящих. У конверта дат нет вообще — в ответе сервера их нет, — поэтому
- * `null`, а не пустая строка.
- */
-export function inboxDateLine(
-  letter: IncomingLetterView,
-  t: TFunction,
-  language: string,
-): string | null {
-  if (letter.view === 'incoming_preview') return null
+/** Строка «когда» для входящих. У конверта это день прилёта: времени в ответе сервера нет. */
+export function inboxDateLine(letter: IncomingLetterView, t: TFunction, language: string): string {
+  if (letter.view === 'incoming_preview') {
+    return line('deliver', dayStart(letter.deliver_on), t, language)
+  }
   if (letter.status === 'read') {
     return line('read', letter.read_at ?? letter.delivered_at, t, language)
   }

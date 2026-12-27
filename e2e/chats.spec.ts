@@ -12,6 +12,7 @@ import {
 } from './helpers'
 
 const FIRST_LETTER = 'Первое письмо: с него начинается наш чат.'
+const SECOND_LINE = 'А это видно, только когда письмо открыли.'
 const REPLY = 'Отвечаю прямо из чата!'
 
 /** Доставку ждём так же, как в сценарии писем: время зависит от настроек бэкенда. */
@@ -27,7 +28,7 @@ test('чат: лента, ответ из композера, конверт у 
   const sender = await createUser(request, newUser(), DEFAULT_CITY_ID)
   const recipient = await createUser(request, newUser(), DEFAULT_CITY_ID + 1)
   await befriend(request, sender, recipient)
-  await sendLetter(request, sender, recipient, FIRST_LETTER)
+  await sendLetter(request, sender, recipient, `${FIRST_LETTER}\n${SECOND_LINE}`)
 
   // 1. Отправитель находит диалог в «Переписках» и видит своё письмо целиком.
   await signIn(page, sender)
@@ -70,7 +71,13 @@ test('чат: лента, ответ из композера, конверт у 
     })
     await expect(recipientPage.getByText(REPLY)).toBeVisible({ timeout: DELIVERY_TIMEOUT_MS })
 
-    // 5. Показ доставленного в ленте — это прочтение: отправитель видит его тоже событием.
+    // 5. До открытия видна только первая строка; открытие — это прочтение, и отправитель
+    // видит его тоже событием.
+    await expect(recipientPage.getByText(SECOND_LINE)).toHaveCount(0)
+    await expect(recipientPage.getByText('Прочитано')).toHaveCount(0)
+    const openLetter = recipientPage.getByRole('button', { name: 'Развернуть лист' })
+    await openLetter.first().click()
+    await expect(recipientPage.getByText(SECOND_LINE)).toBeVisible()
     await expect(recipientPage.getByText('Прочитано').first()).toBeVisible()
     await expect(page.getByText('Прочитано').first()).toBeVisible({ timeout: 30_000 })
   } finally {

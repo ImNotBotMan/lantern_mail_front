@@ -5,6 +5,7 @@ import { CardBody, CardContainer, CardItem } from '@/components/ui/3d-card'
 
 import type { Stamp } from '../../api'
 import { Dialog } from '../../shared/ui'
+import { prefersStillness } from '../../shared/ui/prefersStillness'
 import { StampImage } from './StampCard'
 import { STAMP_IMAGE_ATTRIBUTE } from './stampImageAttribute'
 
@@ -19,10 +20,6 @@ function onto(target: DOMRect, source: DOMRect): string {
   const x = source.left + source.width / 2 - (target.left + target.width / 2)
   const y = source.top + source.height / 2 - (target.top + target.height / 2)
   return `translate(${x}px, ${y}px) scale(${source.width / target.width})`
-}
-
-function prefersStillness(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 }
 
 interface StampCloseUpProps {

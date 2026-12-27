@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 import type { LetterResponse } from '../../api'
 import { formatNearDate } from '../../shared/i18n/formatDate'
-import { LinkButton } from '../../shared/ui'
+import { LinkButton, usePhone } from '../../shared/ui'
 import { lettersPaths } from '../letters/paths'
 import { useSession } from '../session'
 import styles from './desk.module.css'
@@ -15,6 +15,8 @@ const VISIBLE_DRAFTS = 3
 export function DraftsZone({ letters, now }: { letters: LetterResponse[]; now: number }) {
   const { t, i18n } = useTranslation('desk')
   const { user } = useSession()
+  // На телефоне «Написать» всегда под рукой — в нижней панели.
+  const phone = usePhone()
   const hidden = letters.length - VISIBLE_DRAFTS
 
   function recipient({ recipient_username: username }: LetterResponse): string {
@@ -64,10 +66,12 @@ export function DraftsZone({ letters, now }: { letters: LetterResponse[]; now: n
       ) : null}
 
       <div className={styles.draftActions}>
-        <LinkButton to={lettersPaths.newLetter} variant="primary">
-          <span aria-hidden="true">✒</span>
-          {t('letters:sent.new')}
-        </LinkButton>
+        {phone ? null : (
+          <LinkButton to={lettersPaths.newLetter} variant="primary">
+            <span aria-hidden="true">✒</span>
+            {t('letters:sent.new')}
+          </LinkButton>
+        )}
         {hidden > 0 ? (
           <Link to={lettersPaths.sent} className={styles.deskLink}>
             {t('drafts.more', { count: hidden })}

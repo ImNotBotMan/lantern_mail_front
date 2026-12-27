@@ -333,3 +333,96 @@
     gap: var(--space-2);
   }
 }
+
+@media (max-width: 640px) {
+  .letter {
+    display: flow-root;
+  }
+
+  .fullScreen {
+    padding: 0;
+    border: none;
+    background: none;
+  }
+
+  /* Марка в правом верхнем углу, как на конверте; текст начинается под ней. */
+  .letterStamp {
+    float: right;
+    width: 84px;
+    margin: 0 0 var(--space-3) var(--space-3);
+  }
+
+  .body {
+    clear: right;
+  }
+
+  .stampCaption {
+    margin: var(--space-5) 0 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-line);
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    font-style: italic;
+  }
+
+  .stampCaptionName {
+    display: block;
+    color: var(--color-ink);
+    font-size: var(--text-base);
+    font-style: normal;
+  }
+
+  /* Редактор во весь экран: поле растёт до кнопок, кнопки прижаты к низу. */
+  .editor {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .editor h1 {
+    margin-bottom: var(--space-2);
+    font-size: 1.5rem;
+  }
+
+  .editor .hint {
+    display: none;
+  }
+
+  .chip {
+    min-height: 40px;
+  }
+
+  .editorBody,
+  .editorBody > * {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .editorBody textarea {
+    flex: 1;
+    field-sizing: content;
+    resize: none;
+  }
+
+  .editorFooter {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 0 calc(-1 * var(--sheet-pad)) calc(-24px - env(safe-area-inset-bottom));
+    padding: 10px var(--sheet-pad) calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+
+  .editorActions {
+    flex-wrap: nowrap;
+    margin-top: 0;
+  }
+
+  .editorActions > button {
+    flex: 1;
+    padding: 0 8px;
+    letter-spacing: 0.06em;
+  }
+}

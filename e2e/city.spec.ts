@@ -17,7 +17,8 @@ test('без города продукт закрыт, пока город не 
   await expect(page.getByRole('heading', { name: 'Стол', exact: true })).toBeVisible()
 
   // Профиль показывает выбранный город и недельный лимит смены
-  await page.getByRole('link', { name: 'Аккаунт' }).click()
-  await expect(page.getByText('Санкт-Петербург')).toBeVisible()
+  await page.getByRole('link', { name: 'Профиль' }).click()
+  await page.getByRole('link', { name: 'Настройки' }).click()
+  await expect(page.getByText('Санкт-Петербург').first()).toBeVisible()
   await expect(page.getByText(/Город можно изменить с/)).toBeVisible()
 })

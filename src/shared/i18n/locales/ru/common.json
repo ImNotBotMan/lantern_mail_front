@@ -9,15 +9,18 @@
     "desk": "Стол",
     "chats": "Переписки",
     "collection": "Марки",
-    "friends": "Друзья",
-    "account": "Аккаунт"
+    "profile": "Профиль",
+    "write": "Написать",
+    "back": "Назад"
   },
   "actions": {
     "retry": "Повторить",
     "cancel": "Отмена",
     "save": "Сохранить",
     "close": "Закрыть",
-    "refresh": "Обновить"
+    "refresh": "Обновить",
+    "more": "Ещё",
+    "moreAbout": "Ещё: {{subject}}"
   },
   "language": {
     "label": "Язык",

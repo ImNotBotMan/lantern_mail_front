@@ -1,17 +1,11 @@
-import { useTranslation } from 'react-i18next'
+import { FriendsList, IncomingRequests } from '../features/friends'
 
-import { FriendsList, IncomingRequests, OutgoingRequests, UserSearch } from '../features/friends'
-
+/** Вкладка «Друзья»: кто уже рядом и кто зовёт меня. */
 export function FriendsPage() {
-  const { t } = useTranslation('friends')
-
   return (
-    <div>
-      <h1>{t('title')}</h1>
-      <UserSearch />
+    <>
       <FriendsList />
       <IncomingRequests />
-      <OutgoingRequests />
-    </div>
+    </>
   )
 }

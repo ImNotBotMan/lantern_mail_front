@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next'
 
 import { errorMessage } from '../../shared/i18n/apiError'
 import { ErrorState, LinkButton, Spinner } from '../../shared/ui'
+import { profilePaths } from '../friends/paths'
 import styles from './letters.module.css'
-import { lettersPaths } from './paths'
 import { useRecipients } from './useRecipients'
 
 interface RecipientSelectProps {
@@ -32,7 +32,7 @@ export function RecipientSelect({ value, onChange, disabled }: RecipientSelectPr
       {!isPending && !isError && options.length === 0 ? (
         <div className={styles.noRecipients}>
           <p>{t('editor.noFriends')}</p>
-          <LinkButton to={lettersPaths.friends}>{t('editor.goToFriends')}</LinkButton>
+          <LinkButton to={profilePaths.search}>{t('editor.goToFriends')}</LinkButton>
         </div>
       ) : null}
 

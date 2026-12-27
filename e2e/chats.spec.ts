@@ -6,6 +6,7 @@ import {
   DEFAULT_CITY_ID,
   newContext,
   newUser,
+  sealWithoutStamp,
   sendLetter,
   signIn,
 } from './helpers'
@@ -37,11 +38,18 @@ test('чат: лента, ответ из композера, конверт у 
   await expect(page.getByRole('heading', { name: recipient.username })).toBeVisible()
   await expect(page.getByText(FIRST_LETTER)).toBeVisible()
 
-  // 2. Ответ из композера: письмо запечатывается и уходит одной кнопкой, лента обновляется.
+  // 2. Ответ из композера: письмо запечатывается и ждёт над полем, отправка — с подтверждением.
   await page.getByRole('textbox', { name: 'Новое письмо' }).fill(REPLY)
-  await page.getByRole('button', { name: 'Отправить' }).click()
-  await expect(page.getByText(REPLY)).toBeVisible()
+  await sealWithoutStamp(page)
+  const sealed = page.getByRole('region', { name: 'Запечатано, ждёт отправки' })
+  await expect(sealed.getByText(REPLY)).toBeVisible()
   await expect(page.getByRole('textbox', { name: 'Новое письмо' })).toHaveValue('')
+
+  await sealed.getByRole('button', { name: 'Отправить' }).click()
+  await expect(sealed.getByText(/Письмо уйдёт к получателю/)).toBeVisible()
+  await sealed.getByRole('button', { name: 'Отправить' }).click()
+  await expect(sealed).toHaveCount(0)
+  await expect(page.getByText(REPLY)).toBeVisible()
 
   const context = await newContext(browser)
   const recipientPage = await context.newPage()

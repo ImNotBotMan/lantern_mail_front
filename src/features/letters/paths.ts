@@ -5,5 +5,4 @@ export const lettersPaths = {
   newLetter: '/letters/new',
   letter: (id: string) => `/letters/${id}`,
   editLetter: (id: string) => `/letters/${id}/edit`,
-  friends: '/friends',
 } as const

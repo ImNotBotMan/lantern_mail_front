@@ -1,11 +1,14 @@
 import { useTranslation } from 'react-i18next'
 
-import { SUPPORTED_LANGUAGES, persistLanguage } from '../../shared/i18n'
-import type { Language } from '../../shared/i18n'
+import { SUPPORTED_LANGUAGES, persistLanguage } from '../i18n'
+import type { Language } from '../i18n'
 import styles from './LanguageSwitch.module.css'
 
-/** Доступен и до входа, и в шапке приложения (docs/specs/module-front-i18n-ui.md). */
-export function LanguageSwitch() {
+/**
+ * Доступен до входа и в шапке приложения, а на телефоне — в настройках профиля
+ * (docs/specs/module-i18n-ui.md). `onPaper` — цвета бумаги вместо цветов стола.
+ */
+export function LanguageSwitch({ onPaper = false }: { onPaper?: boolean }) {
   const { t, i18n } = useTranslation()
 
   function change(language: Language) {
@@ -15,7 +18,7 @@ export function LanguageSwitch() {
 
   return (
     <select
-      className={styles.select}
+      className={onPaper ? `${styles.select} ${styles.onPaper}` : styles.select}
       aria-label={t('language.label')}
       value={i18n.language}
       onChange={(event) => change(event.target.value as Language)}

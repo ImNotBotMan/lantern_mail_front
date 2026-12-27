@@ -5,7 +5,7 @@ import { useBlocker, useNavigate } from 'react-router-dom'
 
 import { ApiError } from '../../api'
 import { errorMessage } from '../../shared/i18n/apiError'
-import { Button, LinkButton, Spinner, Textarea } from '../../shared/ui'
+import { Button, LinkButton, MoreMenu, Spinner, Textarea, usePhone } from '../../shared/ui'
 import { Envelope } from './Envelope'
 import { LetterActions } from './LetterActions'
 import { LetterView } from './LetterView'
@@ -36,6 +36,7 @@ interface LetterEditorProps {
 export function LetterEditor({ letterId }: LetterEditorProps) {
   const { t } = useTranslation('letters')
   const navigate = useNavigate()
+  const phone = usePhone()
   const create = useCreateLetter()
   const update = useUpdateLetter()
   const seal = useSealLetter()
@@ -194,65 +195,77 @@ export function LetterEditor({ letterId }: LetterEditorProps) {
 
         <RecipientSelect value={recipient} onChange={setRecipient} disabled={busy} />
 
-        <Textarea
-          label={t('editor.body')}
-          value={body}
-          rows={12}
-          maxLength={BODY_MAX_LENGTH}
-          placeholder={t('editor.bodyPlaceholder')}
-          disabled={busy}
-          onChange={(event) => setBody(event.target.value)}
-        />
-
-        {failure ? (
-          <p className={styles.error} role="alert">
-            {errorMessage(failure)}
-          </p>
-        ) : null}
-
-        <div className={styles.editorActions}>
-          <Button type="submit" disabled={!dirty || busy}>
-            {t('editor.save')}
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => setSealing(true)}
-            disabled={recipient === '' || body.trim() === '' || busy}
-          >
-            {t('editor.seal')}
-          </Button>
-          {saved ? (
-            <Button variant="danger" onClick={() => setConfirmDelete(true)} disabled={busy}>
-              {t('editor.delete')}
-            </Button>
-          ) : null}
+        <div className={styles.editorBody}>
+          <Textarea
+            label={t('editor.body')}
+            value={body}
+            rows={12}
+            maxLength={BODY_MAX_LENGTH}
+            placeholder={t('editor.bodyPlaceholder')}
+            disabled={busy}
+            onChange={(event) => setBody(event.target.value)}
+          />
         </div>
 
-        {confirmDelete ? (
-          <div className={styles.unsaved}>
-            <p>{t('editor.deleteConfirm')}</p>
-            <div className={styles.confirmActions}>
-              <Button variant="danger" onClick={() => void deleteLetter()} disabled={busy}>
-                {t('editor.deleteConfirmYes')}
-              </Button>
-              <Button variant="secondary" onClick={() => setConfirmDelete(false)} disabled={busy}>
-                {t('common:actions.cancel')}
-              </Button>
-            </div>
-          </div>
-        ) : null}
+        {/* На телефоне прижато к низу: вопросы и ошибки видны вместе с кнопками. */}
+        <div className={styles.editorFooter}>
+          {failure ? (
+            <p className={styles.error} role="alert">
+              {errorMessage(failure)}
+            </p>
+          ) : null}
 
-        {blocked ? (
-          <div className={styles.unsaved}>
-            <p>{t('editor.unsaved')}</p>
-            <div className={styles.confirmActions}>
-              <Button onClick={() => blocked.proceed()}>{t('editor.unsavedLeave')}</Button>
-              <Button variant="secondary" onClick={() => blocked.reset()}>
-                {t('editor.unsavedStay')}
+          <div className={styles.editorActions}>
+            <Button type="submit" disabled={!dirty || busy}>
+              {t('editor.save')}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => setSealing(true)}
+              disabled={recipient === '' || body.trim() === '' || busy}
+            >
+              {t('editor.seal')}
+            </Button>
+            {saved && phone ? (
+              <MoreMenu
+                side="top"
+                disabled={busy}
+                items={[{ label: t('editor.delete'), onSelect: () => setConfirmDelete(true) }]}
+              />
+            ) : null}
+            {saved && !phone ? (
+              <Button variant="danger" onClick={() => setConfirmDelete(true)} disabled={busy}>
+                {t('editor.delete')}
               </Button>
-            </div>
+            ) : null}
           </div>
-        ) : null}
+
+          {confirmDelete ? (
+            <div className={styles.unsaved}>
+              <p>{t('editor.deleteConfirm')}</p>
+              <div className={styles.confirmActions}>
+                <Button variant="danger" onClick={() => void deleteLetter()} disabled={busy}>
+                  {t('editor.deleteConfirmYes')}
+                </Button>
+                <Button variant="secondary" onClick={() => setConfirmDelete(false)} disabled={busy}>
+                  {t('common:actions.cancel')}
+                </Button>
+              </div>
+            </div>
+          ) : null}
+
+          {blocked ? (
+            <div className={styles.unsaved}>
+              <p>{t('editor.unsaved')}</p>
+              <div className={styles.confirmActions}>
+                <Button onClick={() => blocked.proceed()}>{t('editor.unsavedLeave')}</Button>
+                <Button variant="secondary" onClick={() => blocked.reset()}>
+                  {t('editor.unsavedStay')}
+                </Button>
+              </div>
+            </div>
+          ) : null}
+        </div>
       </form>
 
       {sealing ? <SealLetterDialog onSeal={sealAndOpen} onClose={() => setSealing(false)} /> : null}

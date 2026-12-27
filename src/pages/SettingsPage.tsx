@@ -7,8 +7,8 @@ import { CityPicker, cityName } from '../features/city'
 import { useSession } from '../features/session'
 import { errorMessage } from '../shared/i18n/apiError'
 import { formatDate } from '../shared/i18n/formatDate'
-import { Button } from '../shared/ui'
-import styles from './AccountPage.module.css'
+import { Button, LanguageSwitch, usePhone } from '../shared/ui'
+import styles from './SettingsPage.module.css'
 
 /** Лимит смены города — 7 дней с последней смены, а не календарная неделя. */
 const CITY_CHANGE_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000
@@ -19,9 +19,11 @@ function cityChangeDate(cityChangedAt: string | null): Date | null {
   return new Date(new Date(cityChangedAt).getTime() + CITY_CHANGE_COOLDOWN_MS)
 }
 
-export function AccountPage() {
+/** Вкладка «Настройки» профиля: город, язык на телефоне и выход. */
+export function SettingsPage() {
   const { t, i18n } = useTranslation(['auth', 'city', 'common'])
   const { user, logout, logoutAll, updateUser } = useSession()
+  const phone = usePhone()
 
   const [confirmingLogoutAll, setConfirmingLogoutAll] = useState(false)
   const [pending, setPending] = useState(false)
@@ -36,7 +38,6 @@ export function AccountPage() {
 
   if (!user) return null
 
-  const createdAt = formatDate(user.created_at, i18n.language)
   const changeFrom = cityChangeDate(user.city_changed_at)
 
   async function handleLogout() {
@@ -79,17 +80,11 @@ export function AccountPage() {
   }
 
   return (
-    <section>
-      <h1>{t('account.title')}</h1>
-      <dl className={styles.facts}>
-        <dt>{t('account.username')}</dt>
-        <dd>{user.username ?? user.id}</dd>
-        <dt>{t('account.createdAt')}</dt>
-        <dd>{createdAt}</dd>
-      </dl>
+    <section className={styles.settings}>
+      <h2>{t('account.title')}</h2>
 
       <section className={styles.citySection}>
-        <h2 className={styles.sectionTitle}>{t('city:current')}</h2>
+        <h3 className={styles.sectionTitle}>{t('city:current')}</h3>
         <p className={styles.cityName}>
           {user.city ? cityName(user.city, i18n.language) : t('city:none')}
         </p>
@@ -130,6 +125,14 @@ export function AccountPage() {
           </p>
         )}
       </section>
+
+      {/* На компьютере язык — в шапке; на телефоне ей не хватает места. */}
+      {phone ? (
+        <section className={styles.citySection}>
+          <h3 className={styles.sectionTitle}>{t('common:language.label')}</h3>
+          <LanguageSwitch onPaper />
+        </section>
+      ) : null}
 
       {error ? (
         <p className={styles.alert} role="alert">

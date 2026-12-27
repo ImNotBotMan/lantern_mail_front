@@ -173,7 +173,7 @@ describe('редактор письма', () => {
     await renderNewLetter()
     await userEvent.type(bodyField(), 'Привет')
 
-    const friendsLink = screen.getByRole('link', { name: t('nav.friends', 'common') })
+    const friendsLink = screen.getByRole('link', { name: t('nav.profile', 'common') })
     await userEvent.click(friendsLink)
 
     expect(await screen.findByText(label('editor.unsaved'))).toBeInTheDocument()
@@ -184,6 +184,8 @@ describe('редактор письма', () => {
     await userEvent.click(friendsLink)
     await userEvent.click(await screen.findByRole('button', { name: label('editor.unsavedLeave') }))
 
-    expect(await screen.findByRole('heading', { name: t('title', 'friends') })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: t('list.title', 'friends') }),
+    ).toBeInTheDocument()
   })
 })

@@ -76,7 +76,7 @@ function requestsServer(
   return state
 }
 
-/** Секция по заголовку: на странице три списка, запросы скоупим по своему. */
+/** Секция по заголовку: на вкладке несколько списков, запросы скоупим по своему. */
 async function section(title: string) {
   const heading = await screen.findByRole('heading', { name: title })
   const node = heading.closest('section')
@@ -86,8 +86,13 @@ async function section(title: string) {
 
 async function renderFriends() {
   await signInForTest()
-  renderAt('/friends')
-  await screen.findByRole('heading', { name: t('list.title', 'friends') })
+  renderAt('/profile')
+}
+
+/** Мои заявки — на вкладке поиска: рядом с тем, откуда их отправляют. */
+async function renderSearchTab() {
+  await signInForTest()
+  renderAt('/profile/search')
 }
 
 describe('заявки ко мне', () => {
@@ -163,7 +168,7 @@ describe('заявки ко мне', () => {
 describe('мои заявки', () => {
   it('показывает получателя и отзывает заявку', async () => {
     const state = requestsServer([], [outgoing])
-    await renderFriends()
+    await renderSearchTab()
     const list = await section(t('requests.outgoing', 'friends'))
 
     expect(await list.findByText('anna')).toBeInTheDocument()
@@ -176,7 +181,7 @@ describe('мои заявки', () => {
 
   it('пусто — отдельный текст', async () => {
     requestsServer([], [])
-    await renderFriends()
+    await renderSearchTab()
     const list = await section(t('requests.outgoing', 'friends'))
 
     expect(await list.findByText(t('requests.outgoingEmpty', 'friends'))).toBeInTheDocument()

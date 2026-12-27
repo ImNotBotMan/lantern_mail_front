@@ -48,10 +48,10 @@ function friendsServer(initial: Friend[], outcome: DeleteOutcome = 'ok') {
 
 async function renderFriends() {
   await signInForTest()
-  renderAt('/friends')
+  renderAt('/profile')
   await screen.findByRole('heading', { name: t('list.title', 'friends') })
 
-  // На странице три секции (друзья, заявки ко мне, мои заявки) — запросы скоупим по своей.
+  // На вкладке две секции (друзья и заявки ко мне) — запросы скоупим по своей.
   const heading = screen.getByRole('heading', { name: t('list.title', 'friends') })
   const section = heading.closest('section')
   if (!section) throw new Error('секция списка друзей не найдена')

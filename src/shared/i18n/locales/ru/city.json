@@ -3,7 +3,7 @@
   "label": "Город",
   "hint": "Город нужен, чтобы рассчитать путь письма. Сменить его можно не чаще раза в неделю.",
   "countryHint": "Сначала выберите страну, затем город внутри неё.",
-  "citiesCount_one": "{{count}} ��ород",
+  "citiesCount_one": "{{count}} город",
   "citiesCount_few": "{{count}} города",
   "citiesCount_many": "{{count}} городов",
   "citiesCount_other": "{{count}} города",

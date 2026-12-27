@@ -5,13 +5,14 @@ import { ApiError } from '../../api/errors'
 import type { Friend } from '../../api/types'
 import { errorMessage } from '../../shared/i18n/apiError'
 import { formatDate } from '../../shared/i18n/formatDate'
-import { Button } from '../../shared/ui'
+import { Button, MoreMenu, usePhone } from '../../shared/ui'
 import styles from './FriendsList.module.css'
 import { useUnfriend } from './useUnfriend'
 
 export function FriendRow({ friend }: { friend: Friend }) {
   const { t, i18n } = useTranslation('friends')
   const unfriend = useUnfriend()
+  const phone = usePhone()
 
   const [confirming, setConfirming] = useState(false)
   const [error, setError] = useState<unknown>(null)
@@ -27,7 +28,7 @@ export function FriendRow({ friend }: { friend: Friend }) {
   }
 
   return (
-    <li className={styles.row}>
+    <li className={phone && !confirming ? `${styles.row} ${styles.rowInline}` : styles.row}>
       <div className={styles.rowMain}>
         <div className={styles.person}>
           <span className={styles.username}>{friend.username}</span>
@@ -60,6 +61,11 @@ export function FriendRow({ friend }: { friend: Friend }) {
             </Button>
           </div>
         </div>
+      ) : phone ? (
+        <MoreMenu
+          subject={friend.username}
+          items={[{ label: t('list.unfriend'), onSelect: () => setConfirming(true) }]}
+        />
       ) : (
         <Button variant="danger" onClick={() => setConfirming(true)}>
           {t('list.unfriend')}

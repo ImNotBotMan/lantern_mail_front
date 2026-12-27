@@ -86,7 +86,8 @@ src/
    по `module-backend-contract`; экраны не разбирают JSON вручную и не объявляют свои формы.
 6. **Ни одной строки в разметке.** Все тексты — из словарей `module-front-i18n-ui`.
 7. **URL — состояние экрана.** Списки, письма, диалоги и коллекция адресуемы: `/` (стол),
-   `/inbox`, `/sent`, `/letters/:id`, `/chats`, `/chats/:id`, `/friends`, `/collection`, `/account`,
+   `/inbox`, `/sent`, `/letters/:id`, `/chats`, `/chats/:id`, `/collection`,
+   `/profile`, `/profile/search`, `/profile/settings`,
    `/login`, `/register`, `/forgot-password`.
 
 ## Решения

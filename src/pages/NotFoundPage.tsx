@@ -6,7 +6,7 @@ export function NotFoundPage() {
   return (
     <section>
       <h1>{t('not_found', { ns: 'errors' })}</h1>
-      <Link to="/inbox">{t('nav.inbox')}</Link>
+      <Link to="/">{t('nav.desk')}</Link>
     </section>
   )
 }

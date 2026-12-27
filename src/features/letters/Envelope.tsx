@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import type { IncomingLetterPreview } from '../../api'
+import { WaxSeal } from '../../shared/ui'
 import { CityPath } from './CityPath'
 import styles from './letters.module.css'
 import { StatusBadge } from './StatusBadge'
@@ -14,7 +15,7 @@ export function Envelope({ letter }: { letter: IncomingLetterPreview }) {
 
   return (
     <article className={styles.envelope}>
-      <span className={styles.waxSeal} aria-hidden="true" />
+      <WaxSeal />
       <span className={styles.party}>
         {t('letter.from', { username: letter.sender_username ?? t('letter.unknownSender') })}
       </span>

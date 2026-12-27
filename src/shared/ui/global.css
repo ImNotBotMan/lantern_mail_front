@@ -14,19 +14,45 @@
   box-sizing: border-box;
 }
 
+html {
+  background-color: var(--color-desk);
+}
+
 body {
   margin: 0;
-  background: var(--color-bg);
-  color: var(--color-ink);
+  min-height: 100vh;
+  /* Бумаги на столе наклонены: их углы не должны давать горизонтальную прокрутку. */
+  overflow-x: clip;
+  background-color: var(--color-desk);
+  background-image: radial-gradient(
+    ellipse 85% 55% at 50% 0%,
+    var(--color-desk-top) 0%,
+    var(--color-desk) 62%,
+    var(--color-desk-deep) 100%
+  );
+  color: var(--color-on-desk);
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Тонкий шум поверхности стола. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-ui);
+  font-family: var(--font-display);
+  font-weight: 700;
   line-height: 1.2;
   margin: 0 0 var(--space-3);
 }
@@ -43,7 +69,8 @@ a {
   color: var(--color-accent);
 }
 
+/* Цвет фокуса задаёт слой: золото на столе, сургуч на бумаге (`--focus` у листа и диалога). */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--focus, var(--color-gold-light));
   outline-offset: 2px;
 }

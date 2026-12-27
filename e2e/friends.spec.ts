@@ -11,7 +11,7 @@ test('список друзей показывает друга и удаляе�
   await befriend(request, me, friend)
 
   await signIn(page, me)
-  await expect(page.getByRole('heading', { name: 'Входящие' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Стол', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Друзья' }).click()
 
   await expect(page.getByText(friend.username)).toBeVisible()

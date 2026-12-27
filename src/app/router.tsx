@@ -1,4 +1,3 @@
-import { Navigate } from 'react-router-dom'
 import type { RouteObject } from 'react-router-dom'
 
 import { AppLayout } from './layout/AppLayout'
@@ -9,6 +8,7 @@ import { ChatPage } from '../pages/ChatPage'
 import { ChatsPage } from '../pages/ChatsPage'
 import { CityPage } from '../pages/CityPage'
 import { CollectionPage } from '../pages/CollectionPage'
+import { DeskPage } from '../pages/DeskPage'
 import { FriendsPage } from '../pages/FriendsPage'
 import { InboxPage } from '../pages/InboxPage'
 import { LetterEditorPage } from '../pages/LetterEditorPage'
@@ -44,7 +44,7 @@ export const routes: RouteObject[] = [
           {
             element: <AppLayout />,
             children: [
-              { index: true, element: <Navigate to="/inbox" replace /> },
+              { index: true, element: <DeskPage /> },
               { path: 'inbox', element: <InboxPage /> },
               { path: 'sent', element: <SentPage /> },
               { path: 'chats', element: <ChatsPage /> },

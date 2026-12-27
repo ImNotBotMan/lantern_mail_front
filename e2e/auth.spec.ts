@@ -39,7 +39,7 @@ test('регистрация показывает подтверждение п�
   await page.getByRole('button', { name: 'Войти', exact: true }).click()
 
   await chooseCity(page, 'Санкт-Петербург')
-  await expect(page.getByRole('heading', { name: 'Входящие' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Стол', exact: true })).toBeVisible()
 
   await page.getByRole('link', { name: 'Аккаунт' }).click()
   await expect(page.getByText(user.username)).toBeVisible()
@@ -60,7 +60,7 @@ test('неверный пароль показывается под полем',
 test('выход закрывает сессию и после перезагрузки', async ({ page, request }) => {
   const user = await createUser(request)
   await signIn(page, user)
-  await expect(page.getByRole('heading', { name: 'Входящие' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Стол', exact: true })).toBeVisible()
 
   await page.getByRole('link', { name: 'Аккаунт' }).click()
   await page.getByRole('button', { name: 'Выйти', exact: true }).click()

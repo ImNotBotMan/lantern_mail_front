@@ -74,11 +74,6 @@
 }
 
 /* Заглушка вместо картинки марки: размер задаёт карточка (Tailwind), здесь — только вид. */
-.image {
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-}
-
 .placeholder {
   border: 1px dashed var(--color-ink-muted);
   background: linear-gradient(

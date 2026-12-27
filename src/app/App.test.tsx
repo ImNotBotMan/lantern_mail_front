@@ -9,11 +9,11 @@ import { renderAt } from '../test/render'
 import { signInForTest, signOutForTest } from '../test/session'
 
 describe('маршруты', () => {
-  it('корень ведёт во входящие', async () => {
+  it('корень открывает стол', async () => {
     await signInForTest()
     renderAt('/')
     expect(
-      await screen.findByRole('heading', { name: i18n.t('inbox.title', { ns: 'letters' }) }),
+      await screen.findByRole('heading', { name: i18n.t('title', { ns: 'desk' }) }),
     ).toBeInTheDocument()
   })
 

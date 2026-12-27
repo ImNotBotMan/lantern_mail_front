@@ -153,7 +153,7 @@ export async function signIn(page: Page, user: E2EUser): Promise<void> {
   await page.getByLabel('Email').fill(user.email)
   await page.getByLabel('Пароль').fill(user.password)
   await page.getByRole('button', { name: 'Войти', exact: true }).click()
-  // Ждём, пока приложение действительно открылось: после входа с городом это входящие,
+  // Ждём, пока приложение действительно открылось: после входа с городом это стол,
   // без города — шаг выбора. Иначе следующий шаг сценария угонится за навигацией.
-  await expect(page.getByRole('heading', { name: /Входящие|Выберите город/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Стол$|Выберите город/ })).toBeVisible()
 }

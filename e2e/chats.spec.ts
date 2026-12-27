@@ -28,10 +28,10 @@ test('чат: лента, ответ из композера, конверт у 
   await befriend(request, sender, recipient)
   await sendLetter(request, sender, recipient, FIRST_LETTER)
 
-  // 1. Отправитель находит диалог в «Чатах» и видит своё письмо целиком.
+  // 1. Отправитель находит диалог в «Переписках» и видит своё письмо целиком.
   await signIn(page, sender)
-  await page.getByRole('link', { name: 'Чаты' }).click()
-  await expect(page.getByRole('heading', { name: 'Чаты' })).toBeVisible()
+  await page.getByRole('link', { name: 'Переписки' }).click()
+  await expect(page.getByRole('heading', { name: 'Переписки' })).toBeVisible()
   await page.getByRole('link', { name: recipient.username }).click()
 
   await expect(page.getByRole('heading', { name: recipient.username })).toBeVisible()
@@ -48,7 +48,7 @@ test('чат: лента, ответ из композера, конверт у 
   try {
     // 3. Собеседник видит диалог, но летящие письма — только конвертами, без текста.
     await signIn(recipientPage, recipient)
-    await recipientPage.getByRole('link', { name: 'Чаты' }).click()
+    await recipientPage.getByRole('link', { name: 'Переписки' }).click()
     await recipientPage.getByRole('link', { name: sender.username }).click()
 
     await expect(recipientPage.getByRole('heading', { name: sender.username })).toBeVisible()

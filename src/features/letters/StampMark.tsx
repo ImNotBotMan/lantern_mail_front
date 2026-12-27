@@ -1,18 +1,18 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { IncomingLetter, LetterResponse } from '../../api'
-import { Dialog } from '../../shared/ui'
 import styles from './letters.module.css'
 import { StampCard } from './StampCard'
+import { StampCloseUp } from './StampCloseUp'
 import { stampName } from './stampName'
 import { useStamps } from './useStamps'
 
 type StampedLetter = LetterResponse | IncomingLetter
 
 /**
- * Марка, приложенная к письму: полная 3D-карточка в углу статьи, нажатие открывает ту же
- * карточку крупным планом поверх затемнения — без заголовков и кнопок (Esc или клик мимо).
+ * Марка, приложенная к письму: полная 3D-карточка в углу статьи, нажатие открывает одну
+ * её картинку почти во весь экран поверх затемнения — без подписей и кнопок (Esc или клик мимо).
  * Видят её оба, но по-разному: отправитель всегда (это его письмо и его марка), получатель —
  * только после доставки, поэтому конверт в пути (`Envelope`) компонент не ставит, хотя id
  * в его ответе есть.
@@ -26,6 +26,7 @@ export function StampMark({ letter }: { letter: StampedLetter }) {
   const { t, i18n } = useTranslation('letters')
   const stamps = useStamps()
   const [open, setOpen] = useState(false)
+  const markRef = useRef<HTMLButtonElement>(null)
 
   const stampId = letter.wrapper.stamp_id
   const stamp = stamps.data?.find((item) => item.id === stampId)
@@ -37,12 +38,13 @@ export function StampMark({ letter }: { letter: StampedLetter }) {
       <span className={styles.letterStamp}>
         {stamp ? (
           <button
+            ref={markRef}
             type="button"
             className={styles.stampOpen}
             aria-label={t('letter.stampOf', { name: stampName(stamp, i18n.language) })}
             onClick={() => setOpen(true)}
           >
-            <StampCard stamp={stamp} language={i18n.language} />
+            <StampCard affixed stamp={stamp} language={i18n.language} />
           </button>
         ) : (
           <span
@@ -54,9 +56,12 @@ export function StampMark({ letter }: { letter: StampedLetter }) {
       </span>
 
       {open && stamp ? (
-        <Dialog plain title={stampName(stamp, i18n.language)} onClose={() => setOpen(false)}>
-          <StampCard stamp={stamp} language={i18n.language} />
-        </Dialog>
+        <StampCloseUp
+          stamp={stamp}
+          title={stampName(stamp, i18n.language)}
+          origin={markRef}
+          onClose={() => setOpen(false)}
+        />
       ) : null}
     </>
   )

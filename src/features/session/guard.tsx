@@ -56,6 +56,6 @@ export function GuestOnly() {
   const { status, error } = useSession()
 
   if (status === 'loading') return <SessionCheck error={error} />
-  if (status === 'authenticated') return <Navigate to="/inbox" replace />
+  if (status === 'authenticated') return <Navigate to="/" replace />
   return <Outlet />
 }

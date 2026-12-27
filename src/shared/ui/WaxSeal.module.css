@@ -1,0 +1,28 @@
+.seal {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 32%,
+    var(--color-wax-highlight) 0%,
+    var(--color-wax) 58%,
+    var(--color-wax-dark) 100%
+  );
+  box-shadow:
+    0 2px 5px rgb(44 36 32 / 35%),
+    inset 0 1px 2px rgb(255 255 255 / 25%);
+  color: rgb(243 234 216 / 72%);
+  font-size: 11px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.small {
+  width: 18px;
+  height: 18px;
+  font-size: 9px;
+}

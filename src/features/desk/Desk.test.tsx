@@ -118,7 +118,7 @@ describe('стол', () => {
     expect(await screen.findByText(label('arrived.quietFlying', { count: 1 }))).toBeInTheDocument()
   })
 
-  it('пустой стол зовёт написать себе, а поиск открывает «Друзей» с именем', async () => {
+  it('пустой стол зовёт написать себе, а поиск открывает поиск друзей с именем', async () => {
     deskServer([], [])
     server.use(http.get('*/api/friends', () => HttpResponse.json([])))
     const router = await renderDesk()
@@ -130,7 +130,7 @@ describe('стол', () => {
 
     await userEvent.type(await screen.findByRole('searchbox'), '@anna{Enter}')
 
-    await waitFor(() => expect(router.state.location.pathname).toBe('/friends'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/profile/search'))
     expect(router.state.location.search).toBe('')
     expect(await screen.findByDisplayValue('anna')).toBeInTheDocument()
   })

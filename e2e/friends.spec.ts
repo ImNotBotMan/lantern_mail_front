@@ -12,7 +12,7 @@ test('список друзей показывает друга и удаляе�
 
   await signIn(page, me)
   await expect(page.getByRole('heading', { name: 'Стол', exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Друзья' }).click()
+  await page.getByRole('link', { name: 'Профиль' }).click()
 
   await expect(page.getByText(friend.username)).toBeVisible()
   await expect(page.getByText(/друзья с/)).toBeVisible()
@@ -36,7 +36,7 @@ test('у нового пользователя список друзей пус�
   const me = await createUser(request)
   await signIn(page, me)
 
-  await page.getByRole('link', { name: 'Друзья' }).click()
+  await page.getByRole('link', { name: 'Профиль' }).click()
 
   await expect(page.getByText('Пока ни одного друга')).toBeVisible()
   await expect(page.getByRole('alert')).toHaveCount(0)

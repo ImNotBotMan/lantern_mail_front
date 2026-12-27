@@ -753,6 +753,28 @@
   }
 }
 
+@media (max-width: 640px) {
+  .grid {
+    gap: 28px;
+  }
+
+  /* Летящие — списком: в ленте вбок было видно только первое. */
+  .flyingList {
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 0;
+    overflow-x: visible;
+  }
+
+  .flyingItem {
+    flex: none;
+  }
+
+  .drafts {
+    margin-bottom: 0;
+  }
+}
+
 @media (max-width: 480px) {
   .postmark {
     display: none;

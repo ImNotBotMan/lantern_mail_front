@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 import { createUser, newContext, signIn } from './helpers'
 
-/** Секция экрана по заголовку: на странице три списка, запросы скоупим по своему. */
+/** Секция экрана по заголовку: на вкладке несколько списков, запросы скоупим по своему. */
 function section(page: Page, title: string) {
   return page.locator('section').filter({ has: page.getByRole('heading', { name: title }) })
 }
@@ -16,9 +16,10 @@ test('поиск находит пользователя, дружба скла�
   const other = await createUser(request)
 
   await signIn(page, me)
-  await page.getByRole('link', { name: 'Друзья' }).click()
+  await page.getByRole('link', { name: 'Профиль' }).click()
+  await page.getByRole('link', { name: 'Поиск' }).click()
 
-  const search = section(page, 'Найти по имени')
+  const search = section(page, 'Поиск друзей')
   await search.getByLabel('Найти по имени').fill(other.username)
 
   const row = search.locator('li').filter({ hasText: other.username })
@@ -34,7 +35,7 @@ test('поиск находит пользователя, дружба скла�
   const otherPage = await context.newPage()
   try {
     await signIn(otherPage, other)
-    await otherPage.getByRole('link', { name: 'Друзья' }).click()
+    await otherPage.getByRole('link', { name: 'Профиль' }).click()
 
     const incoming = section(otherPage, 'Заявки ко мне')
     await expect(incoming.getByText(me.username)).toBeVisible()
@@ -47,12 +48,14 @@ test('поиск находит пользователя, дружба скла�
   }
 
   // У первого пользователя дружба появляется после обновления экрана.
+  await page.getByRole('link', { name: 'Друзья' }).click()
   await page.reload()
   const meFriends = section(page, 'Мои друзья')
   await expect(meFriends.getByText(other.username)).toBeVisible()
 
   // Поиск теперь показывает связь «друзья» с её действием.
-  const meSearch = section(page, 'Найти по имени')
+  await page.getByRole('link', { name: 'Поиск' }).click()
+  const meSearch = section(page, 'Поиск друзей')
   await meSearch.getByLabel('Найти по имени').fill(other.username)
   const meRow = meSearch.locator('li').filter({ hasText: other.username })
   await expect(meRow.getByRole('button', { name: 'Удалить из друзей' })).toBeVisible()
@@ -63,9 +66,10 @@ test('свою заявку можно отозвать из поиска', asyn
   const other = await createUser(request)
 
   await signIn(page, me)
-  await page.getByRole('link', { name: 'Друзья' }).click()
+  await page.getByRole('link', { name: 'Профиль' }).click()
+  await page.getByRole('link', { name: 'Поиск' }).click()
 
-  const search = section(page, 'Найти по имени')
+  const search = section(page, 'Поиск друзей')
   await search.getByLabel('Найти по имени').fill(other.username)
 
   const row = search.locator('li').filter({ hasText: other.username })

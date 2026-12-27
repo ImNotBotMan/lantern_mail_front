@@ -1,12 +1,19 @@
 {
-  "title": "Friends",
+  "profile": {
+    "label": "Profile tabs",
+    "since": "with us since {{date}}",
+    "friends": "Friends",
+    "search": "Search",
+    "settings": "Settings"
+  },
   "list": {
     "title": "My friends",
     "since": "friends since {{date}}",
     "empty": "No friends yet",
     "unfriend": "Remove friend",
     "unfriendConfirm": "Letters from the two of you still in transit will be cancelled. Remove {{username}} from friends?",
-    "unfriendConfirmYes": "Remove"
+    "unfriendConfirmYes": "Remove",
+    "find": "Find a friend"
   },
   "requests": {
     "incoming": "Requests to me",
@@ -19,6 +26,7 @@
     "when": "{{date}}"
   },
   "search": {
+    "title": "Find friends",
     "label": "Find by username",
     "hint": "At least 3 characters",
     "invalid": "Check the username: latin letters, digits and underscore only",

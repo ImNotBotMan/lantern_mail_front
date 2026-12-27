@@ -2,10 +2,11 @@ import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { IncomingLetter, LetterResponse } from '../../api'
+import { usePhone } from '../../shared/ui'
 import { CityPath } from './CityPath'
 import { letterDates } from './dates'
 import styles from './letters.module.css'
-import { StampMark } from './StampMark'
+import { StampCaption, StampMark } from './StampMark'
 import { StatusBadge } from './StatusBadge'
 
 type Letter = LetterResponse | IncomingLetter
@@ -13,9 +14,17 @@ type Letter = LetterResponse | IncomingLetter
 /**
  * Письмо целиком: отправитель видит все моменты, получатель — доставку и прочтение.
  * Ничего не досочиняется: если момента нет в ответе, нет и строки.
+ * `fullScreen` — письмо занимает экран одно: на телефоне у него нет своей рамки внутри листа.
  */
-export function LetterView({ letter }: { letter: Letter }) {
+export function LetterView({
+  letter,
+  fullScreen = false,
+}: {
+  letter: Letter
+  fullScreen?: boolean
+}) {
   const { t, i18n } = useTranslation('letters')
+  const phone = usePhone()
   const dates = letterDates(letter, t, i18n.language)
 
   const party =
@@ -25,8 +34,10 @@ export function LetterView({ letter }: { letter: Letter }) {
 
   return (
     // Марка занимает правый столбец, текст письма — левый; на узком экране карточка
-    // переносится вниз. Без марки раскладка не меняется: элемент просто не рисуется.
-    <article className={styles.letter}>
+    // переносится вниз. На телефоне марка маленькая, в правом верхнем углу, как на конверте,
+    // а её название и описание — под текстом. Без марки раскладка не меняется.
+    <article className={fullScreen ? `${styles.letter} ${styles.fullScreen}` : styles.letter}>
+      {phone ? <StampMark letter={letter} /> : null}
       <div className={styles.letterMain}>
         <header className={styles.letterHeader}>
           <span className={styles.party}>{party}</span>
@@ -49,7 +60,7 @@ export function LetterView({ letter }: { letter: Letter }) {
         <p className={styles.body}>{letter.body}</p>
       </div>
 
-      <StampMark letter={letter} />
+      {phone ? <StampCaption letter={letter} /> : <StampMark letter={letter} />}
     </article>
   )
 }

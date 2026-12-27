@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
 
 import { errorMessage } from '../../shared/i18n/apiError'
-import { Button, EmptyState, ErrorState, Spinner } from '../../shared/ui'
+import { Button, EmptyState, ErrorState, LinkButton, Spinner } from '../../shared/ui'
 import { FriendRow } from './FriendRow'
 import styles from './FriendsList.module.css'
+import { profilePaths } from './paths'
 import { useFriends } from './useFriends'
 
 export function FriendsList() {
@@ -23,7 +24,12 @@ export function FriendsList() {
 
       {isError ? <ErrorState message={errorMessage(error)} onRetry={() => void refetch()} /> : null}
 
-      {data && data.length === 0 ? <EmptyState message={t('list.empty')} /> : null}
+      {data && data.length === 0 ? (
+        <>
+          <EmptyState message={t('list.empty')} />
+          <LinkButton to={profilePaths.search}>{t('list.find')}</LinkButton>
+        </>
+      ) : null}
 
       {data && data.length > 0 ? (
         <ul className={styles.list}>

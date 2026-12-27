@@ -34,6 +34,9 @@ function installMemoryStorage(): void {
 
 if (typeof globalThis.localStorage?.setItem !== 'function') installMemoryStorage()
 
+// Прокрутки в jsdom нет, а `ScrollRestoration` зовёт её на каждом переходе.
+window.scrollTo = () => {}
+
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
 beforeEach(() => resetSessionForTests())
 afterEach(() => server.resetHandlers())

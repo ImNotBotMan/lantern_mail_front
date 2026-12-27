@@ -1,14 +1,16 @@
+import { Navigate } from 'react-router-dom'
 import type { RouteObject } from 'react-router-dom'
 
 import { AppLayout } from './layout/AppLayout'
 import { AuthLayout } from './layout/AuthLayout'
+import { profilePaths } from '../features/friends/paths'
 import { CityRequired, GuestOnly, RequireAuth } from '../features/session'
-import { AccountPage } from '../pages/AccountPage'
 import { ChatPage } from '../pages/ChatPage'
 import { ChatsPage } from '../pages/ChatsPage'
 import { CityPage } from '../pages/CityPage'
 import { CollectionPage } from '../pages/CollectionPage'
 import { DeskPage } from '../pages/DeskPage'
+import { FriendSearchPage } from '../pages/FriendSearchPage'
 import { FriendsPage } from '../pages/FriendsPage'
 import { InboxPage } from '../pages/InboxPage'
 import { LetterEditorPage } from '../pages/LetterEditorPage'
@@ -16,8 +18,10 @@ import { LetterPage } from '../pages/LetterPage'
 import { ForgotPasswordPage } from '../pages/ForgotPasswordPage'
 import { LoginPage } from '../pages/LoginPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
+import { ProfileLayout } from '../pages/ProfileLayout'
 import { RegisterPage } from '../pages/RegisterPage'
 import { SentPage } from '../pages/SentPage'
+import { SettingsPage } from '../pages/SettingsPage'
 
 /**
  * Все маршруты объявлены здесь. Модуль фичи правит только свой маршрут и свою страницу,
@@ -49,9 +53,19 @@ export const routes: RouteObject[] = [
               { path: 'sent', element: <SentPage /> },
               { path: 'chats', element: <ChatsPage /> },
               { path: 'chats/:id', element: <ChatPage /> },
-              { path: 'friends', element: <FriendsPage /> },
+              {
+                path: 'profile',
+                element: <ProfileLayout />,
+                children: [
+                  { index: true, element: <FriendsPage /> },
+                  { path: 'search', element: <FriendSearchPage /> },
+                  { path: 'settings', element: <SettingsPage /> },
+                ],
+              },
+              // Прежние адреса: закладки и ссылки не должны ломаться
+              { path: 'friends', element: <Navigate to={profilePaths.friends} replace /> },
+              { path: 'account', element: <Navigate to={profilePaths.settings} replace /> },
               { path: 'collection', element: <CollectionPage /> },
-              { path: 'account', element: <AccountPage /> },
               { path: 'letters/new', element: <LetterEditorPage /> },
               { path: 'letters/:id', element: <LetterPage /> },
               { path: 'letters/:id/edit', element: <LetterEditorPage /> },

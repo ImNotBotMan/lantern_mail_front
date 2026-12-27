@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router-dom'
 
-import { LanguageSwitch } from './LanguageSwitch'
+import { LanguageSwitch } from '../../shared/ui'
 import styles from './AuthLayout.module.css'
 
 /** Экраны до входа: логотип, переключатель языка и форма по центру. */

@@ -1,0 +1,28 @@
+/* По умолчанию лежит на столе: в шапке приложения и на экране входа. */
+.select {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--color-on-desk-line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-on-desk-muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.select option {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.onPaper {
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+/* iOS приближает страницу, когда шрифт поля мельче 16px. */
+@media (max-width: 640px) {
+  .select {
+    font-size: 16px;
+  }
+}

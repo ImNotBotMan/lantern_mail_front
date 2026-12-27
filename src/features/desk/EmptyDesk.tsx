@@ -5,10 +5,11 @@ import { useNavigate } from 'react-router-dom'
 
 import { LinkButton } from '../../shared/ui'
 import { useFriends } from '../friends'
+import { profilePaths } from '../friends/paths'
 import { lettersPaths } from '../letters/paths'
 import styles from './desk.module.css'
 
-/** Поиск первого друга: сами результаты и заявки показывает экран «Друзья». */
+/** Поиск первого друга: сами результаты и заявки показывает вкладка «Поиск» профиля. */
 function FriendShelf() {
   const { t } = useTranslation('desk')
   const navigate = useNavigate()
@@ -18,7 +19,7 @@ function FriendShelf() {
     event.preventDefault()
     const username = query.trim().replace(/^@/, '')
     // Имя едет в состоянии перехода, а не в адресе: в истории браузера ему делать нечего.
-    void navigate(lettersPaths.friends, { state: { search: username } })
+    void navigate(profilePaths.search, { state: { search: username } })
   }
 
   return (

@@ -9,15 +9,18 @@
     "desk": "Desk",
     "chats": "Conversations",
     "collection": "Stamps",
-    "friends": "Friends",
-    "account": "Account"
+    "profile": "Profile",
+    "write": "Write",
+    "back": "Back"
   },
   "actions": {
     "retry": "Try again",
     "cancel": "Cancel",
     "save": "Save",
     "close": "Close",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "more": "More",
+    "moreAbout": "More: {{subject}}"
   },
   "language": {
     "label": "Language",

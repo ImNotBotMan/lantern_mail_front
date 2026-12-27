@@ -54,10 +54,8 @@ function result(relationship: Relationship, requestId: string | null = null): Us
 
 async function renderSearch() {
   await signInForTest()
-  renderAt('/friends')
-  await screen.findByRole('heading', { name: t('list.title', 'friends') })
-
-  const heading = screen.getByRole('heading', { name: t('search.label', 'friends') })
+  renderAt('/profile/search')
+  const heading = await screen.findByRole('heading', { name: t('search.title', 'friends') })
   const section = heading.closest('section')
   if (!section) throw new Error('секция поиска не найдена')
   return within(section)

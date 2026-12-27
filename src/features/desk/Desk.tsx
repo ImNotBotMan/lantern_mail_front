@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { errorMessage } from '../../shared/i18n/apiError'
-import { ErrorState, Spinner } from '../../shared/ui'
+import { ErrorState, Spinner, usePhone } from '../../shared/ui'
 import { lettersPaths } from '../letters/paths'
 import { useInboxLetters, useSentLetters } from '../letters/useLetters'
 import { ArrivedZone } from './ArrivedZone'
@@ -37,6 +37,7 @@ export function Desk() {
   const inbox = useInboxLetters()
   const sent = useSentLetters()
   const now = useNow()
+  const phone = usePhone()
 
   const letters = useMemo(
     () => (inbox.data && sent.data ? layOutDesk(inbox.data, sent.data) : null),
@@ -56,6 +57,17 @@ export function Desk() {
     }
 
     if (inbox.data?.length === 0 && sent.data?.length === 0) return <EmptyDesk />
+
+    // На телефоне одна колонка, и летящее важнее черновиков: порядок в разметке — порядок чтения.
+    if (phone) {
+      return (
+        <div className={styles.grid}>
+          <ArrivedZone letters={letters.arrived} flyingCount={letters.flying.length} now={now} />
+          <FlyingZone letters={letters.flying} now={now} />
+          {letters.drafts.length > 0 ? <DraftsZone letters={letters.drafts} now={now} /> : null}
+        </div>
+      )
+    }
 
     return (
       <div className={styles.grid}>

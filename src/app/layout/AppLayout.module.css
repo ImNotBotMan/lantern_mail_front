@@ -180,3 +180,34 @@
     padding: 24px 18px;
   }
 }
+
+@media (max-width: 640px) {
+  .layout {
+    --phone-tabs: 60px;
+
+    min-height: 100dvh;
+    padding: env(safe-area-inset-top) 16px
+      calc(var(--phone-tabs) + 32px + env(safe-area-inset-bottom));
+  }
+
+  .sheet {
+    padding: 20px 16px;
+  }
+
+  /* Чтение и письмо: бумага от края до края. */
+  .reading {
+    padding: 0;
+  }
+
+  .reading .sheet {
+    --sheet-pad: 18px;
+
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px var(--sheet-pad) calc(24px + env(safe-area-inset-bottom));
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

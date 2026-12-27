@@ -268,10 +268,10 @@ describe('восстановление пароля', () => {
   })
 })
 
-describe('аккаунт', () => {
+describe('настройки профиля', () => {
   it('показывает пользователя и выходит на этом устройстве', async () => {
     await signInForTest()
-    renderAt('/account')
+    renderAt('/profile/settings')
 
     expect(await screen.findByRole('heading', { name: t('account.title') })).toBeInTheDocument()
     expect(screen.getByText('me_user')).toBeInTheDocument()
@@ -283,7 +283,7 @@ describe('аккаунт', () => {
 
   it('выход на всех требует подтверждения и закрывает сессию', async () => {
     await signInForTest()
-    renderAt('/account')
+    renderAt('/profile/settings')
 
     await userEvent.click(await screen.findByRole('button', { name: t('account.logoutAll') }))
     expect(screen.getByText(t('account.logoutAllQuestion'))).toBeInTheDocument()
@@ -295,7 +295,7 @@ describe('аккаунт', () => {
 
   it('отмена подтверждения оставляет сессию', async () => {
     await signInForTest()
-    renderAt('/account')
+    renderAt('/profile/settings')
 
     await userEvent.click(await screen.findByRole('button', { name: t('account.logoutAll') }))
     await userEvent.click(screen.getByRole('button', { name: t('actions.cancel', 'common') }))
@@ -312,9 +312,9 @@ describe('аккаунт', () => {
       ),
     )
     await signInForTest()
-    renderAt('/account')
+    renderAt('/profile/settings')
 
-    expect(await screen.findByText(cityName(moscow, i18n.language))).toBeInTheDocument()
+    expect(await screen.findAllByText(cityName(moscow, i18n.language))).not.toHaveLength(0)
 
     await userEvent.click(screen.getByRole('button', { name: t('change', 'city') }))
     await userEvent.click(
@@ -322,7 +322,7 @@ describe('аккаунт', () => {
     )
     await userEvent.click(screen.getByRole('button', { name: t('submit', 'city') }))
 
-    expect(await screen.findByText(cityName(petersburg, i18n.language))).toBeInTheDocument()
+    expect(await screen.findAllByText(cityName(petersburg, i18n.language))).toHaveLength(2)
   })
 
   it('в недельный лимит показывает дату смены вместо кнопки', async () => {
@@ -332,7 +332,7 @@ describe('аккаунт', () => {
       ),
     )
     await signInForTest()
-    renderAt('/account')
+    renderAt('/profile/settings')
 
     const limit = t('changeLimit', 'city').replace('{{date}}', '')
     expect(await screen.findByText(new RegExp(limit))).toBeInTheDocument()
@@ -342,7 +342,7 @@ describe('аккаунт', () => {
   it('ошибка выхода на всех оставляет пользователя внутри', async () => {
     await signInForTest()
     server.use(http.post('*/api/auth/logout-all', () => HttpResponse.error()))
-    renderAt('/account')
+    renderAt('/profile/settings')
 
     await userEvent.click(await screen.findByRole('button', { name: t('account.logoutAll') }))
     await userEvent.click(screen.getByRole('button', { name: t('account.logoutAllConfirm') }))

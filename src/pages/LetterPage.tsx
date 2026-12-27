@@ -7,6 +7,7 @@ import { Envelope, LetterActions, LetterView, lettersPaths, useLetter } from '..
 import { useReadLetter } from '../features/letters/useLetterActions'
 import { errorMessage } from '../shared/i18n/apiError'
 import { Button, LinkButton, Spinner } from '../shared/ui'
+import styles from './LetterPage.module.css'
 
 /**
  * Экран письма. Представление выбирается по полю `view` из ответа сервера: отправитель,
@@ -50,8 +51,12 @@ export function LetterPage() {
 
   return (
     <section>
-      <h1>{t('letter.title')}</h1>
-      {data.view === 'incoming_preview' ? <Envelope letter={data} /> : <LetterView letter={data} />}
+      <h1 className={styles.title}>{t('letter.title')}</h1>
+      {data.view === 'incoming_preview' ? (
+        <Envelope letter={data} />
+      ) : (
+        <LetterView letter={data} fullScreen />
+      )}
       {data.view === 'sender' ? <LetterActions letter={data} /> : null}
     </section>
   )

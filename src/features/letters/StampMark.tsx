@@ -2,8 +2,9 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { IncomingLetter, LetterResponse } from '../../api'
+import { usePhone } from '../../shared/ui'
 import styles from './letters.module.css'
-import { StampCard } from './StampCard'
+import { StampCard, StampImage } from './StampCard'
 import { StampCloseUp } from './StampCloseUp'
 import { stampName } from './stampName'
 import { useStamps } from './useStamps'
@@ -26,6 +27,7 @@ export function StampMark({ letter }: { letter: StampedLetter }) {
   const { t, i18n } = useTranslation('letters')
   const stamps = useStamps()
   const [open, setOpen] = useState(false)
+  const phone = usePhone()
   const markRef = useRef<HTMLButtonElement>(null)
 
   const stampId = letter.wrapper.stamp_id
@@ -44,7 +46,11 @@ export function StampMark({ letter }: { letter: StampedLetter }) {
             aria-label={t('letter.stampOf', { name: stampName(stamp, i18n.language) })}
             onClick={() => setOpen(true)}
           >
-            <StampCard affixed stamp={stamp} language={i18n.language} />
+            {phone ? (
+              <StampImage stamp={stamp} />
+            ) : (
+              <StampCard affixed stamp={stamp} language={i18n.language} />
+            )}
           </button>
         ) : (
           <span
@@ -64,5 +70,20 @@ export function StampMark({ letter }: { letter: StampedLetter }) {
         />
       ) : null}
     </>
+  )
+}
+
+/** Название и описание марки под текстом письма: на телефоне рядом с маркой им нет места. */
+export function StampCaption({ letter }: { letter: StampedLetter }) {
+  const { i18n } = useTranslation('letters')
+  const stamp = useStamps().data?.find((item) => item.id === letter.wrapper.stamp_id)
+
+  if (!stamp) return null
+
+  return (
+    <p className={styles.stampCaption}>
+      <span className={styles.stampCaptionName}>{stampName(stamp, i18n.language)}</span>
+      {stamp.description}
+    </p>
   )
 }

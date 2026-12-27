@@ -97,3 +97,11 @@
     text-align: left;
   }
 }
+
+/* Имя и «…» помещаются в одну строку. */
+@media (max-width: 640px) {
+  .rowInline {
+    flex-direction: row;
+    align-items: center;
+  }
+}

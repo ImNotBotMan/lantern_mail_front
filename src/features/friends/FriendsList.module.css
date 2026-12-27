@@ -39,7 +39,9 @@
 }
 
 .username {
-  font-weight: 600;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
@@ -78,4 +80,28 @@
   flex-direction: column;
   gap: var(--space-2);
   min-width: 0;
+}
+
+/* Узкий экран: кнопки уходят под имя, а не сжимают его до одной буквы в строке. */
+@media (max-width: 520px) {
+  .row {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .confirm {
+    align-items: flex-start;
+  }
+
+  .confirmText {
+    text-align: left;
+  }
+}
+
+/* Имя и «…» помещаются в одну строку. */
+@media (max-width: 640px) {
+  .rowInline {
+    flex-direction: row;
+    align-items: center;
+  }
 }

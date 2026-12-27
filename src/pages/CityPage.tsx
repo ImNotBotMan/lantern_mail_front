@@ -32,7 +32,7 @@ export function CityPage() {
     setError(null)
     try {
       updateUser(await usersApi.updateCity(selected))
-      navigate('/inbox', { replace: true })
+      navigate('/', { replace: true })
     } catch (cause) {
       setError(cause instanceof ApiError ? cause : null)
       setPending(false)

@@ -1,13 +1,25 @@
 .button {
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  border-radius: var(--radius-sm);
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
   border: 1px solid transparent;
-  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: center;
   cursor: pointer;
   transition:
-    background-color 120ms ease,
-    border-color 120ms ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.16s ease;
 }
 
 .button:disabled {
@@ -17,18 +29,25 @@
 
 /* Ссылка, оформленная кнопкой (LinkButton): та же рамка и отступы, без подчёркивания. */
 .link {
-  display: inline-block;
   text-decoration: none;
-  text-align: center;
 }
 
 .primary {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  min-height: 46px;
+  padding: 0 24px;
+  border-color: var(--color-gold-light);
+  background: var(--color-gold);
+  color: var(--color-desk-deep);
+  font-size: 15px;
 }
 
 .primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-accent) 85%, black);
+  background: var(--color-gold-light);
+  transform: translateY(-1px);
+}
+
+.primary:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .secondary {
@@ -38,7 +57,8 @@
 }
 
 .secondary:hover:not(:disabled) {
-  border-color: var(--color-accent);
+  border-color: var(--color-ink);
+  background: rgb(44 36 32 / 6%);
 }
 
 .danger {
@@ -49,4 +69,11 @@
 
 .danger:hover:not(:disabled) {
   border-color: var(--color-danger);
+  background: var(--color-accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
 }

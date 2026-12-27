@@ -16,7 +16,9 @@ let sequence = 0
 /** Уникальный пользователь на прогон: база бэкенда общая, повторный email или username не пройдёт. */
 export function newUser(): E2EUser {
   sequence += 1
-  const stamp = `${Date.now().toString(36)}${sequence}`.toLowerCase()
+  // Номер воркера: при параллельном прогоне два сценария стартуют в одну миллисекунду
+  const worker = process.env.TEST_PARALLEL_INDEX ?? '0'
+  const stamp = `${Date.now().toString(36)}_${worker}_${sequence}`.toLowerCase()
   return {
     email: `e2e.${stamp}@example.com`,
     username: `e2e_${stamp}`.slice(0, 32),
@@ -69,6 +71,15 @@ export async function chooseCity(page: Page, city: string): Promise<void> {
   await page.locator('label', { hasText: city }).click()
   await expect(page.getByRole('radio', { name: new RegExp(city) })).toBeChecked()
   await page.getByRole('button', { name: 'Сохранить' }).click()
+}
+
+/** «Запечатать» открывает выбор марки; марка необязательна, по умолчанию письмо уходит без неё. */
+export async function sealWithoutStamp(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Запечатать' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Выберите марку' })
+  await expect(dialog.getByRole('radio', { name: /Без марки/ })).toBeChecked()
+  await dialog.getByRole('button', { name: 'Запечатать' }).click()
+  await expect(dialog).toHaveCount(0)
 }
 
 /** Второй браузерный контекст: свои cookie и localStorage, как другое устройство. */
@@ -153,7 +164,7 @@ export async function signIn(page: Page, user: E2EUser): Promise<void> {
   await page.getByLabel('Email').fill(user.email)
   await page.getByLabel('Пароль').fill(user.password)
   await page.getByRole('button', { name: 'Войти', exact: true }).click()
-  // Ждём, пока приложение действительно открылось: после входа с городом это входящие,
+  // Ждём, пока приложение действительно открылось: после входа с городом это стол,
   // без города — шаг выбора. Иначе следующий шаг сценария угонится за навигацией.
-  await expect(page.getByRole('heading', { name: /Входящие|Выберите город/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Стол$|Выберите город/ })).toBeVisible()
 }

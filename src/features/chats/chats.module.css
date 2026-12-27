@@ -14,6 +14,7 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -30,8 +31,17 @@
 }
 
 .cardLink {
-  font-weight: 600;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.2;
   overflow-wrap: anywhere;
+}
+
+/* Нажимается вся строка, а ссылка остаётся одна. */
+.cardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .cardTime {

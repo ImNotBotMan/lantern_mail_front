@@ -1,0 +1,11 @@
+/* На телефоне письмо говорит само за себя: «Кому» сразу под «Назад». */
+@media (max-width: 640px) {
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

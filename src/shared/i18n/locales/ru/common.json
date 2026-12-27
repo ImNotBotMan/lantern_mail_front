@@ -1,22 +1,26 @@
 {
   "app": {
     "name": "Lantern Mail",
-    "tagline": "Медленная почта: письмо летит к тебе"
+    "tagline": "Медленная почта: письмо летит к тебе",
+    "motto": "почта, которую стоит ждать"
   },
   "nav": {
-    "inbox": "Входящие",
-    "sent": "Отправленные",
-    "chats": "Чаты",
-    "friends": "Друзья",
-    "account": "Аккаунт",
-    "collection": "Коллекция"
+    "label": "Разделы",
+    "desk": "Стол",
+    "chats": "Переписки",
+    "collection": "Марки",
+    "profile": "Профиль",
+    "write": "Написать",
+    "back": "Назад"
   },
   "actions": {
     "retry": "Повторить",
     "cancel": "Отмена",
     "save": "Сохранить",
     "close": "Закрыть",
-    "refresh": "Обновить"
+    "refresh": "Обновить",
+    "more": "Ещё",
+    "moreAbout": "Ещё: {{subject}}"
   },
   "language": {
     "label": "Язык",

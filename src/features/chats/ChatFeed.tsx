@@ -4,7 +4,15 @@ import { useTranslation } from 'react-i18next'
 import { ApiError } from '../../api'
 import type { AnyLetter } from '../../api'
 import { errorMessage } from '../../shared/i18n/apiError'
-import { Badge, Button, EmptyState, ErrorState, LinkButton, Spinner } from '../../shared/ui'
+import {
+  Badge,
+  Button,
+  EmptyState,
+  ErrorState,
+  LinkButton,
+  Spinner,
+  usePhone,
+} from '../../shared/ui'
 import { Envelope, LetterView } from '../letters'
 import { useSession } from '../session'
 import { ChatComposer } from './ChatComposer'
@@ -35,6 +43,7 @@ function FeedLetter({ letter }: { letter: AnyLetter }) {
 export function ChatFeed({ id }: { id: string }) {
   const { t } = useTranslation('chats')
   const { user } = useSession()
+  const phone = usePhone()
   const {
     data,
     isPending,
@@ -80,7 +89,8 @@ export function ChatFeed({ id }: { id: string }) {
       <header className={styles.chatHeader}>
         <h1>{chatTitle(conversation, t)}</h1>
         {conversation.can_write ? null : <Badge tone="muted">{t('list.frozen')}</Badge>}
-        <LinkButton to={chatsPaths.list}>{t('chat.back')}</LinkButton>
+        {/* На телефоне назад ведёт строка над перепиской. */}
+        {phone ? null : <LinkButton to={chatsPaths.list}>{t('chat.back')}</LinkButton>}
       </header>
 
       {isRefetchError ? (

@@ -1,0 +1,48 @@
+{
+  "title": "Desk",
+  "motto": "The desk lives for a day; conversations remember everything.",
+  "allInbox": "Full inbox",
+  "allSent": "All sent letters",
+  "from": "from {{username}}",
+  "to": "to {{username}}",
+  "toSelf": "to myself",
+  "arrived": {
+    "title": "Arrived — read",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "badge": "Unread",
+    "delivered": "delivered {{when}}",
+    "open": "Unfold the letter",
+    "quiet": "No new letters.",
+    "quietFlying": "No new letters. {{count}} more on the way."
+  },
+  "flying": {
+    "title": "In flight now",
+    "count": "{{count}} on the way",
+    "empty": "Nothing is flying right now.",
+    "incoming": "To me",
+    "outgoing": "From me",
+    "surprise": "arrival time is a surprise",
+    "landing": "about to land",
+    "timer": "~{{left}} · {{when}}"
+  },
+  "drafts": {
+    "title": "Finish and seal",
+    "count_one": "{{count}} letter",
+    "count_other": "{{count}} letters",
+    "blank": "a blank sheet so far",
+    "draft": "Draft · {{when}}",
+    "sealed": "Sealed, not sent",
+    "more": "{{count}} more"
+  },
+  "empty": {
+    "label": "Empty desk",
+    "title": "Your letters will appear here. None are flying to you yet.",
+    "hint": "Write a letter to your future self — it will arrive in an hour.",
+    "write": "Write the first letter",
+    "shelf": "The first bundle appears with your first friend",
+    "searchLabel": "Find people by username",
+    "searchPlaceholder": "Find by @username",
+    "search": "Find"
+  }
+}

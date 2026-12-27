@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 
 import { ApiError } from '../../api/errors'
 import type { UserSearchResult } from '../../api/types'
@@ -148,7 +149,9 @@ function SearchResultRow({ result }: { result: UserSearchResult }) {
 
 export function UserSearch() {
   const { t } = useTranslation('friends')
-  const [input, setInput] = useState('')
+  // Поиск на пустом столе открывает эту вкладку с уже введённым именем (module-desk.md).
+  const { state: from } = useLocation() as { state: { search?: string } | null }
+  const [input, setInput] = useState(from?.search ?? '')
   const { state, query } = useUserSearch(input)
 
   const hint =
@@ -157,7 +160,7 @@ export function UserSearch() {
   return (
     <section className={styles.section}>
       <header className={styles.header}>
-        <h2>{t('search.label')}</h2>
+        <h2>{t('search.title')}</h2>
       </header>
 
       <Field

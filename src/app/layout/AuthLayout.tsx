@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router-dom'
 
-import { LanguageSwitch } from './LanguageSwitch'
+import { LanguageSwitch } from '../../shared/ui'
 import styles from './AuthLayout.module.css'
 
 /** Экраны до входа: логотип, переключатель языка и форма по центру. */
@@ -11,7 +11,12 @@ export function AuthLayout() {
   return (
     <div className={styles.layout}>
       <header className={styles.header}>
-        <span className={styles.brand}>{t('app.name')}</span>
+        <span className={styles.brand}>
+          <span className={styles.brandGlyph} aria-hidden="true">
+            ✧
+          </span>
+          {t('app.name')}
+        </span>
         <LanguageSwitch />
       </header>
       <main className={styles.main}>

@@ -12,12 +12,13 @@ test('выход на всех отзывает сессию на другом �
     const secondPage = await second.newPage()
 
     await signIn(firstPage, user)
-    await expect(firstPage.getByRole('heading', { name: 'Входящие' })).toBeVisible()
+    await expect(firstPage.getByRole('heading', { name: 'Стол', exact: true })).toBeVisible()
 
     await signIn(secondPage, user)
-    await expect(secondPage.getByRole('heading', { name: 'Входящие' })).toBeVisible()
+    await expect(secondPage.getByRole('heading', { name: 'Стол', exact: true })).toBeVisible()
 
-    await firstPage.getByRole('link', { name: 'Аккаунт' }).click()
+    await firstPage.getByRole('link', { name: 'Профиль' }).click()
+    await firstPage.getByRole('link', { name: 'Настройки' }).click()
     await firstPage.getByRole('button', { name: 'Выйти на всех устройствах' }).click()
     await expect(
       firstPage.getByText('Отозвать сессии на всех устройствах, включая мобильные?'),

@@ -36,8 +36,8 @@
     "recipient": "To",
     "recipientHint": "You can write to mutual friends or to yourself — a letter to the future.",
     "selfOption": "{{username}} — a letter to the future",
-    "noFriends": "No friends yet: send a request on the Friends screen.",
-    "goToFriends": "Go to friends",
+    "noFriends": "No friends yet: find someone by username and send a request.",
+    "goToFriends": "Find a friend",
     "body": "Letter text",
     "bodyPlaceholder": "Dear friend…",
     "save": "Save",
@@ -78,7 +78,7 @@
     "cancelled": "Cancelled"
   },
   "collection": {
-    "title": "Stamp collection",
+    "title": "Stamps",
     "empty": "The catalogue is empty — stamps will appear with an update"
   }
 }

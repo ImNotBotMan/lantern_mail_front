@@ -78,7 +78,7 @@ describe('выбор города', () => {
     expect(await screen.findByRole('button', { name: city('submit') })).toBeDisabled()
   })
 
-  it('выбранный город уходит на сервер и открывает входящие', async () => {
+  it('выбранный город уходит на сервер и открывает стол', async () => {
     await signInWithoutCity()
     catalogueServer([moscow, petersburg])
     const sent: unknown[] = []
@@ -98,9 +98,7 @@ describe('выбор города', () => {
     await userEvent.click(await screen.findByRole('radio', { name: named(petersburg) }))
     await userEvent.click(screen.getByRole('button', { name: city('submit') }))
 
-    expect(
-      await screen.findByRole('heading', { name: t('inbox.title', 'letters') }),
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: t('title', 'desk') })).toBeInTheDocument()
     expect(sent).toEqual([{ city_id: petersburg.id }])
   })
 

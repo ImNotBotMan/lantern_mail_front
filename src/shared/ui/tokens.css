@@ -12,25 +12,45 @@
  */
 @theme static {
   --color-*: initial;
-  --color-bg: #fbf7f0;
-  --color-surface: #ffffff;
-  --color-ink: #2b241c;
-  --color-ink-muted: #7a6d5f;
-  --color-line: #e4dbcd;
-  --color-accent: #b5651d;
-  --color-accent-ink: #ffffff;
-  --color-danger: #a6382f;
+  /* Бумага: всё, что читают и заполняют. */
+  --color-surface: #f3ead8;
+  --color-surface-alt: #ece1c8;
+  --color-ink: #2c2420;
+  --color-ink-muted: #5a4c3e;
+  --color-line: rgb(44 36 32 / 28%);
+  --color-accent: #8e3b2f;
+  --color-accent-ink: #f3ead8;
+  --color-accent-soft: rgb(142 59 47 / 7%);
+  --color-danger: #63251c;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  /* Стол: фон и то, что лежит прямо на нём. */
+  --color-desk-top: #55462f;
+  --color-desk: #3e3226;
+  --color-desk-deep: #2c231a;
+  --color-on-desk: #efe4cf;
+  --color-on-desk-muted: #b8a991;
+  --color-on-desk-line: rgb(212 184 120 / 22%);
 
-  --font-body: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-gold: #b8964f;
+  --color-gold-light: #d4b878;
+  --color-wax: #8e3b2f;
+  --color-wax-highlight: #c46a55;
+  --color-wax-dark: #63251c;
+  --color-stamp: #3f5a45;
 
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
+  --radius-sm: 3px;
+  --radius-md: 3px;
+
+  /* Роли шрифтов — docs/specs/module-i18n-ui.md, «Стиль „Письменный стол“». */
+  --font-display: 'Cormorant', Georgia, serif;
+  --font-hand: 'Marck Script', cursive;
+  --font-body: 'EB Garamond', Georgia, serif;
+  --font-ui: 'EB Garamond', Georgia, serif;
+
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 2rem;
 }
 
 /*
@@ -45,4 +65,11 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+
+  --shadow-paper: 0 10px 24px rgb(0 0 0 / 45%);
+  --shadow-paper-hover: 0 18px 34px rgb(0 0 0 / 56%);
+  --shadow-envelope: 0 6px 16px rgb(0 0 0 / 36%);
+
+  /* Зерно бумаги: слой `::before` поверх листа. */
+  --paper-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }

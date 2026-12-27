@@ -1,20 +1,24 @@
 .badge {
   display: inline-block;
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  padding: 2px var(--space-2);
-  border-radius: 999px;
+  padding: 3px 10px;
   border: 1px solid var(--color-line);
+  border-radius: 2px;
   color: var(--color-ink-muted);
-  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .accent {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: rgb(142 59 47 / 45%);
+  background: var(--color-accent-soft);
+  color: var(--color-wax);
 }
 
 .muted {
-  opacity: 0.8;
+  border-style: dashed;
 }

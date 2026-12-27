@@ -1,58 +1,111 @@
 import { useTranslation } from 'react-i18next'
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, matchPath, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 
 import { chatsPaths, useChatEvents } from '../../features/chats'
+import { deskPath } from '../../features/desk/paths'
+import { profilePaths } from '../../features/friends/paths'
 import { lettersPaths } from '../../features/letters/paths'
-import { LinkButton } from '../../shared/ui'
-import { LanguageSwitch } from './LanguageSwitch'
+import { LanguageSwitch, LinkButton, usePhone } from '../../shared/ui'
 import styles from './AppLayout.module.css'
+import { PhoneBack, PhoneHeader, PhoneTabs } from './PhoneChrome'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink
 
 /**
- * Layout продукта живёт ровно тогда, когда сессия открыта и город выбран (его держат guard'ы),
- * поэтому realtime-шина подключается здесь один раз и закрывается вместе с выходом.
+ * Экраны, где человек читает или пишет: на телефоне они занимают его целиком, без разделов.
+ * Значение — куда вести «Назад», если экран открыли по прямой ссылке.
  */
-export function AppLayout() {
+const READING_SCREENS = [
+  { path: '/letters/:id', fallback: deskPath },
+  { path: '/letters/:id/edit', fallback: deskPath },
+  { path: '/chats/:id', fallback: chatsPaths.list },
+]
+
+function DesktopHeader() {
   const { t } = useTranslation()
-  useChatEvents()
 
   return (
-    <div className={styles.layout}>
-      <header className={styles.header}>
-        <NavLink to="/inbox" className={styles.brand}>
+    <header className={styles.header}>
+      <div className={styles.brand}>
+        <Link to={deskPath} className={styles.brandMark}>
+          <span className={styles.brandGlyph} aria-hidden="true">
+            ✧
+          </span>
           {t('app.name')}
-        </NavLink>
-        <nav className={styles.nav}>
-          <NavLink to="/inbox" className={navClass}>
-            {t('nav.inbox')}
-          </NavLink>
-          <NavLink to="/sent" className={navClass}>
-            {t('nav.sent')}
+        </Link>
+        <span className={styles.motto}>{t('app.motto')}</span>
+      </div>
+      <div className={styles.tools}>
+        <nav className={styles.nav} aria-label={t('nav.label')}>
+          <NavLink to={deskPath} end className={navClass}>
+            {t('nav.desk')}
           </NavLink>
           <NavLink to={chatsPaths.list} className={navClass}>
             {t('nav.chats')}
           </NavLink>
-          <NavLink to="/friends" className={navClass}>
-            {t('nav.friends')}
-          </NavLink>
           <NavLink to="/collection" className={navClass}>
             {t('nav.collection')}
           </NavLink>
-          <NavLink to="/account" className={navClass}>
-            {t('nav.account')}
+          <NavLink to={profilePaths.friends} className={navClass}>
+            {t('nav.profile')}
           </NavLink>
         </nav>
-        <LinkButton to={lettersPaths.newLetter} variant="primary">
-          {t('letters:sent.new')}
-        </LinkButton>
-        <span className={styles.spacer} />
         <LanguageSwitch />
-      </header>
+      </div>
+    </header>
+  )
+}
+
+/**
+ * Layout продукта живёт ровно тогда, когда сессия открыта и город выбран (его держат guard'ы),
+ * поэтому realtime-шина подключается здесь один раз и закрывается вместе с выходом.
+ *
+ * Стол занимает экран сам; остальные экраны лежат на одном листе бумаги, а «Написать письмо»
+ * — над ним (на столе своя кнопка, docs/specs/module-desk.md). На телефоне разделы и «Написать»
+ * — в нижней панели, а чтение и письмо идут без неё (docs/specs/module-i18n-ui.md).
+ */
+export function AppLayout() {
+  const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const phone = usePhone()
+  useChatEvents()
+
+  const onDesk = matchPath({ path: deskPath, end: true }, pathname) !== null
+  const reading = phone && READING_SCREENS.find(({ path }) => matchPath(path, pathname))
+  const layoutClass = reading ? `${styles.layout} ${styles.reading}` : styles.layout
+
+  // Место `main` в дереве одно при любой ширине: поворот телефона не должен пересоздать
+  // редактор и потерять несохранённый текст.
+  return (
+    <div className={layoutClass}>
+      {reading ? (
+        <PhoneBack fallback={reading.fallback} />
+      ) : phone ? (
+        <PhoneHeader />
+      ) : (
+        <DesktopHeader />
+      )}
       <main className={styles.main}>
-        <Outlet />
+        {onDesk ? (
+          <Outlet />
+        ) : (
+          <>
+            {phone ? null : (
+              <div className={styles.compose}>
+                <LinkButton to={lettersPaths.newLetter} variant="primary">
+                  {t('letters:sent.new')}
+                </LinkButton>
+              </div>
+            )}
+            <div className={styles.sheet}>
+              <Outlet />
+            </div>
+          </>
+        )}
       </main>
+      {phone && !reading ? <PhoneTabs /> : null}
+      <ScrollRestoration />
     </div>
   )
 }

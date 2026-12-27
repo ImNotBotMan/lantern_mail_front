@@ -1,0 +1,105 @@
+.header {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-on-desk-line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--color-on-desk);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brandGlyph {
+  color: var(--color-gold);
+  font-size: 16px;
+}
+
+.tabs {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: calc(var(--phone-tabs) + env(safe-area-inset-bottom));
+  padding: 0 4px env(safe-area-inset-bottom);
+  border-top: 1px solid var(--color-on-desk-line);
+  background: var(--color-desk-deep);
+  box-shadow: 0 -8px 20px rgb(0 0 0 / 32%);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  padding-bottom: 8px;
+  color: var(--color-on-desk-muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tabActive {
+  color: var(--color-gold-light);
+}
+
+.write {
+  color: var(--color-on-desk);
+}
+
+/* Золотая кнопка приподнята над панелью: главное действие видно с любого экрана. */
+.writeSeal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin-top: -18px;
+  border: 1px solid var(--color-gold-light);
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: var(--shadow-envelope);
+  color: var(--color-desk-deep);
+}
+
+.backBar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: env(safe-area-inset-top) 8px 0;
+  background: var(--color-desk-deep);
+}
+
+.back {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 0 12px 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-on-desk);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+}

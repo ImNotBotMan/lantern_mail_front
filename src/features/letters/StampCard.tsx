@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 
 import type { Stamp } from '../../api'
 import styles from './SealLetterDialog.module.css'
+import { STAMP_IMAGE_ATTRIBUTE } from './stampImageAttribute'
 import { stampName } from './stampName'
 
 interface StampCardProps {
@@ -13,6 +14,8 @@ interface StampCardProps {
   language: string
   /** Диалог передаёт выбор: карточка становится `label` скрытой радиокнопки с бейджем. */
   checked?: boolean
+  /** Марка на письме уже наклеена: остаток коллекции к ней не относится. */
+  affixed?: boolean
   onSelect?: () => void
 }
 
@@ -24,9 +27,15 @@ interface StampCardProps {
  * радиокнопки, поэтому выбор работает и с клавиатуры, и скринридером).
  * Вид с нулевым остатком виден, но не выбирается: «закончилось» — подсказка, а не запрет.
  */
-export function StampCard({ stamp, language, checked = false, onSelect }: StampCardProps) {
+export function StampCard({
+  stamp,
+  language,
+  checked = false,
+  affixed = false,
+  onSelect,
+}: StampCardProps) {
   const { t } = useTranslation('letters')
-  const out = stamp.quantity === 0
+  const out = !affixed && stamp.quantity === 0
   const selectable = onSelect !== undefined
 
   const content = (
@@ -34,34 +43,36 @@ export function StampCard({ stamp, language, checked = false, onSelect }: StampC
       <CardItem as="span" translateZ={50} className="block font-body text-lg text-ink">
         {stampName(stamp, language)}
       </CardItem>
-      <CardItem as="span" translateZ={60} className="mt-1 block text-sm text-ink-muted">
-        {stamp.description}
-      </CardItem>
       <CardItem as="span" translateZ={100} className="mt-3 block w-full">
         <StampImage stamp={stamp} />
       </CardItem>
-      <span className="mt-4 flex items-center justify-between gap-2">
-        <CardItem
-          as="span"
-          translateZ={20}
-          className={cn('text-sm', out ? 'text-danger' : 'text-ink-muted')}
-        >
-          {out ? t('seal.out') : t('seal.left', { count: stamp.quantity })}
-        </CardItem>
-        {selectable && !out ? (
+      <CardItem as="span" translateZ={60} className="mt-3 block text-sm text-ink-muted">
+        {stamp.description}
+      </CardItem>
+      {affixed ? null : (
+        <span className="mt-4 flex items-center justify-between gap-2">
           <CardItem
             as="span"
             translateZ={20}
-            aria-hidden="true"
-            className={cn(
-              'rounded-lg px-3 py-1 text-xs font-bold',
-              checked ? 'bg-accent text-accent-ink' : 'border border-line text-ink',
-            )}
+            className={cn('text-sm', out ? 'text-danger' : 'text-ink-muted')}
           >
-            {checked ? t('seal.chosen') : t('seal.choose')}
+            {out ? t('seal.out') : t('seal.left', { count: stamp.quantity })}
           </CardItem>
-        ) : null}
-      </span>
+          {selectable && !out ? (
+            <CardItem
+              as="span"
+              translateZ={20}
+              aria-hidden="true"
+              className={cn(
+                'rounded-lg px-3 py-1 text-xs font-bold',
+                checked ? 'bg-accent text-accent-ink' : 'border border-line text-ink',
+              )}
+            >
+              {checked ? t('seal.chosen') : t('seal.choose')}
+            </CardItem>
+          ) : null}
+        </span>
+      )}
     </>
   )
 
@@ -69,9 +80,9 @@ export function StampCard({ stamp, language, checked = false, onSelect }: StampC
     <CardContainer containerClassName="py-2" className="w-full">
       <CardBody
         className={cn(
-          'relative h-auto w-full rounded-xl border p-4 transition-shadow',
-          'border-line bg-surface',
-          'hover:shadow-xl hover:shadow-[rgb(43_36_28/12%)]',
+          'relative h-auto w-full rounded-md border p-4 transition-shadow',
+          'border-line bg-surface-alt',
+          'hover:shadow-xl hover:shadow-[rgb(44_36_32/20%)]',
           checked && 'border-accent shadow-[inset_0_0_0_1px_var(--color-accent)]',
           out && 'opacity-60',
         )}
@@ -103,20 +114,32 @@ export function StampCard({ stamp, language, checked = false, onSelect }: StampC
 }
 
 /**
- * Картинка марки: пока `image_url` пуст у всех видов, рисуется заглушка; ошибившаяся
- * загрузка тоже уступает место заглушке, чтобы битой иконки не было никогда.
+ * Картинка марки — всегда вертикальная, 3:4, и видна целиком, вместе с зубцами. Нет картинки
+ * или она не загрузилась — рисуется заглушка, чтобы битой иконки не было никогда.
+ * `large` — крупный план: почти вся высота экрана, на узком — вся его ширина.
  */
-function StampImage({ stamp }: { stamp: Stamp }) {
+export function StampImage({ stamp, large = false }: { stamp: Stamp; large?: boolean }) {
   const [broken, setBroken] = useState(false)
-  const size = 'block h-32 w-full rounded-lg'
+  const mark = { [STAMP_IMAGE_ATTRIBUTE]: '' }
+  const size = cn(
+    'mx-auto block aspect-[3/4]',
+    large ? 'h-[min(88vh,calc((100vw-32px)*4/3))]' : 'w-full max-w-48',
+  )
 
   if (stamp.image_url === null || broken) {
-    return <span className={cn(size, styles.placeholder)} aria-hidden="true" />
+    return (
+      <span
+        {...mark}
+        className={cn(size, styles.placeholder, large && 'bg-surface-alt')}
+        aria-hidden="true"
+      />
+    )
   }
 
   return (
     <img
-      className={cn(size, 'object-cover', styles.image)}
+      {...mark}
+      className={cn(size, 'object-contain')}
       src={stamp.image_url}
       alt=""
       loading="lazy"

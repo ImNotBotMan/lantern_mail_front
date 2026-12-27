@@ -103,6 +103,27 @@ describe('экран письма', () => {
     expect(date).toHaveTextContent(formatDate('2026-01-10T00:00', i18n.language))
   })
 
+  it.each([
+    ['получателю', incomingLetter],
+    ['отправителю', { ...transitLetter, status: 'read' as const }],
+  ])('история письма после доставки видна %s', async (_who, base) => {
+    const event = {
+      code: 'fog',
+      name_ru: 'Туман',
+      name_en: 'Fog',
+      story_ru: 'Летело сквозь туман.',
+      story_en: 'It flew through the fog.',
+    }
+    const told = { ...base, world_event: event }
+    singleLetterServer(told)
+    await renderLetter(told.id)
+
+    const letter = await findLetterArticle()
+    expect(
+      letter.getByText(i18n.language === 'en' ? event.story_en : event.story_ru),
+    ).toBeInTheDocument()
+  })
+
   it('доставленное письмо показывает получателю текст и дату доставки', async () => {
     singleLetterServer(incomingLetter)
     await renderLetter(incomingLetter.id)

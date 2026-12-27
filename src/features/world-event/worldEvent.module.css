@@ -1,0 +1,114 @@
+/* Появляется, раздвигая стол, а не сдвигая его рывком: ответ приходит позже писем. */
+.reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: reveal 600ms cubic-bezier(0.4, 0, 0.15, 1);
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+  padding: 14px 20px;
+  border: 1px solid var(--color-on-desk-line);
+  border-radius: 3px;
+  background: radial-gradient(circle at 44px 50%, rgb(243 234 216 / 11%), transparent 240px);
+}
+
+.medallion {
+  display: grid;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--color-gold-light);
+  place-items: center;
+}
+
+.medallion .icon {
+  width: 32px;
+  height: 32px;
+  animation: drift 6s ease-in-out infinite;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.text {
+  min-width: 0;
+}
+
+.label,
+.name,
+.description {
+  margin: 0;
+}
+
+.label {
+  color: var(--color-on-desk-muted);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.name {
+  color: var(--color-gold-light);
+  font-family: var(--font-hand);
+  font-size: 26px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  font-size: 16px;
+  font-style: italic;
+}
+
+.story {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-style: italic;
+}
+
+@keyframes reveal {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  50% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .banner {
+    gap: 14px;
+    margin-bottom: 24px;
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .medallion .icon {
+    animation: none;
+  }
+}

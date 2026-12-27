@@ -5,6 +5,7 @@ import { errorMessage } from '../../shared/i18n/apiError'
 import { ErrorState, Spinner, usePhone } from '../../shared/ui'
 import { useInboxLetters, useSentLetters } from '../letters/useLetters'
 import { useStamps } from '../letters/useStamps'
+import { WorldEventBanner } from '../world-event'
 import { ArrivedZone } from './ArrivedZone'
 import styles from './desk.module.css'
 import { layOutDesk } from './deskLetters'
@@ -31,7 +32,7 @@ function Divider() {
 
 /**
  * Главный экран: что пришло, что летит и что осталось дописать (docs/specs/module-desk.md).
- * Данные — те же два списка, что у «Входящих» и «Отправленных»; своих запросов у стола нет.
+ * Данные — те же два списка, что у «Входящих» и «Отправленных»; событие мира — отдельный запрос, и стол его не ждёт.
  */
 export function Desk() {
   const { t } = useTranslation('desk')
@@ -89,7 +90,10 @@ export function Desk() {
   return (
     <DeskMotion className={styles.desk} letters={letters}>
       <h1 className={styles.visuallyHidden}>{t('title')}</h1>
-      <div className={styles.content}>{content()}</div>
+      <div className={styles.content}>
+        {letters ? <WorldEventBanner /> : null}
+        {content()}
+      </div>
       <footer className={styles.footer} {...deskItem('footer')}>
         <p className={styles.footerMotto}>{t('motto')}</p>
       </footer>

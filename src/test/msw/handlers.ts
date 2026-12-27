@@ -311,6 +311,8 @@ export const handlers = [
     })
   }),
 
+  http.get(`${BASE}/world-event`, () => HttpResponse.json({ event: null })),
+
   http.get(`${BASE}/stamps`, () => HttpResponse.json(stamps)),
 
   http.get(`${BASE}/friends`, () => HttpResponse.json([friend])),

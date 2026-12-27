@@ -15,6 +15,16 @@ function formatted(value: string | null, language: string): string | null {
   return value ? formatDate(value, language) : null
 }
 
+/**
+ * День прилёта летящего письма — значение для форматирования даты. Время не показываем никому:
+ * по нему можно вычислить влияние события мира.
+ */
+export function arrivalDay(
+  letter: Pick<LetterResponse, 'deliver_at' | 'deliver_on'>,
+): string | null {
+  return letter.deliver_on ? dayStart(letter.deliver_on) : letter.deliver_at
+}
+
 function line(moment: Moment, value: string, t: TFunction, language: string): string {
   return t('when.line', {
     label: t(`when.${moment}`),
@@ -31,7 +41,7 @@ export function sentDateLine(letter: LetterResponse, t: TFunction, language: str
     case 'sealed':
       return line('sealed', letter.sealed_at ?? letter.created_at, t, language)
     case 'in_transit':
-      return line('deliver', letter.deliver_at ?? letter.created_at, t, language)
+      return line('deliver', arrivalDay(letter) ?? letter.created_at, t, language)
     case 'delivered':
       return line('delivered', letter.deliver_at ?? letter.created_at, t, language)
     case 'read':
@@ -69,7 +79,8 @@ export function letterDates(
     add('created', letter.created_at)
     add('sealed', letter.sealed_at)
     add('sent', letter.sent_at)
-    add('deliver', letter.deliver_at)
+    const landed = letter.status === 'delivered' || letter.status === 'read'
+    add(landed ? 'delivered' : 'deliver', arrivalDay(letter))
     add('read', letter.read_at)
   } else {
     add('delivered', letter.delivered_at)

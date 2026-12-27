@@ -4,6 +4,7 @@
   "from": "от {{username}}",
   "to": "к {{username}}",
   "toSelf": "себе",
+  "worldEvent": "Сейчас в мире",
   "arrived": {
     "title": "Пришло — читай",
     "unread_one": "{{count}} непрочитанное",
@@ -22,9 +23,7 @@
     "empty": "Сейчас никто не летит.",
     "incoming": "Ко мне",
     "outgoing": "От меня",
-    "day": "прилетит {{when}}",
-    "landing": "вот-вот долетит",
-    "timer": "~{{left}} · {{when}}"
+    "day": "прилетит {{when}}"
   },
   "drafts": {
     "title": "Дописать и запечатать",

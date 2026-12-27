@@ -193,6 +193,24 @@ sender_city | null, recipient_city | null, deliver_on }`.
 доставки ещё не было. В `IncomingLetterPreview` поля нет. Марок в системе от этого не
 становится больше: штука списана у отправителя при запечатывании.
 
+### Событие мира
+
+Правила — `docs/world-events.md` монорепо. Формы сверены с живым сервером (NIK-35).
+Сервер до событий мира отвечает на `/world-event` 404 — сайт работает и с ним.
+
+| Метод и путь | Тело запроса | Успех |
+|---|---|---|
+| `GET /world-event` | — | 200 `{ event: WorldEvent \| null }` |
+
+```
+WorldEvent        { code, name_ru, name_en, description_ru, description_en }
+LetterWorldEvent  { code, name_ru, name_en, story_ru, story_en }
+```
+
+`null` — спокойный период. Доставленное письмо (`LetterResponse`, `IncomingLetter`) несёт
+`world_event: LetterWorldEvent | null`. Пока письмо в пути, отправителю вместо `deliver_at`
+приходит `deliver_on`; после доставки — наоборот.
+
 ### Марки
 
 | Метод и путь | Тело запроса | Успех |

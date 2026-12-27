@@ -28,6 +28,12 @@
   "validation_error": "Please check the entered data",
   "not_enough_stamps": "That stamp ran out — pick another one or seal without a stamp",
   "stamp_not_found": "No such stamp in the catalogue — refresh the list",
+  "generation_unavailable": "Stamp drawing is switched off right now",
+  "generation_busy": "Too many stamps are being drawn, try again later",
+  "generation_quota_exceeded": "No tries left, wait for the next one",
+  "generation_in_progress": "One of your stamps is already being drawn, wait for it",
+  "generation_not_found": "There is no such stamp, or it isn’t yours to see",
+  "generation_not_ready": "This stamp can no longer be kept",
   "network_error": "No connection to the server",
   "server_error": "The server is not responding, try later",
   "unknown": "Something went wrong"

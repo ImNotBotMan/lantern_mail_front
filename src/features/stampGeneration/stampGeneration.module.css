@@ -1,0 +1,261 @@
+/* Мастерская: лист марки слева, слова и действия справа. */
+.workshop {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px;
+  margin-top: var(--space-5);
+}
+
+.canvas {
+  width: 100%;
+}
+
+.form,
+.story {
+  min-width: 0;
+}
+
+.story p {
+  margin: 0 0 var(--space-3);
+}
+
+.lead {
+  margin: 0 0 var(--space-4);
+}
+
+.subject {
+  min-height: 116px;
+}
+
+/* Тень рисует обёртка: маска зубцов срезала бы её вместе с краем. */
+.blankShadow {
+  filter: drop-shadow(0 6px 10px rgb(44 36 32 / 26%));
+}
+
+/* Зубцы — ряд круглых отверстий по краю, сплошная середина поверх. */
+.blank {
+  --hole: 15px;
+
+  aspect-ratio: 3 / 4;
+  padding: 6%;
+  background: linear-gradient(160deg, #fbf5e6, #efe3c8);
+  color: var(--color-ink-muted);
+  mask:
+    radial-gradient(50% 50%, transparent 64%, #000 68%) calc(var(--hole) / -2)
+      calc(var(--hole) / -2) / var(--hole) var(--hole) round,
+    linear-gradient(#000 0 0) center / calc(100% - var(--hole)) calc(100% - var(--hole)) no-repeat;
+}
+
+.blank svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
+}
+
+.drawing {
+  color: var(--color-accent);
+}
+
+.drawing svg {
+  opacity: 0.85;
+}
+
+/* Перо обводит набросок линию за линией, держит и начинает снова. */
+.drawing svg > * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 7s ease-in-out infinite;
+}
+
+.drawing svg > :nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.drawing svg > :nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.drawing svg > :nth-child(4) {
+  animation-delay: 0.95s;
+}
+
+.drawing svg > :nth-child(5) {
+  animation-delay: 1.2s;
+}
+
+.drawing svg > :nth-child(6) {
+  animation-delay: 1.5s;
+}
+
+.drawing svg > :nth-child(7) {
+  animation-delay: 1.8s;
+}
+
+.drawing svg > :nth-child(8) {
+  animation-delay: 2.1s;
+}
+
+.drawing svg > :nth-child(9) {
+  animation-delay: 2.4s;
+}
+
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+
+  28%,
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  72%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Готовая марка проявляется, как краска на бумаге. */
+.reveal {
+  filter: drop-shadow(0 10px 16px rgb(44 36 32 / 30%));
+  animation: reveal 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.name {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  overflow-wrap: anywhere;
+}
+
+.subjectText {
+  color: var(--color-ink-muted);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.note,
+.quota,
+.examplesLabel {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.examplesLabel {
+  width: 100%;
+}
+
+.example {
+  appearance: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.example:hover {
+  border-color: var(--color-ink);
+  background: rgb(44 36 32 / 6%);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.quota {
+  margin: 0;
+}
+
+.alert {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.unfinished {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+}
+
+.unfinished p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .workshop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+  }
+
+  .canvas {
+    max-width: min(260px, 72vw);
+    margin: 0 auto;
+  }
+
+  /* В заявке лист — украшение: на телефоне важнее, чтобы поля были сразу под рукой. */
+  .decorative {
+    display: none;
+  }
+
+  .actions > * {
+    flex: 1 1 100%;
+  }
+
+  .quota {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing svg > * {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .reveal {
+    animation: none;
+  }
+}

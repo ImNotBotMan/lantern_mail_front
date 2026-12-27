@@ -1,0 +1,75 @@
+{
+  "title": "Your own stamp",
+  "collection": {
+    "create": "Draw your own"
+  },
+  "unfinished": {
+    "pending": "“{{title}}” is still being drawn",
+    "done": "“{{title}}” is ready for you to decide",
+    "failed": "“{{title}}” didn’t work out",
+    "open": "Take a look"
+  },
+  "form": {
+    "lead": "Describe what the stamp should show. We add the iris frame, soft colours and perforated edge ourselves. There will be no lettering.",
+    "title": "Name",
+    "titleRequired": "Give the stamp a name",
+    "subject": "What to draw",
+    "subjectPlaceholder": "An owl in glasses sorting mail by lamplight",
+    "subjectHint": "These words become the stamp’s description: everyone you send it to will see them.",
+    "subjectRequired": "Describe the picture in at least a few words",
+    "examples": "For example",
+    "submit": "Draw the stamp",
+    "sending": "Sending…",
+    "invalid": "Check the name and the description"
+  },
+  "examples": {
+    "owl": {
+      "title": "Night owl",
+      "subject": "An owl in glasses sorting mail by the light of an oil lamp"
+    },
+    "whale": {
+      "title": "Postal whale",
+      "subject": "A whale sailing through the clouds with a mailbag"
+    },
+    "tram": {
+      "title": "The last tram",
+      "subject": "An old tram on a snowy street, warm light in its windows"
+    }
+  },
+  "quota": {
+    "left_one": "{{count}} of {{limit}} tries left",
+    "left_other": "{{count}} of {{limit}} tries left",
+    "next": "No tries left. The next one: {{when}}",
+    "none": "No tries left for now"
+  },
+  "drawing": {
+    "text": "We’re drawing your stamp. It usually takes up to half a minute.",
+    "slow": "This is taking longer than usual, but we’re still drawing.",
+    "leave": "You can leave: the stamp will wait for you in Stamps."
+  },
+  "draft": {
+    "text": "Your stamp is ready. Keep it?",
+    "keep": "Keep it",
+    "keeping": "Adding to your collection…",
+    "again": "Draw another",
+    "expired": "Drafts are kept for a week, and this one has been deleted.",
+    "note_one": "Another stamp uses up a try: {{count}} of {{limit}} left.",
+    "note_other": "Another stamp uses up a try: {{count}} of {{limit}} left."
+  },
+  "published": {
+    "text": "The stamp is in your collection. Put it on a letter: once delivered, it stays with the recipient.",
+    "write": "Write a letter",
+    "collection": "To stamps"
+  },
+  "failed": {
+    "content_rejected": "We can’t draw this. Try describing it differently.",
+    "provider_error": "The artist didn’t answer. Please try again.",
+    "bad_image": "The drawing didn’t look like a stamp. Please try again.",
+    "storage_error": "We couldn’t save the drawing. Please try again.",
+    "unavailable": "Stamp drawing is switched off right now.",
+    "timeout": "The drawing didn’t finish in time. Please try again.",
+    "free": "This didn’t use up a try.",
+    "again": "Try again"
+  },
+  "missing": "There is no such stamp, or it isn’t yours to see"
+}

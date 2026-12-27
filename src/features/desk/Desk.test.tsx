@@ -33,9 +33,9 @@ function deskServer(inbox: IncomingLetterView[], sent: LetterResponse[]) {
   )
 }
 
-async function renderDesk(path = '/') {
+async function renderDesk() {
   await signInForTest()
-  const router = renderAt(path)
+  const router = renderAt('/')
   await screen.findByRole('heading', { name: label('title') })
   return router
 }
@@ -59,7 +59,7 @@ describe('стол', () => {
     expect(links[1]).toHaveTextContent(formatNearDate(deliverAt, i18n.language, Date.now(), true))
   })
 
-  it('письмо себе из обоих списков — один конверт, видимый в обоих фильтрах', async () => {
+  it('письмо себе из обоих списков — один конверт', async () => {
     const toSelf = { ...transitLetter, recipient_username: me.username, deliver_at: inHours(1) }
     deskServer([{ ...envelope, id: toSelf.id, sender_username: me.username }], [toSelf])
     await renderDesk()
@@ -67,13 +67,6 @@ describe('стол', () => {
     const flying = within(await zone('flying.title'))
     expect(flying.getAllByRole('link')).toHaveLength(1)
     expect(flying.getByText(label('toSelf'))).toBeInTheDocument()
-
-    for (const filter of ['incoming', 'outgoing']) {
-      await userEvent.click(
-        screen.getByRole('button', { name: new RegExp(label(`filter.${filter}`)) }),
-      )
-      expect(within(await zone('flying.title')).getAllByRole('link')).toHaveLength(1)
-    }
   })
 
   it('в стопке только непрочитанное, и письмо открывается', async () => {
@@ -116,23 +109,6 @@ describe('стол', () => {
         return link.getAttribute('href') === `/letters/${letter.id}/edit`
       }),
     ).toBe(true)
-  })
-
-  it('фильтр прячет лишние зоны и живёт в адресе', async () => {
-    deskServer([incomingLetter, envelope], [letter])
-    const router = await renderDesk('/?show=delivered')
-
-    expect(await zone('arrived.title')).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: label('flying.title') })).toBeNull()
-
-    await userEvent.click(
-      screen.getByRole('button', { name: new RegExp(label('filter.incoming')) }),
-    )
-
-    expect(router.state.location.search).toBe('?show=incoming')
-    expect(await zone('flying.title')).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: label('arrived.title') })).toBeNull()
-    expect(await zone('drafts.title')).toBeInTheDocument()
   })
 
   it('без новых писем говорит, сколько ещё в пути', async () => {

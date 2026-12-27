@@ -6,13 +6,6 @@
   "from": "от {{username}}",
   "to": "к {{username}}",
   "toSelf": "себе",
-  "filter": {
-    "label": "Какие письма показать",
-    "all": "Все",
-    "incoming": "Летящие ко мне",
-    "outgoing": "Летящие от меня",
-    "delivered": "Доставленные"
-  },
   "arrived": {
     "title": "Пришло — читай",
     "unread_one": "{{count}} непрочитанное",

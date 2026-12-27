@@ -34,7 +34,7 @@ function FriendShelf() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <button type="submit" className={styles.pill}>
+        <button type="submit" className={styles.searchButton}>
           {t('empty.search')}
         </button>
       </form>

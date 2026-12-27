@@ -1,9 +1,5 @@
 import type { IncomingLetter, IncomingLetterView, LetterResponse } from '../../api'
 
-export const DESK_FILTERS = ['all', 'incoming', 'outgoing', 'delivered'] as const
-
-export type DeskFilter = (typeof DESK_FILTERS)[number]
-
 export interface FlyingLetter {
   id: string
   direction: 'incoming' | 'outgoing' | 'self'
@@ -59,12 +55,4 @@ export function layOutDesk(inbox: IncomingLetterView[], sent: LetterResponse[]):
     flying: [...toMe, ...fromMe],
     drafts: sent.filter((letter) => letter.status === 'draft' || letter.status === 'sealed'),
   }
-}
-
-/** Письмо себе летит и от меня, и ко мне — оно видно в обоих фильтрах. */
-export function flyingFor(filter: DeskFilter, flying: FlyingLetter[]): FlyingLetter[] {
-  if (filter === 'incoming' || filter === 'outgoing') {
-    return flying.filter((letter) => letter.direction === filter || letter.direction === 'self')
-  }
-  return filter === 'delivered' ? [] : flying
 }

@@ -6,13 +6,6 @@
   "from": "from {{username}}",
   "to": "to {{username}}",
   "toSelf": "to myself",
-  "filter": {
-    "label": "Which letters to show",
-    "all": "All",
-    "incoming": "Flying to me",
-    "outgoing": "Flying from me",
-    "delivered": "Delivered"
-  },
   "arrived": {
     "title": "Arrived — read",
     "unread_one": "{{count}} unread",

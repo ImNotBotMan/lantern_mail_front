@@ -22,59 +22,6 @@
   white-space: nowrap;
 }
 
-/* Фильтры */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 28px;
-}
-
-.pill {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--color-on-desk-line);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-on-desk-muted);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.pill:hover {
-  border-color: var(--color-gold);
-  color: var(--color-on-desk);
-}
-
-.pillActive,
-.pillActive:hover {
-  border-color: var(--color-gold);
-  background: rgb(184 150 79 / 14%);
-  color: var(--color-gold-light);
-}
-
-.pillCount {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 14px;
-  font-style: italic;
-  letter-spacing: 0;
-  opacity: 0.85;
-}
-
 /* Сетка */
 .grid {
   display: grid;
@@ -715,11 +662,36 @@
   text-underline-offset: 3px;
 }
 
-@media (max-width: 860px) {
-  .filters {
-    margin-bottom: 24px;
-  }
+/* Кнопка поиска друга на пустом столе */
+.searchButton {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--color-on-desk-line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-on-desk-muted);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
 
+.searchButton:hover {
+  border-color: var(--color-gold);
+  color: var(--color-on-desk);
+}
+
+@media (max-width: 860px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;

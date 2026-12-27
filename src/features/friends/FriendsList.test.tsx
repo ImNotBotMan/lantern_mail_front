@@ -1,7 +1,7 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import type { Friend } from '../../api/types'
 import i18n from '../../shared/i18n'
@@ -10,6 +10,7 @@ import { server } from '../../test/msw/server'
 import { renderAt } from '../../test/render'
 import { signInForTest } from '../../test/session'
 import { t } from '../../test/i18n'
+import { FRIENDS_POLL_MS } from './queryKeys'
 
 const anna: Friend = { username: 'anna', friends_since: '2026-01-05T12:00:00Z' }
 const boris: Friend = { username: 'boris', friends_since: '2026-03-09T12:00:00Z' }
@@ -104,16 +105,20 @@ describe('список друзей', () => {
     expect(await list.findByText('anna')).toBeInTheDocument()
   })
 
-  it('кнопка «Обновить» перезапрашивает список', async () => {
-    const state = friendsServer([anna])
-    const list = await renderFriends()
-    await list.findByText('anna')
-    const before = state.listRequests
+  it('открытый список обновляется сам', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      const state = friendsServer([anna])
+      const list = await renderFriends()
+      await list.findByText('anna')
+      const before = state.listRequests
 
-    await userEvent.click(list.getByRole('button', { name: t('actions.refresh', 'common') }))
+      await vi.advanceTimersByTimeAsync(FRIENDS_POLL_MS)
 
-    expect(await list.findByText('anna')).toBeInTheDocument()
-    expect(state.listRequests).toBeGreaterThan(before)
+      await waitFor(() => expect(state.listRequests).toBeGreaterThan(before))
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 

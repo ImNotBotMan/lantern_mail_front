@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import type { ConversationCard } from '../../api'
 import { errorMessage } from '../../shared/i18n/apiError'
 import { formatDate } from '../../shared/i18n/formatDate'
-import { Badge, Button, EmptyState, ErrorState, Spinner } from '../../shared/ui'
+import { Badge, EmptyState, ErrorState, Spinner } from '../../shared/ui'
 import { chatTitle } from './chatTitle'
 import styles from './chats.module.css'
 import { chatsPaths } from './paths'
@@ -27,12 +27,6 @@ export function ChatList() {
 
   return (
     <section>
-      <div className={styles.toolbar}>
-        <Button variant="secondary" onClick={() => void refetch()}>
-          {t('common:actions.refresh')}
-        </Button>
-      </div>
-
       {isPending ? <Spinner /> : null}
 
       {isError ? <ErrorState message={errorMessage(error)} onRetry={() => void refetch()} /> : null}

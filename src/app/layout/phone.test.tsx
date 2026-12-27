@@ -53,13 +53,13 @@ describe('телефон', () => {
     expect(screen.getAllByRole('link', { name: t('sent.new', 'letters') })).toHaveLength(1)
   })
 
-  it('письмо открывается без разделов, «Назад» по прямой ссылке ведёт на стол', async () => {
+  it('письмо открывается с разделами внизу, «Назад» по прямой ссылке ведёт на стол', async () => {
     server.use(http.get(`*/api/letters/${envelope.id}`, () => HttpResponse.json(envelope)))
     await signInForTest()
     const router = renderAt(`/letters/${envelope.id}`)
 
     const back = await backButton()
-    expect(screen.queryByRole('navigation')).toBeNull()
+    expect(screen.getByRole('navigation')).toBeInTheDocument()
     await userEvent.click(back)
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/'))
@@ -82,6 +82,19 @@ describe('телефон', () => {
       await screen.findByRole('button', { name: t('editor.unsavedLeave', 'letters') }),
     )
     await waitFor(() => expect(router.state.location.pathname).toBe('/profile'))
+  })
+
+  it('«Написать» из открытого черновика даёт чистый лист', async () => {
+    server.use(http.get(`*/api/letters/${letter.id}`, () => HttpResponse.json(letter)))
+    await signInForTest()
+    const router = renderAt(`/letters/${letter.id}/edit`)
+    const body = { name: t('editor.body', 'letters') }
+    await waitFor(() => expect(screen.getByRole('textbox', body)).toHaveValue(letter.body))
+
+    await userEvent.click(screen.getByRole('link', { name: t('sent.new', 'letters') }))
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/letters/new'))
+    await waitFor(() => expect(screen.getByRole('textbox', body)).toHaveValue(''))
   })
 
   it('«Удалить» у черновика и друга — в меню «…», подтверждение остаётся', async () => {

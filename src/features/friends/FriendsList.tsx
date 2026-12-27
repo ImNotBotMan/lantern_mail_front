@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { errorMessage } from '../../shared/i18n/apiError'
-import { Button, EmptyState, ErrorState, LinkButton, Spinner } from '../../shared/ui'
+import { EmptyState, ErrorState, LinkButton, Spinner } from '../../shared/ui'
 import { FriendRow } from './FriendRow'
 import styles from './FriendsList.module.css'
 import { profilePaths } from './paths'
@@ -13,12 +13,7 @@ export function FriendsList() {
 
   return (
     <section className={styles.section}>
-      <header className={styles.header}>
-        <h2>{t('list.title')}</h2>
-        <Button variant="secondary" onClick={() => void refetch()}>
-          {t('common:actions.refresh')}
-        </Button>
-      </header>
+      <h2>{t('list.title')}</h2>
 
       {isPending ? <Spinner /> : null}
 

@@ -22,8 +22,7 @@ test('черновик удаляется из отправленных посл
 
   await writeDraftToSelf(page, user.username)
 
-  await page.getByRole('navigation').getByRole('link', { name: 'Стол' }).click()
-  await page.getByRole('link', { name: 'Все отправленные' }).click()
+  await page.goto('/sent')
   await expect(page.getByText(user.username).first()).toBeVisible()
 
   await page.getByRole('button', { name: 'Удалить', exact: true }).click()

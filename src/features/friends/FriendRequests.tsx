@@ -43,12 +43,7 @@ export function IncomingRequests() {
 
   return (
     <section className={styles.section}>
-      <header className={styles.header}>
-        <h2>{t('requests.incoming')}</h2>
-        <Button variant="secondary" onClick={() => void refetch()}>
-          {t('common:actions.refresh')}
-        </Button>
-      </header>
+      <h2>{t('requests.incoming')}</h2>
 
       {isPending ? <Spinner /> : null}
 
@@ -115,12 +110,7 @@ export function OutgoingRequests() {
 
   return (
     <section className={styles.section}>
-      <header className={styles.header}>
-        <h2>{t('requests.outgoing')}</h2>
-        <Button variant="secondary" onClick={() => void refetch()}>
-          {t('common:actions.refresh')}
-        </Button>
-      </header>
+      <h2>{t('requests.outgoing')}</h2>
 
       {isPending ? <Spinner /> : null}
 

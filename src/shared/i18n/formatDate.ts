@@ -10,6 +10,11 @@ export function formatDate(
   return new Intl.DateTimeFormat(language, { dateStyle }).format(new Date(value))
 }
 
+/** День без времени (`YYYY-MM-DD`) — полночь этого дня здесь, а не в UTC, как разобрал бы `Date`. */
+export function dayStart(day: string): string {
+  return `${day}T00:00:00`
+}
+
 const MINUTE = 60_000
 const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR

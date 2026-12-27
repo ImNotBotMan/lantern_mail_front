@@ -32,7 +32,7 @@ export interface LetterResponse {
   stamp_transferred_at: string | null
 }
 
-/** Письмо в пути глазами получателя: отправитель и обёртка, без текста и времени доставки. */
+/** Письмо в пути глазами получателя: отправитель, обёртка и день прилёта — без текста и времени. */
 export interface IncomingLetterPreview {
   view: 'incoming_preview'
   id: string
@@ -41,6 +41,8 @@ export interface IncomingLetterPreview {
   wrapper: Wrapper
   sender_city: City | null
   recipient_city: City | null
+  /** День прилёта (`YYYY-MM-DD`) в часовом поясе устройства — его сообщает заголовок запроса. */
+  deliver_on: string
 }
 
 /** Доставленное письмо глазами получателя. */

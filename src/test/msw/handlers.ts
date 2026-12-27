@@ -104,7 +104,7 @@ export const transitLetter: LetterResponse = {
   deliver_at: '2026-01-10T12:00:00Z',
 }
 
-/** Письмо в пути глазами получателя: ни текста, ни времени доставки. */
+/** Письмо в пути глазами получателя: день прилёта, но ни текста, ни времени. */
 export const envelope: IncomingLetterPreview = {
   view: 'incoming_preview',
   id: '44444444-4444-4444-4444-444444444444',
@@ -113,6 +113,7 @@ export const envelope: IncomingLetterPreview = {
   wrapper: { postcard_id: null, seal_id: null, stamp_id: null },
   sender_city: moscow,
   recipient_city: petersburg,
+  deliver_on: '2026-01-10',
 }
 
 /** Доставленное письмо глазами получателя. */

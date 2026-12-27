@@ -5,6 +5,7 @@ import type { ConversationCard } from '../../api'
 import { errorMessage } from '../../shared/i18n/apiError'
 import { formatDate } from '../../shared/i18n/formatDate'
 import { Badge, EmptyState, ErrorState, Spinner } from '../../shared/ui'
+import { firstLine } from '../letters/firstLine'
 import { chatTitle } from './chatTitle'
 import styles from './chats.module.css'
 import { chatsPaths } from './paths'
@@ -17,7 +18,7 @@ function Preview({ preview }: { preview: ConversationCard['preview'] }) {
   if (preview.kind === 'in_transit') {
     return <p className={`${styles.preview} ${styles.previewInTransit}`}>{t('list.inTransit')}</p>
   }
-  return preview.body ? <p className={styles.preview}>{preview.body}</p> : null
+  return preview.body ? <p className={styles.preview}>{firstLine(preview.body)}</p> : null
 }
 
 /** Список диалогов в порядке сервера: новые вперёд, «Себе» — в конце. */

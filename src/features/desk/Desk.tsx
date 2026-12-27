@@ -4,9 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from '../../shared/i18n/apiError'
 import { ErrorState, Spinner, usePhone } from '../../shared/ui'
 import { useInboxLetters, useSentLetters } from '../letters/useLetters'
+import { useStamps } from '../letters/useStamps'
 import { ArrivedZone } from './ArrivedZone'
 import styles from './desk.module.css'
 import { layOutDesk } from './deskLetters'
+import { deskItem } from './deskItem'
+import { DeskMotion } from './DeskMotion'
 import { DraftsZone } from './DraftsZone'
 import { EmptyDesk } from './EmptyDesk'
 import { FlyingZone } from './FlyingZone'
@@ -36,6 +39,8 @@ export function Desk() {
   const sent = useSentLetters()
   const now = useNow()
   const phone = usePhone()
+  // Каталог нужен маркам на письмах; запрошенный заранее, он не меняет высоту письма на лету.
+  useStamps()
 
   const letters = useMemo(
     () => (inbox.data && sent.data ? layOutDesk(inbox.data, sent.data) : null),
@@ -71,7 +76,9 @@ export function Desk() {
       <div className={styles.grid}>
         <div className={styles.left}>
           <ArrivedZone letters={letters.arrived} flyingCount={letters.flying.length} now={now} />
-          <Divider />
+          <div {...deskItem('divider')}>
+            <Divider />
+          </div>
           <DraftsZone letters={letters.drafts} now={now} />
         </div>
         <FlyingZone letters={letters.flying} now={now} />
@@ -80,12 +87,12 @@ export function Desk() {
   }
 
   return (
-    <div className={styles.desk}>
+    <DeskMotion className={styles.desk} letters={letters}>
       <h1 className={styles.visuallyHidden}>{t('title')}</h1>
       <div className={styles.content}>{content()}</div>
-      <footer className={styles.footer}>
+      <footer className={styles.footer} {...deskItem('footer')}>
         <p className={styles.footerMotto}>{t('motto')}</p>
       </footer>
-    </div>
+    </DeskMotion>
   )
 }

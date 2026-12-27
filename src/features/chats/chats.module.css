@@ -56,6 +56,19 @@
   font-style: italic;
 }
 
+/* Непрочитанное письмо в ленте: одна строка, остальное — после открытия. */
+.unreadLine {
+  /* Ширину задаёт карточка, а не длина строки: иначе лента растянулась бы за край телефона. */
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-hand);
+  font-size: 1.375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .chatHeader {
   display: flex;
   flex-wrap: wrap;

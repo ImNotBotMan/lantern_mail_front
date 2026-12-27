@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { IncomingLetterView, LetterResponse } from '../../api/types'
 import i18n from '../../shared/i18n'
@@ -20,6 +20,7 @@ import {
 import { server } from '../../test/msw/server'
 import { renderAt } from '../../test/render'
 import { signInForTest } from '../../test/session'
+import { layOutDesk } from './deskLetters'
 
 const label = (key: string, options = {}) => i18n.t(key, { ns: 'desk', ...options })
 
@@ -43,16 +44,21 @@ async function renderDesk() {
 const zone = (key: string) => screen.findByRole('region', { name: label(key) })
 
 describe('стол', () => {
-  it('летящее ко мне показывает без времени прилёта, своё — с отсчётом', async () => {
+  it('летящее ко мне показывает день прилёта без времени, своё — с отсчётом', async () => {
     const deliverAt = inHours(11)
-    deskServer([envelope], [{ ...transitLetter, deliver_at: deliverAt }])
+    deskServer(
+      [{ ...envelope, deliver_on: '2031-05-20' }],
+      [{ ...transitLetter, deliver_at: deliverAt }],
+    )
     await renderDesk()
 
     const links = within(await zone('flying.title')).getAllByRole('link')
     expect(links).toHaveLength(2)
 
     expect(links[0]).toHaveTextContent(label('from', { username: 'boris' }))
-    expect(links[0]).toHaveTextContent(label('flying.surprise'))
+    const day = formatNearDate('2031-05-20T00:00', i18n.language, Date.now())
+    expect(links[0]).toHaveTextContent(label('flying.day', { when: day }))
+    expect(links[0]).not.toHaveTextContent(/\d:\d\d/)
 
     expect(links[1]).toHaveTextContent(label('to', { username: 'anna' }))
     expect(links[1]).toHaveTextContent('11')
@@ -67,6 +73,8 @@ describe('стол', () => {
     const flying = within(await zone('flying.title'))
     expect(flying.getAllByRole('link')).toHaveLength(1)
     expect(flying.getByText(label('toSelf'))).toBeInTheDocument()
+    // Автор письма себе — получатель: точного времени он не видит.
+    expect(flying.getByRole('link')).not.toHaveTextContent(/\d:\d\d/)
   })
 
   it('в стопке только непрочитанное, и письмо открывается', async () => {
@@ -161,5 +169,75 @@ describe('стол', () => {
 
     await userEvent.click(screen.getByRole('button', { name: i18n.t('actions.retry') }))
     expect(await zone('flying.title')).toBeInTheDocument()
+  })
+})
+
+describe('прибытие письма', () => {
+  const landed = { ...incomingLetter, id: envelope.id }
+  const ghosts = () => document.querySelectorAll('[aria-hidden="true"][inert]')
+  /** Возврат на вкладку перезапрашивает оба списка — как событие шины о доставке. */
+  const refetch = () => window.dispatchEvent(new Event('visibilitychange'))
+
+  /** В jsdom анимаций нет: подставляем те, что заканчиваются по команде. */
+  function stubAnimations() {
+    const finish: (() => void)[] = []
+    const animate = vi.fn(() => ({
+      cancel: () => {},
+      finished: new Promise<void>((resolve) => finish.push(resolve)),
+    }))
+    Object.defineProperty(Element.prototype, 'animate', { configurable: true, value: animate })
+    return { animate, finish: () => finish.forEach((done) => done()) }
+  }
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, 'animate')
+    vi.unstubAllGlobals()
+  })
+
+  it('конверт долетает копией, которую не видно скринридеру, и она убирается', async () => {
+    const motion = stubAnimations()
+    deskServer([envelope], [])
+    await renderDesk()
+    await zone('flying.title')
+    expect(motion.animate).not.toHaveBeenCalled()
+
+    deskServer([landed], [])
+    refetch()
+
+    const arrived = within(await zone('arrived.title'))
+    expect(await arrived.findByRole('link')).toHaveAttribute('href', `/letters/${landed.id}`)
+    expect(ghosts().length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: /boris/ })).toHaveLength(1)
+
+    motion.finish()
+    await waitFor(() => expect(ghosts()).toHaveLength(0))
+  })
+
+  it('при «уменьшить движение» письмо просто меняет место', async () => {
+    const motion = stubAnimations()
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('reduced-motion'),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }))
+    deskServer([envelope], [])
+    await renderDesk()
+    await zone('flying.title')
+
+    deskServer([landed], [])
+    refetch()
+
+    expect(await within(await zone('arrived.title')).findByRole('link')).toBeInTheDocument()
+    expect(motion.animate).not.toHaveBeenCalled()
+  })
+
+  it('письмо себе не раздваивается и не пропадает, пока обновился только один список', () => {
+    const flying = { ...transitLetter, recipient_username: me.username }
+    const delivered: LetterResponse = { ...flying, status: 'delivered' }
+
+    const inboxFirst = layOutDesk([{ ...incomingLetter, id: flying.id }], [flying])
+    expect([inboxFirst.arrived.length, inboxFirst.flying.length]).toEqual([1, 0])
+
+    const sentFirst = layOutDesk([{ ...envelope, id: flying.id }], [delivered])
+    expect([sentFirst.arrived.length, sentFirst.flying.length]).toEqual([0, 1])
   })
 })

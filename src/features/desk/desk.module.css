@@ -3,9 +3,12 @@
  * (docs/specs/module-i18n-ui.md, «Стиль „Письменный стол“»).
  */
 .desk {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
+  /* Соседей двигает `DeskMotion`: подкрутка страницы браузером сбила бы их места. */
+  overflow-anchor: none;
 }
 
 .content {
@@ -208,17 +211,17 @@
 }
 
 .letterPreview {
-  display: -webkit-box;
+  display: block;
   max-width: 92%;
   margin: 0 0 18px;
+  /* Одна строка: остальное — когда письмо откроют. */
   overflow: hidden;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--color-ink-muted);
   font-family: var(--font-hand);
   font-size: 22px;
   line-height: 1.35;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
 }
 
 .letterFooter {

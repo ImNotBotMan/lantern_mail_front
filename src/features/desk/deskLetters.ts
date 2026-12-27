@@ -7,8 +7,10 @@ export interface FlyingLetter {
   username: string | null
   senderCity: LetterResponse['sender_city']
   recipientCity: LetterResponse['recipient_city']
-  /** Есть только у своих писем: получателю сервер время прилёта не говорит. */
+  /** Момент прилёта — только у письма другому: получателю он не положен, даже если писал он сам. */
   deliverAt: string | null
+  /** День прилёта — у всего, что летит ко мне. */
+  deliverOn: string | null
 }
 
 export interface DeskLetters {
@@ -20,13 +22,16 @@ export interface DeskLetters {
 /**
  * Раскладка двух списков сервера по зонам стола. Статус берётся из ответа, порядок — тоже.
  * Письмо самому себе приходит в обоих списках: остаётся один конверт, в форме отправителя.
+ * Списки обновляются не одновременно, поэтому летит оно или прилетело, решают входящие: иначе
+ * между двумя ответами письмо раздваивалось бы или пропадало.
  */
 export function layOutDesk(inbox: IncomingLetterView[], sent: LetterResponse[]): DeskLetters {
-  const inboxIds = new Set(inbox.map((letter) => letter.id))
+  const received = new Map(inbox.map((letter) => [letter.id, letter]))
   const sentIds = new Set(sent.map((letter) => letter.id))
 
   const toMe = inbox
-    .filter((letter) => letter.view === 'incoming_preview' && !sentIds.has(letter.id))
+    .filter((letter) => letter.view === 'incoming_preview')
+    .filter((letter) => !sentIds.has(letter.id))
     .map((letter): FlyingLetter => ({
       id: letter.id,
       direction: 'incoming',
@@ -34,18 +39,26 @@ export function layOutDesk(inbox: IncomingLetterView[], sent: LetterResponse[]):
       senderCity: letter.sender_city,
       recipientCity: letter.recipient_city,
       deliverAt: null,
+      deliverOn: letter.deliver_on,
     }))
 
   const fromMe = sent
-    .filter((letter) => letter.status === 'in_transit')
-    .map((letter): FlyingLetter => ({
-      id: letter.id,
-      direction: inboxIds.has(letter.id) ? 'self' : 'outgoing',
-      username: letter.recipient_username,
-      senderCity: letter.sender_city,
-      recipientCity: letter.recipient_city,
-      deliverAt: letter.deliver_at,
-    }))
+    .filter((letter) => {
+      const view = received.get(letter.id)?.view
+      return view ? view === 'incoming_preview' : letter.status === 'in_transit'
+    })
+    .map((letter): FlyingLetter => {
+      const toSelf = received.get(letter.id)
+      return {
+        id: letter.id,
+        direction: toSelf ? 'self' : 'outgoing',
+        username: letter.recipient_username,
+        senderCity: letter.sender_city,
+        recipientCity: letter.recipient_city,
+        deliverAt: toSelf ? null : letter.deliver_at,
+        deliverOn: toSelf?.view === 'incoming_preview' ? toSelf.deliver_on : null,
+      }
+    })
 
   return {
     arrived: inbox.filter(

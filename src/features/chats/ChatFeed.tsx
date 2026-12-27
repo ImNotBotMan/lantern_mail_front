@@ -20,15 +20,20 @@ import { chatTitle } from './chatTitle'
 import styles from './chats.module.css'
 import { chatsPaths } from './paths'
 import { SealedLetters } from './SealedLetters'
-import { useReadOnShow } from './useChatActions'
+import { UnreadLetter } from './UnreadLetter'
 import { useConversationFeed } from './useChats'
 
-/** Письмо в ленте целиком; летящее чужое — конверт без текста и времени доставки. */
+/**
+ * Летящее ко мне — конверт с днём прилёта, пришедшее — первая строка до открытия, остальное —
+ * целиком. В чате «Себе» сервер отдаёт письма в форме получателя, и правила те же.
+ */
 function FeedLetter({ letter }: { letter: AnyLetter }) {
   return (
     <li className={letter.view === 'sender' ? styles.mine : styles.theirs}>
       {letter.view === 'incoming_preview' ? (
         <Envelope letter={letter} />
+      ) : letter.view === 'incoming' && letter.status === 'delivered' ? (
+        <UnreadLetter letter={letter} />
       ) : (
         <LetterView letter={letter} />
       )}
@@ -58,7 +63,6 @@ export function ChatFeed({ id }: { id: string }) {
   } = useConversationFeed(id)
 
   const letters = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data])
-  useReadOnShow(letters, user?.username)
 
   const conversation = data?.pages[0]?.conversation
 

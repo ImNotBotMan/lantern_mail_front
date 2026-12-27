@@ -32,6 +32,7 @@ import { server } from '../../test/msw/server'
 import { renderAt } from '../../test/render'
 import { signInForTest } from '../../test/session'
 import i18n from '../../shared/i18n'
+import { formatDate } from '../../shared/i18n/formatDate'
 import { t } from '../../test/i18n'
 import { stampName } from '../letters/stampName'
 
@@ -227,7 +228,7 @@ describe('лента диалога', () => {
     expect(articles[0]).toHaveTextContent(t('status.in_transit', 'letters'))
     expect(articles[1]).toHaveTextContent(fromAnna.body)
     expect(articles[2]).toHaveTextContent(t('letter.inTransitHint', 'letters'))
-    expect(articles[2]).not.toHaveTextContent(t('when.deliver', 'letters'))
+    expect(articles[2]).toHaveTextContent(formatDate('2026-01-10T00:00', i18n.language))
 
     expect(await composerField()).toBeInTheDocument()
   })
@@ -286,45 +287,37 @@ describe('лента диалога', () => {
     expect(await screen.findByText(fromAnna.body)).toBeInTheDocument()
   })
 
-  it('показ доставленного письма отмечает его прочитанным ровно один раз', async () => {
-    const delivered: IncomingLetter = { ...incomingLetter, sender_username: 'anna' }
-    const state = feedServer({ '': feedOf(annaChat, [delivered, fromAnna, flyingFromAnna]) })
+  it('непрочитанное письмо — первая строка, а открытие показывает текст и отмечает прочтение', async () => {
+    const delivered: IncomingLetter = {
+      ...incomingLetter,
+      sender_username: 'anna',
+      body: 'Дорогой друг!\nУ меня новости.',
+    }
+    feedServer({ '': feedOf(annaChat, [delivered]) })
     const reads: string[] = []
+    let failing = true
     server.use(
       http.post('*/api/letters/:id/read', ({ params }) => {
         reads.push(String(params.id))
+        if (failing) return HttpResponse.json({ error: 'internal', message: '' }, { status: 500 })
         return HttpResponse.json({ ...delivered, status: 'read', read_at: '2026-01-05T12:05:00Z' })
       }),
     )
     await renderChat(annaChat)
 
-    expect(await screen.findByText(delivered.body)).toBeInTheDocument()
-    await waitFor(() => expect(reads).toEqual([delivered.id]))
-    // Прочтение перечитывает ленту, но повторного запроса это не вызывает.
-    await waitFor(() => expect(state.cursors).toHaveLength(2))
-    expect(reads).toEqual([delivered.id])
-  })
+    expect(await screen.findByText('Дорогой друг!…')).toBeInTheDocument()
+    expect(screen.queryByText(/У меня новости/)).toBeNull()
+    expect(reads).toEqual([])
 
-  it('в чате «Себе» отмечает прочитанным письмо себе, летящее не трогает', async () => {
-    const delivered: LetterResponse = {
-      ...transitLetter,
-      id: 'self-delivered',
-      status: 'delivered',
-      recipient_username: me.username,
-      body: 'Письмо себе',
-    }
-    const flying: LetterResponse = { ...delivered, id: 'self-flying', status: 'in_transit' }
-    feedServer({ '': feedOf(selfChat, [flying, delivered]) })
-    const reads: string[] = []
-    server.use(
-      http.post('*/api/letters/:id/read', ({ params }) => {
-        reads.push(String(params.id))
-        return HttpResponse.json({ ...delivered, status: 'read', read_at: '2026-01-11T12:00:00Z' })
-      }),
-    )
-    await renderChat(selfChat)
+    const open = () => screen.getByRole('button', { name: t('letter.open', 'letters') })
+    await userEvent.click(open())
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    expect(screen.queryByText(/У меня новости/)).toBeNull()
 
-    await waitFor(() => expect(reads).toEqual([delivered.id]))
+    failing = false
+    await userEvent.click(open())
+    expect(await screen.findByText(/У меня новости/)).toBeInTheDocument()
+    expect(reads).toEqual([delivered.id, delivered.id])
   })
 })
 

@@ -1,9 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 
 import { ApiError, lettersApi } from '../../api'
-import type { AnyLetter, LetterResponse } from '../../api'
-import { isUnreadByMe } from '../letters/isUnreadByMe'
+import type { LetterResponse } from '../../api'
 import { lettersQueryKey } from '../letters/queryKeys'
 import { useSentLetters } from '../letters/useLetters'
 import { chatsQueryKey } from './queryKeys'
@@ -93,24 +92,13 @@ export function useSendSealed() {
 }
 
 /**
- * Показ доставленного письма в ленте — это его открытие: `POST /read` один раз на письмо,
- * как на экране письма (docs/specs/module-letters.md).
+ * Открытие письма в ленте — это прочтение (docs/specs/module-letters.md). Ответ сервера и есть
+ * полное письмо: его показываем сразу, не дожидаясь перечитанной ленты.
  */
-export function useReadOnShow(letters: AnyLetter[], myUsername: string | null | undefined) {
+export function useOpenLetter() {
   const invalidate = useInvalidateLetters()
-  const requested = useRef(new Set<string>())
-  const { mutate: markRead } = useMutation({
-    mutationFn: (ids: string[]) => Promise.all(ids.map((id) => lettersApi.read(id))),
+  return useMutation({
+    mutationFn: (id: string) => lettersApi.read(id),
     onSettled: invalidate,
   })
-
-  useEffect(() => {
-    const ids = letters
-      .filter((letter) => isUnreadByMe(letter, myUsername))
-      .map((letter) => letter.id)
-      .filter((id) => !requested.current.has(id))
-    if (ids.length === 0) return
-    for (const id of ids) requested.current.add(id)
-    markRead(ids)
-  }, [letters, markRead, myUsername])
 }

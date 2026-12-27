@@ -68,6 +68,21 @@ export function LetterEditor({ letterId }: LetterEditorProps) {
     leaving.current = false
   }, [saved, loadedId])
 
+  // «Написать» из открытого черновика: экран тот же, поэтому поля очищаем сами.
+  const shownId = useRef(letterId)
+  useEffect(() => {
+    if (shownId.current && !letterId) {
+      setRecipient('')
+      setBody('')
+      setLoadedId(null)
+      setFailure(null)
+      setConfirmDelete(false)
+      draftId.current = null
+      leaving.current = false
+    }
+    shownId.current = letterId
+  }, [letterId])
+
   // Закрытие вкладки предотвратить нельзя — браузер спрашивает сам.
   useEffect(() => {
     if (!dirty) return

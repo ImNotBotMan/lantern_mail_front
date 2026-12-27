@@ -56,7 +56,7 @@ test('письмо: запечатать, отправить, конверт у 
   try {
     // 3. Получатель видит конверт: отправитель есть, текста и времени доставки нет.
     await signIn(recipientPage, recipient)
-    await recipientPage.getByRole('link', { name: 'Все входящие' }).click()
+    await recipientPage.goto('/inbox')
 
     await expect(recipientPage.getByRole('link', { name: sender.username })).toBeVisible()
     await expect(recipientPage.getByText(LETTER_BODY)).toHaveCount(0)
@@ -86,7 +86,7 @@ test('письмо: запечатать, отправить, конверт у 
       .toBe('incoming')
 
     // 5. Доставленное письмо открывается, и само открытие фиксирует прочтение.
-    await recipientPage.getByRole('link', { name: 'Все входящие' }).click()
+    await recipientPage.goto('/inbox')
     await recipientPage.getByRole('button', { name: 'Обновить' }).click()
     await expect(recipientPage.getByText('Доставлено').first()).toBeVisible()
 
@@ -95,8 +95,7 @@ test('письмо: запечатать, отправить, конверт у 
     await expect(recipientPage.getByText('Прочитано').first()).toBeVisible()
 
     // 6. Отправитель видит в отправленных, что письмо прочитано.
-    await page.getByRole('navigation').getByRole('link', { name: 'Стол' }).click()
-    await page.getByRole('link', { name: 'Все отправленные' }).click()
+    await page.goto('/sent')
     await expect(page.getByText('Прочитано').first()).toBeVisible()
   } finally {
     await context.close()

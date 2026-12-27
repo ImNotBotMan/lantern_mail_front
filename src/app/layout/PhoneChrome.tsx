@@ -27,7 +27,7 @@ export function PhoneHeader() {
   )
 }
 
-/** Нижняя панель: четыре раздела и «Написать» посередине. */
+/** Нижняя панель: четыре раздела и «Написать» посередине. Видна на всех экранах. */
 export function PhoneTabs() {
   const { t } = useTranslation()
 
@@ -41,16 +41,19 @@ export function PhoneTabs() {
         <NavIcon name="chats" />
         {t('nav.chats')}
       </NavLink>
-      <Link
+      <NavLink
         to={lettersPaths.newLetter}
-        className={`${styles.tab} ${styles.write}`}
+        end
+        className={({ isActive }) =>
+          isActive ? `${styles.tab} ${styles.tabActive}` : `${styles.tab} ${styles.write}`
+        }
         aria-label={t('letters:sent.new')}
       >
         <span className={styles.writeSeal}>
           <NavIcon name="write" />
         </span>
         {t('nav.write')}
-      </Link>
+      </NavLink>
       <NavLink to="/collection" className={tabClass}>
         <NavIcon name="collection" />
         {t('nav.collection')}
@@ -63,7 +66,7 @@ export function PhoneTabs() {
   )
 }
 
-/** Строка над письмом, редактором и перепиской: вместо разделов — только путь назад. */
+/** Строка над письмом, редактором и перепиской: вместо логотипа — путь назад. */
 export function PhoneBack({ fallback }: { fallback: string }) {
   const { t } = useTranslation()
   const navigate = useNavigate()

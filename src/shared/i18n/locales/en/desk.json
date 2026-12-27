@@ -1,8 +1,6 @@
 {
   "title": "Desk",
   "motto": "The desk lives for a day; conversations remember everything.",
-  "allInbox": "Full inbox",
-  "allSent": "All sent letters",
   "from": "from {{username}}",
   "to": "to {{username}}",
   "toSelf": "to myself",

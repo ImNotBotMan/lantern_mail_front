@@ -630,11 +630,6 @@
 
 /* Подвал */
 .footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 20px;
   margin-top: auto;
   padding-top: 24px;
   border-top: 1px solid rgb(212 184 120 / 14%);
@@ -645,12 +640,6 @@
   color: var(--color-on-desk-muted);
   font-size: 15px;
   font-style: italic;
-}
-
-.footerLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
 }
 
 .deskLink {

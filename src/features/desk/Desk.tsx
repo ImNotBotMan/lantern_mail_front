@@ -1,10 +1,8 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 
 import { errorMessage } from '../../shared/i18n/apiError'
 import { ErrorState, Spinner, usePhone } from '../../shared/ui'
-import { lettersPaths } from '../letters/paths'
 import { useInboxLetters, useSentLetters } from '../letters/useLetters'
 import { ArrivedZone } from './ArrivedZone'
 import styles from './desk.module.css'
@@ -87,14 +85,6 @@ export function Desk() {
       <div className={styles.content}>{content()}</div>
       <footer className={styles.footer}>
         <p className={styles.footerMotto}>{t('motto')}</p>
-        <span className={styles.footerLinks}>
-          <Link to={lettersPaths.inbox} className={styles.deskLink}>
-            {t('allInbox')}
-          </Link>
-          <Link to={lettersPaths.sent} className={styles.deskLink}>
-            {t('allSent')}
-          </Link>
-        </span>
       </footer>
     </div>
   )

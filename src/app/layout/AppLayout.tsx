@@ -13,7 +13,8 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink
 
 /**
- * Экраны, где человек читает или пишет: на телефоне они занимают его целиком, без разделов.
+ * Экраны, где человек читает или пишет: на телефоне бумага идёт от края до края,
+ * а вместо логотипа сверху «Назад». Разделы внизу остаются.
  * Значение — куда вести «Назад», если экран открыли по прямой ссылке.
  */
 const READING_SCREENS = [
@@ -65,7 +66,7 @@ function DesktopHeader() {
  *
  * Стол занимает экран сам; остальные экраны лежат на одном листе бумаги, а «Написать письмо»
  * — над ним (на столе своя кнопка, docs/specs/module-desk.md). На телефоне разделы и «Написать»
- * — в нижней панели, а чтение и письмо идут без неё (docs/specs/module-i18n-ui.md).
+ * — в нижней панели, она видна на каждом экране (docs/specs/module-i18n-ui.md).
  */
 export function AppLayout() {
   const { t } = useTranslation()
@@ -106,7 +107,7 @@ export function AppLayout() {
           </>
         )}
       </main>
-      {phone && !reading ? <PhoneTabs /> : null}
+      {phone ? <PhoneTabs /> : null}
       <ScrollRestoration />
     </div>
   )

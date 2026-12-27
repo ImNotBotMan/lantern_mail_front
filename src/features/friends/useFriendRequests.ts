@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { friendsApi } from '../../api'
-import { friendsQueryKey } from './queryKeys'
+import { FRIENDS_POLL_MS, friendsQueryKey } from './queryKeys'
 
 /**
  * Заявки ко мне. Сортировку «сначала новые» делает сервер, клиент её не повторяет
@@ -11,6 +11,7 @@ export function useIncomingRequests() {
   return useQuery({
     queryKey: [...friendsQueryKey, 'requests', 'incoming'] as const,
     queryFn: () => friendsApi.incoming(),
+    refetchInterval: FRIENDS_POLL_MS,
   })
 }
 
@@ -19,6 +20,7 @@ export function useOutgoingRequests() {
   return useQuery({
     queryKey: [...friendsQueryKey, 'requests', 'outgoing'] as const,
     queryFn: () => friendsApi.outgoing(),
+    refetchInterval: FRIENDS_POLL_MS,
   })
 }
 

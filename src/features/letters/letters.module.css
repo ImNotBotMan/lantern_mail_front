@@ -372,7 +372,7 @@
     font-style: normal;
   }
 
-  /* Редактор во весь экран: поле растёт до кнопок, кнопки прижаты к низу. */
+  /* Поле растёт до кнопок, кнопки прижаты к нижней панели. */
   .editor {
     display: flex;
     flex: 1;
@@ -407,10 +407,11 @@
 
   .editorFooter {
     position: sticky;
-    bottom: 0;
+    bottom: calc(var(--phone-tabs) + env(safe-area-inset-bottom));
     z-index: 2;
-    margin: 0 calc(-1 * var(--sheet-pad)) calc(-24px - env(safe-area-inset-bottom));
-    padding: 10px var(--sheet-pad) calc(10px + env(safe-area-inset-bottom));
+    margin: 0 calc(-1 * var(--sheet-pad)) calc(-1 * var(--sheet-end));
+    /* Снизу больше: золотая кнопка панели выступает над её краем. */
+    padding: 10px var(--sheet-pad) 24px;
     border-top: 1px solid var(--color-line);
     background: var(--color-surface);
   }

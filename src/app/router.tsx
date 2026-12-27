@@ -22,6 +22,7 @@ import { ProfileLayout } from '../pages/ProfileLayout'
 import { RegisterPage } from '../pages/RegisterPage'
 import { SentPage } from '../pages/SentPage'
 import { SettingsPage } from '../pages/SettingsPage'
+import { StampGenerationPage } from '../pages/StampGenerationPage'
 
 /**
  * Все маршруты объявлены здесь. Модуль фичи правит только свой маршрут и свою страницу,
@@ -66,6 +67,8 @@ export const routes: RouteObject[] = [
               { path: 'friends', element: <Navigate to={profilePaths.friends} replace /> },
               { path: 'account', element: <Navigate to={profilePaths.settings} replace /> },
               { path: 'collection', element: <CollectionPage /> },
+              { path: 'collection/new', element: <StampGenerationPage /> },
+              { path: 'collection/new/:id', element: <StampGenerationPage /> },
               { path: 'letters/new', element: <LetterEditorPage /> },
               { path: 'letters/:id', element: <LetterPage /> },
               { path: 'letters/:id/edit', element: <LetterEditorPage /> },

@@ -206,6 +206,34 @@ export interface Stamp {
   quantity: number
 }
 
+export interface StampGenerationCreate {
+  title: string
+  /** Что нарисовать. После публикации станет описанием марки — его увидят и получатели. */
+  subject: string
+}
+
+/** Генерация личной марки глазами автора (`/stamps/generations`). */
+export interface StampGeneration {
+  id: string
+  status: 'pending' | 'done' | 'failed' | 'rejected' | 'published'
+  title: string
+  subject: string
+  /** Черновик или картинка марки; `null` — ещё нет либо неопубликованный черновик удалён. */
+  image_url: string | null
+  /** Причина для `failed` и `rejected`. */
+  error: string | null
+  stamp_id: number | null
+  created_at: string
+  finished_at: string | null
+}
+
+export interface GenerationQuota {
+  limit: number
+  remaining: number
+  /** Когда освободится следующая попытка; `null` — свободные есть сейчас. */
+  next_available_at: string | null
+}
+
 export interface UserSearchResult {
   username: string
   relationship: Relationship
@@ -263,6 +291,12 @@ export type ApiErrorCode =
   | 'recipient_city_missing'
   | 'not_enough_stamps'
   | 'stamp_not_found'
+  | 'generation_unavailable'
+  | 'generation_busy'
+  | 'generation_quota_exceeded'
+  | 'generation_in_progress'
+  | 'generation_not_found'
+  | 'generation_not_ready'
   | 'validation_error'
 
 /** Коды, которые порождает сам клиент: сервер их не присылает. */

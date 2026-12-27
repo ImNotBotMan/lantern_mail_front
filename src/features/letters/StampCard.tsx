@@ -118,12 +118,21 @@ export function StampCard({
  * или она не загрузилась — рисуется заглушка, чтобы битой иконки не было никогда.
  * `large` — крупный план: почти вся высота экрана, на узком — вся его ширина.
  */
-export function StampImage({ stamp, large = false }: { stamp: Stamp; large?: boolean }) {
+export function StampImage({
+  stamp,
+  large = false,
+  className,
+}: {
+  stamp: Pick<Stamp, 'image_url'>
+  large?: boolean
+  className?: string
+}) {
   const [broken, setBroken] = useState(false)
   const mark = { [STAMP_IMAGE_ATTRIBUTE]: '' }
   const size = cn(
     'mx-auto block aspect-[3/4]',
     large ? 'h-[min(88vh,calc((100vw-32px)*4/3))]' : 'w-full max-w-48',
+    className,
   )
 
   if (stamp.image_url === null || broken) {

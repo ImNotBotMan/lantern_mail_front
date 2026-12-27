@@ -37,7 +37,7 @@ tags: [frontend, i18n, ui]
 ## Ключи и словари
 
 - Словари — `src/shared/i18n/locales/<язык>/<пространство>.json` (`common`, `auth`,
-  `desk`, `letters`, `chats`, `friends`, `city`, `errors`), ключи вложенные, путь вида `область.экран.элемент`
+  `desk`, `letters`, `chats`, `friends`, `city`, `errors`, `stamps`), ключи вложенные, путь вида `область.экран.элемент`
   (`letters.inbox.title`, `errors.not_friends`, `common.actions.retry`). Набор ключей в `ru` и
   `en` совпадает — это проверяет отдельный тест.
 - Ни одной строки в разметке: текст берётся только по ключу. Строки не склеиваются конкатенацией —

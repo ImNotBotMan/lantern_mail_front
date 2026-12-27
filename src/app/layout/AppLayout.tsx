@@ -20,6 +20,8 @@ const READING_SCREENS = [
   { path: '/letters/:id', fallback: deskPath },
   { path: '/letters/:id/edit', fallback: deskPath },
   { path: '/chats/:id', fallback: chatsPaths.list },
+  { path: '/collection/new', fallback: '/collection' },
+  { path: '/collection/new/:id', fallback: '/collection' },
 ]
 
 function DesktopHeader() {

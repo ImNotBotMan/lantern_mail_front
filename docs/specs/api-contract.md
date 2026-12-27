@@ -206,8 +206,27 @@ Stamp  { id, name_ru, name_en, description, image_url | null, quantity }
 личные. Виды с `quantity: 0` тоже в ответе — прятать их или помечать «закончилось» решает
 клиент. `image_url` сейчас `null` у всех видов (заглушка — дело клиента). `description` —
 короткое описание вида (пара предложений), одно, без перевода: колонки `_ru`/`_en` у него нет.
-Стартовый набор — 1 штука каждого вида; пополняется коллекция только марками доставленных
-писем от других (`stamp_transferred_at`), отдельного пополнения API не предлагает.
+Стартовый набор — 1 штука каждого вида; дальше коллекция пополняется марками доставленных
+писем от других (`stamp_transferred_at`) и своими, нарисованными на заказ.
+
+**Своя марка.** Формы сверены с `backend/app/schemas/stamps.py` и `api/stamp_generations.py`
+в `main` монорепо; коды отказов — в «Коды ошибок».
+
+| Метод и путь | Тело запроса | Успех |
+|---|---|---|
+| `GET /stamps/generations/quota` | — | 200 `{ limit, remaining, next_available_at \| null }` |
+| `POST /stamps/generations` | `{ title, subject }` | 202 `StampGeneration` (`pending`) |
+| `GET /stamps/generations/{id}` | — | 200 `StampGeneration` |
+| `POST /stamps/generations/{id}/publish` | — | 200 `Stamp`; повтор возвращает ту же |
+
+```
+StampGeneration  { id, status: pending | done | failed | rejected | published, title, subject,
+                   image_url | null, error | null, stamp_id | null, created_at, finished_at | null }
+```
+
+`title` — 1–64 символа, `subject` — 3–300, пробелы по краям сервер обрезает до проверки. `error`:
+`content_rejected`, `provider_error`, `bad_image`, `storage_error`, `unavailable`, `timeout`.
+`done` без `image_url` — черновик старше недели удалён. Списка «мои генерации» API не даёт.
 
 ### Чаты
 
@@ -304,9 +323,11 @@ UserSearchResult        { username, relationship, request_id | null }
 |---|---|
 | 401 | `not_authenticated`, `invalid_credentials`, `invalid_refresh_token`, `invalid_token` |
 | 403 | `forbidden`, `email_not_verified` |
-| 404 | `not_found`, `user_not_found`, `friend_request_not_found` |
-| 409 | `email_taken`, `email_registered`, `username_taken`, `username_already_set`, `not_friends`, `already_friends`, `friend_request_exists`, `incoming_friend_request_exists`, `friend_request_not_pending`, `invalid_state`, `letter_empty`, `recipient_missing`, `city_change_too_soon`, `sender_city_missing`, `recipient_city_missing`, `not_enough_stamps` |
+| 404 | `not_found`, `user_not_found`, `friend_request_not_found`, `generation_not_found` |
+| 409 | `email_taken`, `email_registered`, `username_taken`, `username_already_set`, `not_friends`, `already_friends`, `friend_request_exists`, `incoming_friend_request_exists`, `friend_request_not_pending`, `invalid_state`, `letter_empty`, `recipient_missing`, `city_change_too_soon`, `sender_city_missing`, `recipient_city_missing`, `not_enough_stamps`, `generation_in_progress`, `generation_not_ready` |
 | 422 | `recipient_not_found`, `friend_request_to_self`, `city_not_found`, `stamp_not_found`, `validation_error` (с `details`) |
+| 429 | `generation_quota_exceeded` |
+| 503 | `generation_unavailable` (выключена), `generation_busy` (дневной предел расходов) |
 | 502 | `identity_unavailable` — Firebase недоступен (вход, регистрация, сброс пароля) |
 
 `invalid_refresh_token` на `/auth/refresh` означает, что сессия закрыта (истекла или

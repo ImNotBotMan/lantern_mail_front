@@ -82,15 +82,24 @@ function storeLanguage(language: Language): void {
   }
 }
 
-/** Сохранённый выбор пользователя, иначе язык браузера, иначе ru. */
+/** Язык самого устройства — первый в списке предпочтений; `ru-RU`, `RU` и `ru_RU` — это `ru`. */
+function deviceLanguage(): string | undefined {
+  const { languages, language } = globalThis.navigator ?? {}
+  return (languages?.[0] ?? language)?.toLowerCase().replace(/[-_].*$/, '')
+}
+
+/**
+ * Сохранённый выбор пользователя, иначе русский на русском устройстве, иначе английский.
+ * Язык устройства не сохраняется: сменят его на устройстве — сменится и здесь.
+ */
 export function resolveLanguage(): Language {
   const saved = readStoredLanguage()
   if (isSupported(saved)) return saved
 
-  const fromBrowser = globalThis.navigator?.language?.split('-')[0]
-  return isSupported(fromBrowser) ? fromBrowser : 'ru'
+  return deviceLanguage() === 'ru' ? 'ru' : 'en'
 }
 
+/** Только для явного выбора в переключателе: сохранённый язык важнее языка устройства. */
 export function persistLanguage(language: Language): void {
   storeLanguage(language)
   document.documentElement.lang = language
@@ -99,7 +108,7 @@ export function persistLanguage(language: Language): void {
 void i18n.use(initReactI18next).init({
   resources,
   lng: resolveLanguage(),
-  fallbackLng: 'ru',
+  fallbackLng: 'en',
   ns: [...NAMESPACES],
   defaultNS: 'common',
   interpolation: { escapeValue: false },

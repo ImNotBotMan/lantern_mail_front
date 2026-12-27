@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import type { IncomingLetter, LetterResponse } from '../../api'
 import { usePhone } from '../../shared/ui'
+import { WorldEventStory } from '../world-event'
 import { CityPath } from './CityPath'
 import { letterDates } from './dates'
 import styles from './letters.module.css'
@@ -58,6 +59,7 @@ export function LetterView({
         ) : null}
 
         <p className={styles.body}>{letter.body}</p>
+        {letter.world_event ? <WorldEventStory event={letter.world_event} /> : null}
       </div>
 
       {phone ? <StampCaption letter={letter} /> : <StampMark letter={letter} />}

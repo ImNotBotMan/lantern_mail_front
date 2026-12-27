@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 const TICK_MS = 60_000
 
-/** Текущее время с шагом в минуту: точнее отсчёт на столе не показывает. */
+/** Текущее время с шагом в минуту: «сегодня» и «завтра» на столе не должны устаревать. */
 export function useNow(): number {
   const [now, setNow] = useState(() => Date.now())
 

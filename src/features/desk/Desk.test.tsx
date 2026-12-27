@@ -24,9 +24,6 @@ import { layOutDesk } from './deskLetters'
 
 const label = (key: string, options = {}) => i18n.t(key, { ns: 'desk', ...options })
 
-const HOUR = 60 * 60 * 1000
-const inHours = (hours: number) => new Date(Date.now() + hours * HOUR + 60_000).toISOString()
-
 function deskServer(inbox: IncomingLetterView[], sent: LetterResponse[]) {
   server.use(
     http.get('*/api/letters/inbox', () => HttpResponse.json(inbox)),
@@ -44,29 +41,34 @@ async function renderDesk() {
 const zone = (key: string) => screen.findByRole('region', { name: label(key) })
 
 describe('стол', () => {
-  it('летящее ко мне показывает день прилёта без времени, своё — с отсчётом', async () => {
-    const deliverAt = inHours(11)
+  it('у летящего — только день прилёта: и ко мне, и от меня', async () => {
     deskServer(
       [{ ...envelope, deliver_on: '2031-05-20' }],
-      [{ ...transitLetter, deliver_at: deliverAt }],
+      [
+        { ...transitLetter, deliver_at: null, deliver_on: '2031-05-21' },
+        // Сервер до событий мира отдаёт отправителю момент — время всё равно не показываем.
+        { ...transitLetter, id: 'old-server', deliver_at: '2031-05-22T12:34:00' },
+      ],
     )
     await renderDesk()
 
     const links = within(await zone('flying.title')).getAllByRole('link')
-    expect(links).toHaveLength(2)
-
+    expect(links).toHaveLength(3)
     expect(links[0]).toHaveTextContent(label('from', { username: 'boris' }))
-    const day = formatNearDate('2031-05-20T00:00', i18n.language, Date.now())
-    expect(links[0]).toHaveTextContent(label('flying.day', { when: day }))
-    expect(links[0]).not.toHaveTextContent(/\d:\d\d/)
-
     expect(links[1]).toHaveTextContent(label('to', { username: 'anna' }))
-    expect(links[1]).toHaveTextContent('11')
-    expect(links[1]).toHaveTextContent(formatNearDate(deliverAt, i18n.language, Date.now(), true))
+    ;['20', '21', '22'].forEach((day, index) => {
+      const when = formatNearDate(`2031-05-${day}T00:00`, i18n.language, Date.now())
+      expect(links[index]).toHaveTextContent(label('flying.day', { when }))
+      expect(links[index]).not.toHaveTextContent(/\d:\d\d/)
+    })
   })
 
   it('письмо себе из обоих списков — один конверт', async () => {
-    const toSelf = { ...transitLetter, recipient_username: me.username, deliver_at: inHours(1) }
+    const toSelf = {
+      ...transitLetter,
+      recipient_username: me.username,
+      deliver_at: '2031-05-20T12:34:00',
+    }
     deskServer([{ ...envelope, id: toSelf.id, sender_username: me.username }], [toSelf])
     await renderDesk()
 
@@ -239,5 +241,56 @@ describe('прибытие письма', () => {
 
     const sentFirst = layOutDesk([{ ...envelope, id: flying.id }], [delivered])
     expect([sentFirst.arrived.length, sentFirst.flying.length]).toEqual([0, 1])
+  })
+})
+
+describe('событие мира', () => {
+  const fog = {
+    code: 'fog',
+    name_ru: 'Туман',
+    name_en: 'Fog',
+    description_ru: 'Письма летят на ощупь.',
+    description_en: 'Letters are feeling their way.',
+  }
+  const eventServer = (respond: () => Response) =>
+    server.use(http.get('*/api/world-event', respond))
+  const banner = () => screen.queryByRole('region', { name: label('worldEvent') })
+
+  it('показывает название и описание, в том числе на пустом столе', async () => {
+    eventServer(() => HttpResponse.json({ event: fog }))
+    deskServer([], [])
+    await renderDesk()
+
+    const english = i18n.language === 'en'
+    const region = await screen.findByRole('region', { name: label('worldEvent') })
+    expect(region).toHaveTextContent(english ? fog.name_en : fog.name_ru)
+    expect(region).toHaveTextContent(english ? fog.description_en : fog.description_ru)
+  })
+
+  it('событие, которого клиент не знает, тоже показывает', async () => {
+    eventServer(() => HttpResponse.json({ event: { ...fog, code: 'aurora' } }))
+    deskServer([envelope], [])
+    await renderDesk()
+
+    const region = await screen.findByRole('region', { name: label('worldEvent') })
+    expect(region.querySelector('svg path')).not.toBeNull()
+  })
+
+  it.each([
+    ['в спокойный период', () => HttpResponse.json({ event: null })],
+    ['при ошибке', () => HttpResponse.json({ error: 'not_found', message: '' }, { status: 404 })],
+  ])('%s стол как обычно, без события', async (_case, respond) => {
+    let asked = false
+    eventServer(() => {
+      asked = true
+      return respond()
+    })
+    deskServer([envelope], [])
+    await renderDesk()
+
+    await zone('flying.title')
+    await waitFor(() => expect(asked).toBe(true))
+    expect(banner()).toBeNull()
+    expect(screen.queryByRole('alert')).toBeNull()
   })
 })

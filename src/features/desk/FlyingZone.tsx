@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import { dayStart, formatNearDate, formatRemaining } from '../../shared/i18n/formatDate'
+import { formatNearDate } from '../../shared/i18n/formatDate'
 import { WaxSeal } from '../../shared/ui'
 import { cityName } from '../city'
 import { lettersPaths } from '../letters/paths'
@@ -12,25 +12,9 @@ import { ZoneHeader } from './ZoneHeader'
 
 const SEAL_GLYPHS = ['✧', '✿', '❦'] as const
 
-/**
- * Летящие письма. Время прилёта и отсчёт — только у письма другому: получатель, в том числе
- * автор письма себе, знает лишь день.
- */
+/** Летящие письма: откуда, куда и в какой день прилетят. Времени не знает никто. */
 export function FlyingZone({ letters, now }: { letters: FlyingLetter[]; now: number }) {
   const { t, i18n } = useTranslation('desk')
-
-  function timer({ deliverAt, deliverOn }: FlyingLetter): string {
-    if (deliverOn !== null) {
-      return t('flying.day', { when: formatNearDate(dayStart(deliverOn), i18n.language, now) })
-    }
-    if (deliverAt === null) return t('flying.landing')
-    const left = formatRemaining(deliverAt, i18n.language, now)
-    if (left === null) return t('flying.landing')
-    return t('flying.timer', {
-      left,
-      when: formatNearDate(deliverAt, i18n.language, now, true),
-    })
-  }
 
   function name({ direction, username }: FlyingLetter): string {
     if (direction === 'self') return t('toSelf')
@@ -83,12 +67,16 @@ export function FlyingZone({ letters, now }: { letters: FlyingLetter[]; now: num
                       })}
                     </span>
                   ) : null}
-                  <span className={styles.envelopeTimer}>
-                    <span className={styles.timerGlyph} aria-hidden="true">
-                      ✧
+                  {letter.arrives ? (
+                    <span className={styles.envelopeTimer}>
+                      <span className={styles.timerGlyph} aria-hidden="true">
+                        ✧
+                      </span>
+                      {t('flying.day', {
+                        when: formatNearDate(letter.arrives, i18n.language, now),
+                      })}
                     </span>
-                    {timer(letter)}
-                  </span>
+                  ) : null}
                 </span>
               </Link>
             </li>

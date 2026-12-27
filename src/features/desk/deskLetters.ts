@@ -1,4 +1,6 @@
 import type { IncomingLetter, IncomingLetterView, LetterResponse } from '../../api'
+import { dayStart } from '../../shared/i18n/formatDate'
+import { arrivalDay } from '../letters/dates'
 
 export interface FlyingLetter {
   id: string
@@ -7,10 +9,8 @@ export interface FlyingLetter {
   username: string | null
   senderCity: LetterResponse['sender_city']
   recipientCity: LetterResponse['recipient_city']
-  /** Момент прилёта — только у письма другому: получателю он не положен, даже если писал он сам. */
-  deliverAt: string | null
-  /** День прилёта — у всего, что летит ко мне. */
-  deliverOn: string | null
+  /** День прилёта. Времени в пути не знает никто, даже отправитель. */
+  arrives: string | null
 }
 
 export interface DeskLetters {
@@ -38,8 +38,7 @@ export function layOutDesk(inbox: IncomingLetterView[], sent: LetterResponse[]):
       username: letter.sender_username,
       senderCity: letter.sender_city,
       recipientCity: letter.recipient_city,
-      deliverAt: null,
-      deliverOn: letter.deliver_on,
+      arrives: dayStart(letter.deliver_on),
     }))
 
   const fromMe = sent
@@ -55,8 +54,7 @@ export function layOutDesk(inbox: IncomingLetterView[], sent: LetterResponse[]):
         username: letter.recipient_username,
         senderCity: letter.sender_city,
         recipientCity: letter.recipient_city,
-        deliverAt: toSelf ? null : letter.deliver_at,
-        deliverOn: toSelf?.view === 'incoming_preview' ? toSelf.deliver_on : null,
+        arrives: arrivalDay(letter),
       }
     })
 

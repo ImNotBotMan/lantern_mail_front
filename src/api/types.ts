@@ -13,7 +13,30 @@ export interface Wrapper {
   stamp_id: number | null
 }
 
-/** Письмо глазами отправителя: видно всё. */
+/** Событие мира сейчас. Как оно влияет на путь, сервер не раскрывает. */
+export interface WorldEvent {
+  code: string
+  name_ru: string
+  name_en: string
+  description_ru: string
+  description_en: string
+}
+
+/** `null` — спокойный период. */
+export interface CurrentWorldEvent {
+  event: WorldEvent | null
+}
+
+/** Событие на доставленном письме: вместо описания — история этого письма. */
+export interface LetterWorldEvent {
+  code: string
+  name_ru: string
+  name_en: string
+  story_ru: string
+  story_en: string
+}
+
+/** Письмо глазами отправителя: видно всё, но в пути — день прилёта вместо времени. */
 export interface LetterResponse {
   view: 'sender'
   id: string
@@ -26,10 +49,15 @@ export interface LetterResponse {
   created_at: string
   sealed_at: string | null
   sent_at: string | null
+  /** Момент прилёта. Пока письмо в пути, сервер с событиями мира отдаёт `null` и день. */
   deliver_at: string | null
+  /** День прилёта (`YYYY-MM-DD`) — только в пути; сервер до событий мира поля не знает. */
+  deliver_on?: string | null
   read_at: string | null
   /** Когда марка письма перешла в коллекцию получателя; null — марки нет, письмо себе или ещё не доставлено. */
   stamp_transferred_at: string | null
+  /** Событие, при котором письмо отправили: только у доставленного; `null` — летело спокойно. */
+  world_event?: LetterWorldEvent | null
 }
 
 /** Письмо в пути глазами получателя: отправитель, обёртка и день прилёта — без текста и времени. */
@@ -59,6 +87,8 @@ export interface IncomingLetter {
   read_at: string | null
   /** Марка этого письма уже в коллекции получателя; null — марки не было. */
   stamp_transferred_at: string | null
+  /** Событие, при котором письмо отправили: только у доставленного; `null` — летело спокойно. */
+  world_event?: LetterWorldEvent | null
 }
 
 export type AnyLetter = LetterResponse | IncomingLetter | IncomingLetterPreview

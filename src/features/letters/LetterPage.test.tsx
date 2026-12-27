@@ -9,6 +9,7 @@ import { formatDate } from '../../shared/i18n/formatDate'
 import {
   envelope,
   incomingLetter,
+  me,
   readIncomingLetter,
   sealedLetter,
   transitLetter,
@@ -164,6 +165,34 @@ describe('экран письма', () => {
 
     const letter = await findLetterArticle()
     expect(letter.getByText('Привет')).toBeInTheDocument()
+    expect(reads).toEqual([])
+  })
+
+  it('письмо себе становится прочитанным при открытии, хотя приходит в форме отправителя', async () => {
+    const toSelf: AnyLetter = {
+      ...transitLetter,
+      status: 'delivered',
+      recipient_username: me.username,
+    }
+    const reads = readTrackingServer(toSelf, {
+      ...toSelf,
+      status: 'read',
+      read_at: '2026-01-11T12:00:00Z',
+    })
+    await renderLetter(toSelf.id)
+
+    const letter = await findLetterArticle()
+    expect(
+      await letter.findByText(formatDate('2026-01-11T12:00:00Z', i18n.language)),
+    ).toBeInTheDocument()
+    expect(reads).toEqual([toSelf.id])
+  })
+
+  it('своё письмо другу при открытии прочитанным не отмечается', async () => {
+    const reads = readTrackingServer({ ...transitLetter, status: 'delivered' }, null)
+    await renderLetter(transitLetter.id)
+
+    await findLetterArticle()
     expect(reads).toEqual([])
   })
 

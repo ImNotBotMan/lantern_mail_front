@@ -9,6 +9,7 @@ import {
   newContext,
   newUser,
   sealWithoutStamp,
+  sendLetter,
   signIn,
 } from './helpers'
 
@@ -100,4 +101,32 @@ test('письмо: запечатать, отправить, конверт у 
   } finally {
     await context.close()
   }
+})
+
+test('письмо себе: после открытия уходит со стола прочитанным', async ({ page, request }) => {
+  test.setTimeout(DELIVERY_TIMEOUT_MS + 60_000)
+
+  const user = await createUser(request)
+  await sendLetter(request, user, user, LETTER_BODY)
+  const token = await apiAccessToken(request, user)
+  await expect
+    .poll(
+      async () => {
+        const response = await request.get(`${API_BASE_URL}/letters/inbox`, {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        return ((await response.json()) as { view: string }[])[0]?.view ?? 'empty'
+      },
+      { timeout: DELIVERY_TIMEOUT_MS, intervals: [2000] },
+    )
+    .toBe('incoming')
+
+  await signIn(page, user)
+  const unread = page.getByRole('link', { name: /^Непрочитанное/ })
+  await unread.click()
+  await expect(page.getByText('Прочитано').first()).toBeVisible()
+
+  await page.getByRole('navigation').getByRole('link', { name: 'Стол' }).click()
+  await expect(page.getByRole('heading', { name: 'Стол' })).toBeVisible()
+  await expect(unread).toHaveCount(0)
 })

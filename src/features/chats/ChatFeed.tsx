@@ -58,7 +58,7 @@ export function ChatFeed({ id }: { id: string }) {
   } = useConversationFeed(id)
 
   const letters = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data])
-  useReadOnShow(letters)
+  useReadOnShow(letters, user?.username)
 
   const conversation = data?.pages[0]?.conversation
 

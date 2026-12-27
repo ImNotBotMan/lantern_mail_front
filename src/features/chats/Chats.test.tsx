@@ -304,6 +304,28 @@ describe('лента диалога', () => {
     await waitFor(() => expect(state.cursors).toHaveLength(2))
     expect(reads).toEqual([delivered.id])
   })
+
+  it('в чате «Себе» отмечает прочитанным письмо себе, летящее не трогает', async () => {
+    const delivered: LetterResponse = {
+      ...transitLetter,
+      id: 'self-delivered',
+      status: 'delivered',
+      recipient_username: me.username,
+      body: 'Письмо себе',
+    }
+    const flying: LetterResponse = { ...delivered, id: 'self-flying', status: 'in_transit' }
+    feedServer({ '': feedOf(selfChat, [flying, delivered]) })
+    const reads: string[] = []
+    server.use(
+      http.post('*/api/letters/:id/read', ({ params }) => {
+        reads.push(String(params.id))
+        return HttpResponse.json({ ...delivered, status: 'read', read_at: '2026-01-11T12:00:00Z' })
+      }),
+    )
+    await renderChat(selfChat)
+
+    await waitFor(() => expect(reads).toEqual([delivered.id]))
+  })
 })
 
 describe('композер', () => {

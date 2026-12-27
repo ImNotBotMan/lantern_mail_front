@@ -1,5 +1,6 @@
 export { Envelope } from './Envelope'
 export { InboxList } from './InboxList'
+export { isUnreadByMe } from './isUnreadByMe'
 export { LetterActions } from './LetterActions'
 export { LetterEditor } from './LetterEditor'
 export { LetterView } from './LetterView'

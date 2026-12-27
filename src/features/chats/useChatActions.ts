@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { ApiError, lettersApi } from '../../api'
 import type { AnyLetter, LetterResponse } from '../../api'
+import { isUnreadByMe } from '../letters/isUnreadByMe'
 import { lettersQueryKey } from '../letters/queryKeys'
 import { useSentLetters } from '../letters/useLetters'
 import { chatsQueryKey } from './queryKeys'
@@ -95,7 +96,7 @@ export function useSendSealed() {
  * Показ доставленного письма в ленте — это его открытие: `POST /read` один раз на письмо,
  * как на экране письма (docs/specs/module-letters.md).
  */
-export function useReadOnShow(letters: AnyLetter[]) {
+export function useReadOnShow(letters: AnyLetter[], myUsername: string | null | undefined) {
   const invalidate = useInvalidateLetters()
   const requested = useRef(new Set<string>())
   const { mutate: markRead } = useMutation({
@@ -105,11 +106,11 @@ export function useReadOnShow(letters: AnyLetter[]) {
 
   useEffect(() => {
     const ids = letters
-      .filter((letter) => letter.view === 'incoming' && letter.status === 'delivered')
+      .filter((letter) => isUnreadByMe(letter, myUsername))
       .map((letter) => letter.id)
       .filter((id) => !requested.current.has(id))
     if (ids.length === 0) return
     for (const id of ids) requested.current.add(id)
     markRead(ids)
-  }, [letters, markRead])
+  }, [letters, markRead, myUsername])
 }

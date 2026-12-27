@@ -25,7 +25,7 @@ describe('RequireAuth', () => {
     ).toBeInTheDocument()
   })
 
-  it('без сохранённого адреса ведёт во входящие', async () => {
+  it('без сохранённого адреса ведёт на стол', async () => {
     signOutForTest()
     renderAt('/login')
 
@@ -34,7 +34,7 @@ describe('RequireAuth', () => {
     await userEvent.click(screen.getByRole('button', { name: t('login.submit') }))
 
     expect(
-      await screen.findByRole('heading', { name: i18n.t('inbox.title', { ns: 'letters' }) }),
+      await screen.findByRole('heading', { name: i18n.t('title', { ns: 'desk' }) }),
     ).toBeInTheDocument()
   })
 
@@ -50,7 +50,7 @@ describe('RequireAuth', () => {
     await userEvent.click(screen.getByRole('button', { name: i18n.t('actions.retry') }))
 
     expect(
-      await screen.findByRole('heading', { name: i18n.t('inbox.title', { ns: 'letters' }) }),
+      await screen.findByRole('heading', { name: i18n.t('title', { ns: 'desk' }) }),
     ).toBeInTheDocument()
   })
 })
@@ -61,7 +61,7 @@ describe('GuestOnly', () => {
     renderAt('/login')
 
     expect(
-      await screen.findByRole('heading', { name: i18n.t('inbox.title', { ns: 'letters' }) }),
+      await screen.findByRole('heading', { name: i18n.t('title', { ns: 'desk' }) }),
     ).toBeInTheDocument()
     expect(screen.queryByLabelText(t('login.email'))).not.toBeInTheDocument()
   })

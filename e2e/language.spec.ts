@@ -22,15 +22,15 @@ test('язык переключается в шапке и сохраняетс�
   const user = await createUser(request)
   await signIn(page, user)
 
-  await expect(page.getByRole('heading', { name: 'Входящие' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Стол', exact: true })).toBeVisible()
 
   await page.getByLabel('Язык').selectOption('en')
 
-  await expect(page.getByRole('heading', { name: 'Inbox' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Desk', exact: true })).toBeVisible()
 
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Inbox' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Desk', exact: true })).toBeVisible()
 
   await page.getByLabel('Language').selectOption('ru')
-  await expect(page.getByRole('heading', { name: 'Входящие' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Стол', exact: true })).toBeVisible()
 })

@@ -1,15 +1,16 @@
 {
   "app": {
     "name": "Lantern Mail",
-    "tagline": "Slow mail: a letter is on its way to you"
+    "tagline": "Slow mail: a letter is on its way to you",
+    "motto": "mail worth waiting for"
   },
   "nav": {
-    "inbox": "Inbox",
-    "sent": "Sent",
-    "chats": "Chats",
+    "label": "Sections",
+    "desk": "Desk",
+    "chats": "Conversations",
+    "collection": "Stamps",
     "friends": "Friends",
-    "account": "Account",
-    "collection": "Collection"
+    "account": "Account"
   },
   "actions": {
     "retry": "Try again",

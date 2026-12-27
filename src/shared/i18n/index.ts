@@ -5,6 +5,7 @@ import enAuth from './locales/en/auth.json'
 import enChats from './locales/en/chats.json'
 import enCity from './locales/en/city.json'
 import enCommon from './locales/en/common.json'
+import enDesk from './locales/en/desk.json'
 import enErrors from './locales/en/errors.json'
 import enFriends from './locales/en/friends.json'
 import enLetters from './locales/en/letters.json'
@@ -12,6 +13,7 @@ import ruAuth from './locales/ru/auth.json'
 import ruChats from './locales/ru/chats.json'
 import ruCity from './locales/ru/city.json'
 import ruCommon from './locales/ru/common.json'
+import ruDesk from './locales/ru/desk.json'
 import ruErrors from './locales/ru/errors.json'
 import ruFriends from './locales/ru/friends.json'
 import ruLetters from './locales/ru/letters.json'
@@ -25,6 +27,7 @@ const STORAGE_KEY = 'lantern.language'
 export const NAMESPACES = [
   'common',
   'auth',
+  'desk',
   'letters',
   'chats',
   'friends',
@@ -36,6 +39,7 @@ export const resources = {
   ru: {
     common: ruCommon,
     auth: ruAuth,
+    desk: ruDesk,
     letters: ruLetters,
     chats: ruChats,
     friends: ruFriends,
@@ -45,6 +49,7 @@ export const resources = {
   en: {
     common: enCommon,
     auth: enAuth,
+    desk: enDesk,
     letters: enLetters,
     chats: enChats,
     friends: enFriends,

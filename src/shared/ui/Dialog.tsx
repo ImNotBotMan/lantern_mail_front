@@ -15,10 +15,12 @@ interface DialogProps {
   children: ReactNode
   footer?: ReactNode
   /**
-   * Без шапки и крестика: заголовок остаётся только для скринридера. Закрытие — Esc
+   * Без шапки, крестика и листа бумаги — только содержимое на затемнении: заголовок остаётся только для скринридера. Закрытие — Esc
    * или клик по затемнению (крупный план марки — контенту внутри не нужен интерфейс).
    */
   plain?: boolean
+  /** Содержимое `plain` доигрывает своё закрытие: затемнение гаснет вместе с ним. */
+  closing?: boolean
 }
 
 /**
@@ -34,6 +36,7 @@ export function Dialog({
   children,
   footer,
   plain = false,
+  closing = false,
 }: DialogProps) {
   const { t } = useTranslation()
   const titleId = useId()
@@ -91,14 +94,16 @@ export function Dialog({
 
   return (
     <div
-      className={styles.overlay}
+      className={[styles.overlay, plain && styles.fading, closing && styles.closing]
+        .filter(Boolean)
+        .join(' ')}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) close()
       }}
     >
       <div
         ref={dialogRef}
-        className={styles.dialog}
+        className={plain ? `${styles.dialog} ${styles.plain}` : styles.dialog}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

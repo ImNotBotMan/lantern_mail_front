@@ -195,9 +195,16 @@ describe('марка на письме', () => {
       }),
     })
     expect(letter.getByText(stampName(winterStamp, i18n.language))).toBeInTheDocument()
+    // Остаток коллекции к уже наклеенной марке не относится.
+    expect(
+      letter.queryByText(i18n.t('seal.left', { ns: 'letters', count: winterStamp.quantity })),
+    ).toBeNull()
 
     await userEvent.click(mark)
-    await screen.findByRole('dialog', { name: stampName(winterStamp, i18n.language) })
+    const closeUp = await screen.findByRole('dialog', {
+      name: stampName(winterStamp, i18n.language),
+    })
+    expect(within(closeUp).queryByText(winterStamp.description)).toBeNull()
     await userEvent.keyboard('{Escape}')
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(mark).toHaveFocus()

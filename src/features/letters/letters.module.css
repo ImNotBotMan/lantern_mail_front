@@ -39,7 +39,9 @@
 }
 
 .rowTitle {
-  font-weight: 600;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
@@ -93,10 +95,10 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--space-4);
-  background: var(--color-surface);
+  background: var(--color-surface-alt);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
-  padding: var(--space-5);
+  padding: 26px 28px 24px;
   margin-bottom: var(--space-4);
 }
 
@@ -115,7 +117,9 @@
 }
 
 .party {
-  font-weight: 600;
+  font-family: var(--font-hand);
+  font-size: 1.875rem;
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
@@ -125,6 +129,7 @@
   color: var(--color-ink-muted);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
+  font-style: italic;
 }
 
 .dates {
@@ -146,6 +151,10 @@
 
 .body {
   margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+  font-size: 1.1875rem;
+  line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -158,17 +167,10 @@
   gap: var(--space-3);
   max-width: 420px;
   padding: var(--space-5);
-  border: 1px dashed var(--color-accent);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-surface-alt);
   font-family: var(--font-ui);
-}
-
-.waxSeal {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-accent) 80%, black);
 }
 
 /* Марка письма: полная 3D-карточка в углу статьи. */
@@ -184,6 +186,8 @@
   padding: 0;
   border: none;
   background: none;
+  color: inherit;
+  font: inherit;
   text-align: inherit;
   cursor: zoom-in;
 }
@@ -302,4 +306,30 @@
 
 .unsaved p {
   margin: 0 0 var(--space-3);
+}
+
+/* Узкий экран: действия уходят под строку, письму достаётся больше ширины. */
+@media (max-width: 520px) {
+  .row {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .confirm {
+    align-items: flex-start;
+  }
+
+  .confirmText {
+    text-align: left;
+  }
+
+  .letter {
+    padding: 18px 16px;
+  }
+
+  .letterHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
 }

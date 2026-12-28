@@ -1,0 +1,14 @@
+{
+  "block": "Block",
+  "confirm": {
+    "question": "Block {{username}}?",
+    "consequence": "You won't be able to be friends or write to each other. Letters in transit, including yours, will be cancelled."
+  },
+  "list": {
+    "title": "Blocked people",
+    "since": "since {{date}}",
+    "unblock": "Unblock",
+    "unblockOne": "Unblock: {{username}}",
+    "note": "Unblocking doesn't restore the friendship: you'll need to send a new request."
+  }
+}

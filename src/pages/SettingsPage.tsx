@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { usersApi } from '../api'
+import { BlockedUsers } from '../features/blocks'
 import { CityPicker, cityName } from '../features/city'
 import { useSession } from '../features/session'
 import { errorMessage } from '../shared/i18n/apiError'
@@ -133,6 +134,8 @@ export function SettingsPage() {
           <LanguageSwitch onPaper />
         </section>
       ) : null}
+
+      <BlockedUsers />
 
       {error ? (
         <p className={styles.alert} role="alert">

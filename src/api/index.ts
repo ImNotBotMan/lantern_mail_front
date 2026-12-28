@@ -1,6 +1,7 @@
 export { ApiClient, api, socketUrl } from './client'
 export type { RequestOptions, SessionBridge } from './client'
 export { authApi } from './endpoints/auth'
+export { blocksApi } from './endpoints/blocks'
 export { citiesApi } from './endpoints/cities'
 export { conversationsApi } from './endpoints/conversations'
 export { countriesApi } from './endpoints/countries'

@@ -17,12 +17,14 @@ test('список друзей показывает друга и удаляе�
   await expect(page.getByText(friend.username)).toBeVisible()
   await expect(page.getByText(/друзья с/)).toBeVisible()
 
+  await page.getByRole('button', { name: `Ещё: ${friend.username}` }).click()
   await page.getByRole('button', { name: 'Удалить из друзей' }).click()
   await expect(page.getByText(/Летящие письма этой пары будут отменены/)).toBeVisible()
 
   await page.getByRole('button', { name: 'Отмена' }).click()
   await expect(page.getByText(friend.username)).toBeVisible()
 
+  await page.getByRole('button', { name: `Ещё: ${friend.username}` }).click()
   await page.getByRole('button', { name: 'Удалить из друзей' }).click()
   await page.getByRole('button', { name: 'Удалить', exact: true }).click()
 

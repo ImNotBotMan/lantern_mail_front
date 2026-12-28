@@ -31,6 +31,7 @@ tags: [frontend, friends]
 |---|---|---|
 | «Друзья» | `/profile` | мои друзья и заявки ко мне |
 | «Поиск» | `/profile/search` | поиск по имени и мои заявки |
+| «О себе» | `/profile/about` | моя анкета (`module-front-profile`) |
 | «Настройки» | `/profile/settings` | город, язык на телефоне, выход (`module-front-session`) |
 
 Граница между первыми двумя: «Друзья» — кто уже рядом и кто зовёт меня, «Поиск» — кого зову я.
@@ -40,7 +41,7 @@ tags: [frontend, friends]
 Списки — из трёх запросов: `GET /friends`, `GET /friends/requests/incoming`,
 `GET /friends/requests/outgoing`.
 
-- **Друзья** — `username`, с какого момента (`friends_since`, длинная дата через `Intl`),
+- **Друзья** — `username` (ссылка на анкету друга, `module-front-profile`), с какого момента (`friends_since`, длинная дата через `Intl`),
   действие «Удалить из друзей». Удаление подтверждается inline в строке и предупреждает, что
   летящие письма пары будут отменены; `not_found` (друга уже нет) — не ошибка, список просто
   обновляется.

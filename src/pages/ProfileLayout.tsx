@@ -13,7 +13,7 @@ const tabClass = ({ isActive }: { isActive: boolean }) =>
 
 /**
  * Профиль: кто я — всегда сверху, под ним вкладки. «Друзья» — те, кто уже рядом, и заявки ко
- * мне; «Поиск» — кого я зову; «Настройки» — город и выход. Вкладка — адрес, а не состояние.
+ * мне; «Поиск» — кого я зову; «О себе» — моя анкета; «Настройки» — город и выход. Вкладка — адрес, а не состояние.
  */
 export function ProfileLayout() {
   const { t, i18n } = useTranslation('friends')
@@ -42,6 +42,9 @@ export function ProfileLayout() {
         </NavLink>
         <NavLink to={profilePaths.search} preventScrollReset className={tabClass}>
           {t('profile.search')}
+        </NavLink>
+        <NavLink to={profilePaths.about} preventScrollReset className={tabClass}>
+          {t('profile.about')}
         </NavLink>
         <NavLink to={profilePaths.settings} preventScrollReset className={tabClass}>
           {t('profile.settings')}

@@ -318,6 +318,12 @@ export interface Friend {
   friends_since: string
 }
 
+/** Кого заблокировал текущий пользователь (docs/specs/module-blocks.md). */
+export interface BlockedUser {
+  username: string
+  blocked_at: string
+}
+
 export interface IncomingFriendRequest {
   id: string
   sender_username: string

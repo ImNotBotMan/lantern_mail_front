@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ApiError } from '../../api'
@@ -10,9 +10,11 @@ import {
   EmptyState,
   ErrorState,
   LinkButton,
+  MoreMenu,
   Spinner,
   usePhone,
 } from '../../shared/ui'
+import { BlockConfirm, useBlockedUsers } from '../blocks'
 import { Envelope, LetterView } from '../letters'
 import { useSession } from '../session'
 import { ChatComposer } from './ChatComposer'
@@ -46,9 +48,11 @@ function FeedLetter({ letter }: { letter: AnyLetter }) {
  * сервер полем `can_write`; клиент лишь прячет композер у замороженного чата.
  */
 export function ChatFeed({ id }: { id: string }) {
-  const { t } = useTranslation('chats')
+  const { t } = useTranslation(['chats', 'blocks'])
   const { user } = useSession()
   const phone = usePhone()
+  const blocked = useBlockedUsers()
+  const [blocking, setBlocking] = useState(false)
   const {
     data,
     isPending,
@@ -85,6 +89,9 @@ export function ChatFeed({ id }: { id: string }) {
   if (!conversation) return null
 
   const recipient = conversation.is_self ? user?.username : conversation.peer_username
+  const peer = conversation.is_self ? null : conversation.peer_username
+  // Уже заблокированного снова не предлагаем; снимают блокировку в настройках.
+  const canBlock = peer !== null && !blocked.data?.some(({ username }) => username === peer)
   // Сервер отдаёт новые вперёд; в ленте читаем сверху вниз, чтобы последнее было у композера.
   const chronological = [...letters].reverse()
 
@@ -95,7 +102,21 @@ export function ChatFeed({ id }: { id: string }) {
         {conversation.can_write ? null : <Badge tone="muted">{t('list.frozen')}</Badge>}
         {/* На телефоне назад ведёт строка над перепиской. */}
         {phone ? null : <LinkButton to={chatsPaths.list}>{t('chat.back')}</LinkButton>}
+        {canBlock ? (
+          <span className={styles.chatMenu}>
+            <MoreMenu
+              subject={peer}
+              items={[{ label: t('blocks:block'), onSelect: () => setBlocking(true) }]}
+            />
+          </span>
+        ) : null}
       </header>
+
+      {canBlock && blocking ? (
+        <div className={styles.blocking}>
+          <BlockConfirm username={peer} onClose={() => setBlocking(false)} />
+        </div>
+      ) : null}
 
       {isRefetchError ? (
         <p className={styles.alert} role="alert">

@@ -126,7 +126,7 @@ describe('поиск пользователей', () => {
     ['none', ['search.add']],
     ['outgoing_request', ['search.requested', 'search.withdraw']],
     ['incoming_request', ['search.accept', 'search.decline']],
-    ['friend', ['search.unfriend']],
+    ['friend', []],
   ] as const)('для relationship %s показывает действия %j', async (relationship, keys) => {
     searchServer([result(relationship, '55555555-5555-5555-5555-555555555555')])
     const section = await renderSearch()
@@ -174,6 +174,11 @@ describe('поиск пользователей', () => {
 
     await typeQuery(section, 'anna')
     await section.findByText('anna')
+    await userEvent.click(
+      section.getByRole('button', {
+        name: t('actions.moreAbout', 'common').replace('{{subject}}', 'anna'),
+      }),
+    )
     await userEvent.click(section.getByRole('button', { name: t('search.unfriend', 'friends') }))
 
     const question = t('list.unfriendConfirm', 'friends').replace('{{username}}', 'anna')

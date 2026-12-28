@@ -2,6 +2,7 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
 import enAuth from './locales/en/auth.json'
+import enBlocks from './locales/en/blocks.json'
 import enChats from './locales/en/chats.json'
 import enCity from './locales/en/city.json'
 import enCommon from './locales/en/common.json'
@@ -12,6 +13,7 @@ import enLetters from './locales/en/letters.json'
 import enProfile from './locales/en/profile.json'
 import enStamps from './locales/en/stamps.json'
 import ruAuth from './locales/ru/auth.json'
+import ruBlocks from './locales/ru/blocks.json'
 import ruChats from './locales/ru/chats.json'
 import ruCity from './locales/ru/city.json'
 import ruCommon from './locales/ru/common.json'
@@ -39,6 +41,7 @@ export const NAMESPACES = [
   'errors',
   'stamps',
   'profile',
+  'blocks',
 ] as const
 
 export const resources = {
@@ -53,6 +56,7 @@ export const resources = {
     errors: ruErrors,
     stamps: ruStamps,
     profile: ruProfile,
+    blocks: ruBlocks,
   },
   en: {
     common: enCommon,
@@ -65,6 +69,7 @@ export const resources = {
     errors: enErrors,
     stamps: enStamps,
     profile: enProfile,
+    blocks: enBlocks,
   },
 } as const
 

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { ApiError } from '../../api/errors'
 import { errorMessage } from '../../shared/i18n/apiError'
 import { formatDate } from '../../shared/i18n/formatDate'
-import { Button, EmptyState, ErrorState, Spinner } from '../../shared/ui'
+import { Button, EmptyState, ErrorState, MoreMenu, Spinner } from '../../shared/ui'
+import { BlockConfirm } from '../blocks'
 import styles from './FriendsList.module.css'
 import {
   useAcceptFriendRequest,
@@ -26,11 +27,13 @@ function isStaleRequestError(error: unknown): boolean {
 }
 
 export function IncomingRequests() {
-  const { t, i18n } = useTranslation('friends')
+  const { t, i18n } = useTranslation(['friends', 'blocks'])
   const { data, isPending, isError, error, refetch } = useIncomingRequests()
   const accept = useAcceptFriendRequest()
   const decline = useDeclineFriendRequest()
   const [rowError, setRowError] = useState<unknown>(null)
+  /** id заявки, отправителя которой собираются заблокировать. */
+  const [blocking, setBlocking] = useState<string | null>(null)
 
   async function act(action: (requestId: string) => Promise<unknown>, requestId: string) {
     setRowError(null)
@@ -54,7 +57,7 @@ export function IncomingRequests() {
       {data && data.length > 0 ? (
         <ul className={styles.list}>
           {data.map((request) => (
-            <li key={request.id} className={styles.row}>
+            <li key={request.id} className={`${styles.row} ${styles.withMenu}`}>
               <div className={styles.rowMain}>
                 <div className={styles.person}>
                   <span className={styles.username}>{request.sender_username}</span>
@@ -70,21 +73,37 @@ export function IncomingRequests() {
                   </p>
                 ) : null}
               </div>
-              <div className={styles.confirmActions}>
-                <Button
-                  onClick={() => void act(accept.mutateAsync, request.id)}
-                  disabled={accept.isPending || decline.isPending}
-                >
-                  {t('requests.accept')}
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => void act(decline.mutateAsync, request.id)}
-                  disabled={accept.isPending || decline.isPending}
-                >
-                  {t('requests.decline')}
-                </Button>
-              </div>
+              {blocking === request.id ? (
+                <BlockConfirm
+                  username={request.sender_username}
+                  onClose={() => setBlocking(null)}
+                />
+              ) : (
+                <div className={styles.confirmActions}>
+                  <Button
+                    onClick={() => void act(accept.mutateAsync, request.id)}
+                    disabled={accept.isPending || decline.isPending}
+                  >
+                    {t('requests.accept')}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    onClick={() => void act(decline.mutateAsync, request.id)}
+                    disabled={accept.isPending || decline.isPending}
+                  >
+                    {t('requests.decline')}
+                  </Button>
+                  <span className={styles.rowMenu}>
+                    <MoreMenu
+                      subject={request.sender_username}
+                      disabled={accept.isPending || decline.isPending}
+                      items={[
+                        { label: t('blocks:block'), onSelect: () => setBlocking(request.id) },
+                      ]}
+                    />
+                  </span>
+                </div>
+              )}
             </li>
           ))}
         </ul>

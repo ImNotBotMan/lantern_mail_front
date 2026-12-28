@@ -63,6 +63,9 @@ tags: [contract, api]
 Ошибки друзей после миграции — по таблице ниже, включая `incoming_friend_request_exists`,
 `friend_request_not_pending` и `forbidden`.
 
+`/blocks`, `/users/search` и `POST /friends/requests` требуют ревизии Alembic `d4a7e1c93b26`
+(таблица `user_blocks`): без неё они отвечают 500.
+
 Авторизация сверена с живым `/openapi.json` и `backend/app/api/auth.py`: регистрация — 202
 `VerificationRequiredResponse` без токенов, сброс пароля — 204 на любой адрес (живая проверка:
 неизвестный адрес — 204, невалидный — 422 `validation_error`), недоступный Firebase — 502
@@ -332,11 +335,15 @@ letter.sent | letter.delivered | letter.read →
 | `POST /friends/requests/{id}/accept` | — | 200 `Friend` |
 | `POST /friends/requests/{id}/decline` | — | 204 |
 | `DELETE /friends/requests/{id}` | — | 204 (отозвать свою заявку) |
+| `GET /blocks` | — | 200 `BlockedUser[]`, сначала новые |
+| `PUT /blocks/{username}` | — | 204; повтор безвреден |
+| `DELETE /blocks/{username}` | — | 204 (снять свою блокировку; её нет — 404) |
 
 ```
 Friend                  { username, friends_since }            // friends_since = accepted_at
 IncomingFriendRequest   { id, sender_username, created_at }
 OutgoingFriendRequest   { id, recipient_username, created_at }
+BlockedUser             { username, blocked_at }
 UserSearchResult        { username, relationship, request_id | null }
 ```
 

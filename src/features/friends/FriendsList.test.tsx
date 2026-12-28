@@ -59,8 +59,15 @@ async function renderFriends() {
   return within(section)
 }
 
-async function confirmRemoval(list: ReturnType<typeof within>) {
+/** «Удалить из друзей» лежит в меню «•••» строки. */
+async function askToUnfriend(list: ReturnType<typeof within>, username = 'anna') {
+  const more = t('actions.moreAbout', 'common').replace('{{subject}}', username)
+  await userEvent.click(list.getByRole('button', { name: more }))
   await userEvent.click(list.getByRole('button', { name: t('list.unfriend', 'friends') }))
+}
+
+async function confirmRemoval(list: ReturnType<typeof within>) {
+  await askToUnfriend(list)
   await userEvent.click(list.getByRole('button', { name: t('list.unfriendConfirmYes', 'friends') }))
 }
 
@@ -128,7 +135,7 @@ describe('удаление из друзей', () => {
     const list = await renderFriends()
     await list.findByText('anna')
 
-    await userEvent.click(list.getByRole('button', { name: t('list.unfriend', 'friends') }))
+    await askToUnfriend(list)
 
     const question = t('list.unfriendConfirm', 'friends').replace('{{username}}', 'anna')
     expect(list.getByText(question)).toBeInTheDocument()

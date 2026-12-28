@@ -58,6 +58,7 @@ test('поиск находит пользователя, дружба скла�
   const meSearch = section(page, 'Поиск друзей')
   await meSearch.getByLabel('Найти по имени').fill(other.username)
   const meRow = meSearch.locator('li').filter({ hasText: other.username })
+  await meRow.getByRole('button', { name: `Ещё: ${other.username}` }).click()
   await expect(meRow.getByRole('button', { name: 'Удалить из друзей' })).toBeVisible()
 })
 

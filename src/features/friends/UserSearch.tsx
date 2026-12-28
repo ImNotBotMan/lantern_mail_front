@@ -5,7 +5,8 @@ import { useLocation } from 'react-router-dom'
 import { ApiError } from '../../api/errors'
 import type { UserSearchResult } from '../../api/types'
 import { errorMessage } from '../../shared/i18n/apiError'
-import { Badge, Button, EmptyState, ErrorState, Field, Spinner } from '../../shared/ui'
+import { Badge, Button, EmptyState, ErrorState, Field, MoreMenu, Spinner } from '../../shared/ui'
+import { BlockConfirm } from '../blocks'
 import styles from './FriendsList.module.css'
 import {
   useAcceptFriendRequest,
@@ -30,14 +31,14 @@ function isStaleRelationshipError(error: unknown): boolean {
 }
 
 function SearchResultRow({ result }: { result: UserSearchResult }) {
-  const { t } = useTranslation('friends')
+  const { t } = useTranslation(['friends', 'blocks'])
   const send = useSendFriendRequest()
   const withdraw = useWithdrawFriendRequest()
   const accept = useAcceptFriendRequest()
   const decline = useDeclineFriendRequest()
   const unfriend = useUnfriend()
 
-  const [confirming, setConfirming] = useState(false)
+  const [confirming, setConfirming] = useState<'unfriend' | 'block' | null>(null)
   const [rowError, setRowError] = useState<unknown>(null)
 
   const mutating =
@@ -69,7 +70,7 @@ function SearchResultRow({ result }: { result: UserSearchResult }) {
         )
       case 'outgoing_request':
         return (
-          <div className={styles.confirmActions}>
+          <>
             <Badge>{t('search.requested')}</Badge>
             <Button
               variant="secondary"
@@ -78,11 +79,11 @@ function SearchResultRow({ result }: { result: UserSearchResult }) {
             >
               {t('search.withdraw')}
             </Button>
-          </div>
+          </>
         )
       case 'incoming_request':
         return (
-          <div className={styles.confirmActions}>
+          <>
             <Button
               disabled={mutating}
               onClick={() => void act(() => accept.mutateAsync(result.request_id ?? ''))}
@@ -96,44 +97,22 @@ function SearchResultRow({ result }: { result: UserSearchResult }) {
             >
               {t('search.decline')}
             </Button>
-          </div>
+          </>
         )
       case 'friend':
-        if (confirming) {
-          return (
-            <div className={styles.confirm}>
-              <p className={styles.confirmText}>
-                {t('list.unfriendConfirm', { username: result.username })}
-              </p>
-              <div className={styles.confirmActions}>
-                <Button
-                  variant="danger"
-                  disabled={mutating}
-                  onClick={() => void act(() => unfriend.mutateAsync(result.username))}
-                >
-                  {t('list.unfriendConfirmYes')}
-                </Button>
-                <Button
-                  variant="secondary"
-                  disabled={mutating}
-                  onClick={() => setConfirming(false)}
-                >
-                  {t('common:actions.cancel')}
-                </Button>
-              </div>
-            </div>
-          )
-        }
-        return (
-          <Button variant="danger" onClick={() => setConfirming(true)}>
-            {t('search.unfriend')}
-          </Button>
-        )
+        return null
     }
   }
 
+  const menu = [
+    ...(result.relationship === 'friend'
+      ? [{ label: t('search.unfriend'), onSelect: () => setConfirming('unfriend') }]
+      : []),
+    { label: t('blocks:block'), onSelect: () => setConfirming('block') },
+  ]
+
   return (
-    <li className={styles.row}>
+    <li className={`${styles.row} ${styles.withMenu}`}>
       <div className={styles.rowMain}>
         <span className={styles.username}>{result.username}</span>
         {rowError ? (
@@ -142,7 +121,34 @@ function SearchResultRow({ result }: { result: UserSearchResult }) {
           </p>
         ) : null}
       </div>
-      {actions()}
+      {confirming === 'block' ? (
+        <BlockConfirm username={result.username} onClose={() => setConfirming(null)} />
+      ) : confirming === 'unfriend' && result.relationship === 'friend' ? (
+        <div className={styles.confirm}>
+          <p className={styles.confirmText}>
+            {t('list.unfriendConfirm', { username: result.username })}
+          </p>
+          <div className={styles.confirmActions}>
+            <Button
+              variant="danger"
+              disabled={mutating}
+              onClick={() => void act(() => unfriend.mutateAsync(result.username))}
+            >
+              {t('list.unfriendConfirmYes')}
+            </Button>
+            <Button variant="secondary" disabled={mutating} onClick={() => setConfirming(null)}>
+              {t('common:actions.cancel')}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className={styles.confirmActions}>
+          {actions()}
+          <span className={styles.rowMenu}>
+            <MoreMenu subject={result.username} disabled={mutating} items={menu} />
+          </span>
+        </div>
+      )}
     </li>
   )
 }

@@ -6,17 +6,17 @@ import { ApiError } from '../../api/errors'
 import type { Friend } from '../../api/types'
 import { errorMessage } from '../../shared/i18n/apiError'
 import { formatDate } from '../../shared/i18n/formatDate'
-import { Button, MoreMenu, usePhone } from '../../shared/ui'
+import { Button, MoreMenu } from '../../shared/ui'
+import { BlockConfirm } from '../blocks'
 import styles from './FriendsList.module.css'
 import { profilePaths } from './paths'
 import { useUnfriend } from './useUnfriend'
 
 export function FriendRow({ friend }: { friend: Friend }) {
-  const { t, i18n } = useTranslation('friends')
+  const { t, i18n } = useTranslation(['friends', 'blocks'])
   const unfriend = useUnfriend()
-  const phone = usePhone()
 
-  const [confirming, setConfirming] = useState(false)
+  const [confirming, setConfirming] = useState<'unfriend' | 'block' | null>(null)
   const [error, setError] = useState<unknown>(null)
 
   async function remove() {
@@ -30,7 +30,7 @@ export function FriendRow({ friend }: { friend: Friend }) {
   }
 
   return (
-    <li className={phone && !confirming ? `${styles.row} ${styles.rowInline}` : styles.row}>
+    <li className={!confirming ? `${styles.row} ${styles.rowInline}` : styles.row}>
       <div className={styles.rowMain}>
         <div className={styles.person}>
           <Link to={profilePaths.friend(friend.username)} className={styles.username}>
@@ -47,7 +47,9 @@ export function FriendRow({ friend }: { friend: Friend }) {
         ) : null}
       </div>
 
-      {confirming ? (
+      {confirming === 'block' ? (
+        <BlockConfirm username={friend.username} onClose={() => setConfirming(null)} />
+      ) : confirming === 'unfriend' ? (
         <div className={styles.confirm}>
           <p className={styles.confirmText}>
             {t('list.unfriendConfirm', { username: friend.username })}
@@ -58,22 +60,21 @@ export function FriendRow({ friend }: { friend: Friend }) {
             </Button>
             <Button
               variant="secondary"
-              onClick={() => setConfirming(false)}
+              onClick={() => setConfirming(null)}
               disabled={unfriend.isPending}
             >
               {t('common:actions.cancel')}
             </Button>
           </div>
         </div>
-      ) : phone ? (
+      ) : (
         <MoreMenu
           subject={friend.username}
-          items={[{ label: t('list.unfriend'), onSelect: () => setConfirming(true) }]}
+          items={[
+            { label: t('list.unfriend'), onSelect: () => setConfirming('unfriend') },
+            { label: t('blocks:block'), onSelect: () => setConfirming('block') },
+          ]}
         />
-      ) : (
-        <Button variant="danger" onClick={() => setConfirming(true)}>
-          {t('list.unfriend')}
-        </Button>
       )}
     </li>
   )

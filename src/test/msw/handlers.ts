@@ -366,6 +366,10 @@ export const handlers = [
 
   http.get(`${BASE}/stamps`, () => HttpResponse.json(stamps)),
 
+  http.get(`${BASE}/blocks`, () => HttpResponse.json([])),
+  http.put(`${BASE}/blocks/:username`, () => new HttpResponse(null, { status: 204 })),
+  http.delete(`${BASE}/blocks/:username`, () => new HttpResponse(null, { status: 204 })),
+
   http.get(`${BASE}/friends`, () => HttpResponse.json([friend])),
   http.delete(`${BASE}/friends/:username`, () => new HttpResponse(null, { status: 204 })),
   http.get(`${BASE}/friends/requests/incoming`, () => HttpResponse.json([incomingRequest])),

@@ -11,6 +11,9 @@ import type {
   IncomingLetterPreview,
   LetterResponse,
   OutgoingFriendRequest,
+  OwnProfile,
+  ProfileOptions,
+  PublicProfile,
   Stamp,
   TokenResponse,
   UserResponse,
@@ -181,6 +184,48 @@ export const searchResult: UserSearchResult = {
   request_id: null,
 }
 
+const interests = [
+  { code: 'books', name_ru: 'Книги', name_en: 'Books' },
+  { code: 'films', name_ru: 'Кино', name_en: 'Films' },
+  { code: 'tea', name_ru: 'Чай', name_en: 'Tea' },
+  { code: 'cats', name_ru: 'Кошки', name_en: 'Cats' },
+]
+
+export const profileOptions: ProfileOptions = {
+  interest_groups: [{ code: 'all', name_ru: 'Разное', name_en: 'Various', interests }],
+  languages: [
+    { code: 'ru', name_ru: 'Русский', name_en: 'Russian' },
+    { code: 'en', name_ru: 'Английский', name_en: 'English' },
+  ],
+}
+
+export const emptyProfile: OwnProfile = {
+  age: null,
+  birth_date: null,
+  interests: [],
+  languages: [],
+  about: null,
+  visible_to_friends: false,
+}
+
+export const myProfile: OwnProfile = {
+  age: 30,
+  birth_date: '1996-04-12',
+  interests: ['tea', 'books', 'cats'],
+  languages: ['en', 'ru'],
+  about: 'Пишу по вечерам',
+  visible_to_friends: false,
+}
+
+export const annaProfile: PublicProfile = {
+  username: 'anna',
+  city: petersburg,
+  age: 31,
+  interests: ['cats', 'tea', 'books'],
+  languages: ['ru'],
+  about: 'Расскажи, что видно из окна',
+}
+
 /** Диалог с другом: последнее письмо — текстом. */
 export const annaChat: ConversationCard = {
   id: 'aaaaaaaa-0000-0000-0000-000000000001',
@@ -258,6 +303,12 @@ export const handlers = [
     const city = cities.find((item) => item.id === city_id) ?? null
     return HttpResponse.json({ ...me, city, city_changed_at: '2026-02-01T12:00:00Z' })
   }),
+  http.get(`${BASE}/profile-options`, () => HttpResponse.json(profileOptions)),
+  http.get(`${BASE}/users/me/profile`, () => HttpResponse.json(myProfile)),
+  http.patch(`${BASE}/users/me/profile`, async ({ request }) =>
+    HttpResponse.json({ ...myProfile, ...((await request.json()) as object) }),
+  ),
+  http.get(`${BASE}/users/:username/profile`, () => HttpResponse.json(annaProfile)),
   http.get(`${BASE}/cities`, ({ request }) => {
     const country = new URL(request.url).searchParams.get('country')
     return HttpResponse.json(

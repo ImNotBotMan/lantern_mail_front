@@ -21,6 +21,7 @@ const READING_SCREENS = [
   { path: '/letters/:id', fallback: deskPath },
   { path: '/letters/:id/edit', fallback: deskPath },
   { path: '/chats/:id', fallback: chatsPaths.list },
+  { path: '/profile/friends/:username', fallback: profilePaths.friends },
   { path: '/collection/new', fallback: '/collection' },
   { path: '/collection/new/:id', fallback: '/collection' },
 ]

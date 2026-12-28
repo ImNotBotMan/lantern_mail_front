@@ -209,6 +209,47 @@ export interface UserResponse {
   city_changed_at: string | null
 }
 
+/** Вариант ответа в анкете: интерес или язык. */
+export interface ProfileOption {
+  code: string
+  name_ru: string
+  name_en: string
+}
+
+export interface InterestGroup extends ProfileOption {
+  interests: ProfileOption[]
+}
+
+export interface ProfileOptions {
+  interest_groups: InterestGroup[]
+  languages: ProfileOption[]
+}
+
+/** Что видно на открытке анкеты. Интересы и языки — коды каталога в порядке выбора. */
+export interface ProfileCardData {
+  /** Полных лет; считает сервер. */
+  age: number | null
+  interests: string[]
+  languages: string[]
+  about: string | null
+}
+
+/** Анкета друга: даты рождения в ней нет. */
+export interface PublicProfile extends ProfileCardData {
+  username: string
+  /** Город из профиля друга; `null` — не выбран. */
+  city: City | null
+}
+
+export interface OwnProfile extends ProfileCardData {
+  /** `YYYY-MM-DD`; видна только владельцу. */
+  birth_date: string | null
+  visible_to_friends: boolean
+}
+
+/** Меняются только переданные поля; `null` и `[]` очищают. */
+export type ProfileUpdate = Partial<Omit<OwnProfile, 'age'>>
+
 export interface LetterCreate {
   recipient_username?: string | null
   body?: string
@@ -329,6 +370,10 @@ export type ApiErrorCode =
   | 'generation_in_progress'
   | 'generation_not_found'
   | 'generation_not_ready'
+  | 'invalid_interests'
+  | 'invalid_languages'
+  | 'about_too_long'
+  | 'invalid_birth_date'
   | 'validation_error'
 
 /** Коды, которые порождает сам клиент: сервер их не присылает. */

@@ -9,6 +9,7 @@ import enDesk from './locales/en/desk.json'
 import enErrors from './locales/en/errors.json'
 import enFriends from './locales/en/friends.json'
 import enLetters from './locales/en/letters.json'
+import enProfile from './locales/en/profile.json'
 import enStamps from './locales/en/stamps.json'
 import ruAuth from './locales/ru/auth.json'
 import ruChats from './locales/ru/chats.json'
@@ -18,6 +19,7 @@ import ruDesk from './locales/ru/desk.json'
 import ruErrors from './locales/ru/errors.json'
 import ruFriends from './locales/ru/friends.json'
 import ruLetters from './locales/ru/letters.json'
+import ruProfile from './locales/ru/profile.json'
 import ruStamps from './locales/ru/stamps.json'
 
 export const SUPPORTED_LANGUAGES = ['ru', 'en'] as const
@@ -36,6 +38,7 @@ export const NAMESPACES = [
   'city',
   'errors',
   'stamps',
+  'profile',
 ] as const
 
 export const resources = {
@@ -49,6 +52,7 @@ export const resources = {
     city: ruCity,
     errors: ruErrors,
     stamps: ruStamps,
+    profile: ruProfile,
   },
   en: {
     common: enCommon,
@@ -60,6 +64,7 @@ export const resources = {
     city: enCity,
     errors: enErrors,
     stamps: enStamps,
+    profile: enProfile,
   },
 } as const
 

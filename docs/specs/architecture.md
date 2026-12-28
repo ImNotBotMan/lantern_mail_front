@@ -55,6 +55,7 @@ src/
   Правила перехода — в `module-front-i18n-ui`, раздел «Стили и переход на Tailwind».
 - **`module-front-chats`** — чаты: список диалогов, лента диалога, ответ в чате и realtime-канал
   (WebSocket поверх шины событий бэкенда).
+- **`module-front-profile`** — анкета: своя, форма и анкета друга.
 - **`module-front-city`** — справочник городов, выбор и смена города, путь письма.
 - **`module-front-friends`** — поиск, заявки, список друзей, unfriend.
 - **`module-front-i18n-ui`** — локализация и базовые визуальные примитивы; прикладных
@@ -88,7 +89,8 @@ src/
 7. **URL — состояние экрана.** Списки, письма, диалоги и коллекция адресуемы: `/` (стол),
    `/inbox`, `/sent`, `/letters/:id`, `/chats`, `/chats/:id`, `/collection`, `/collection/new`,
    `/collection/new/:id`,
-   `/profile`, `/profile/search`, `/profile/settings`,
+   `/profile`, `/profile/search`, `/profile/about`, `/profile/about/edit`, `/profile/settings`,
+   `/profile/friends/:username`,
    `/login`, `/register`, `/forgot-password`.
 
 ## Решения

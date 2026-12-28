@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
 import { ApiError } from '../../api/errors'
 import type { Friend } from '../../api/types'
@@ -7,6 +8,7 @@ import { errorMessage } from '../../shared/i18n/apiError'
 import { formatDate } from '../../shared/i18n/formatDate'
 import { Button, MoreMenu, usePhone } from '../../shared/ui'
 import styles from './FriendsList.module.css'
+import { profilePaths } from './paths'
 import { useUnfriend } from './useUnfriend'
 
 export function FriendRow({ friend }: { friend: Friend }) {
@@ -31,7 +33,9 @@ export function FriendRow({ friend }: { friend: Friend }) {
     <li className={phone && !confirming ? `${styles.row} ${styles.rowInline}` : styles.row}>
       <div className={styles.rowMain}>
         <div className={styles.person}>
-          <span className={styles.username}>{friend.username}</span>
+          <Link to={profilePaths.friend(friend.username)} className={styles.username}>
+            {friend.username}
+          </Link>
           <span className={styles.since}>
             {t('list.since', { date: formatDate(friend.friends_since, i18n.language) })}
           </span>

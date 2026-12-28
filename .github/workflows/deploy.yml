@@ -1,0 +1,55 @@
+name: Deploy
+
+# Ветка prod = то, что открывается на сайте. Влили PR в prod — сайт обновился.
+# Настройка, порядок и откат — docs/deploy.md в репозитории сервера
+on:
+  push:
+    branches: [prod]
+
+permissions:
+  contents: read
+
+# Выкладку не прерываем на середине: следующая ждёт
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # Ключ умеет одно: принять архив и заменить файлы сайта (deploy.sh web на сервере)
+      - name: Выкладка на сервер
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          LOGIN: ${{ secrets.DEPLOY_USER }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for name in HOST LOGIN KEY KNOWN_HOSTS; do
+            [ -n "${!name}" ] || { echo "::error::Не задан секрет выкладки ($name)"; exit 1; }
+          done
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          tar -czf - -C dist . | ssh -i ~/.ssh/deploy \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+            "$LOGIN@$HOST" "$GITHUB_SHA"

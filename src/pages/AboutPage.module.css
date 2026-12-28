@@ -1,0 +1,36 @@
+.section {
+  margin-top: var(--space-5);
+}
+
+.fill {
+  margin-top: var(--space-4);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.back {
+  margin-top: var(--space-5);
+}

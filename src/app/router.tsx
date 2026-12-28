@@ -5,11 +5,14 @@ import { AppLayout } from './layout/AppLayout'
 import { AuthLayout } from './layout/AuthLayout'
 import { profilePaths } from '../features/friends/paths'
 import { CityRequired, GuestOnly, RequireAuth } from '../features/session'
+import { AboutEditPage } from '../pages/AboutEditPage'
+import { AboutPage } from '../pages/AboutPage'
 import { ChatPage } from '../pages/ChatPage'
 import { ChatsPage } from '../pages/ChatsPage'
 import { CityPage } from '../pages/CityPage'
 import { CollectionPage } from '../pages/CollectionPage'
 import { DeskPage } from '../pages/DeskPage'
+import { FriendProfilePage } from '../pages/FriendProfilePage'
 import { FriendSearchPage } from '../pages/FriendSearchPage'
 import { FriendsPage } from '../pages/FriendsPage'
 import { InboxPage } from '../pages/InboxPage'
@@ -60,9 +63,12 @@ export const routes: RouteObject[] = [
                 children: [
                   { index: true, element: <FriendsPage /> },
                   { path: 'search', element: <FriendSearchPage /> },
+                  { path: 'about', element: <AboutPage /> },
+                  { path: 'about/edit', element: <AboutEditPage /> },
                   { path: 'settings', element: <SettingsPage /> },
                 ],
               },
+              { path: 'profile/friends/:username', element: <FriendProfilePage /> },
               // Прежние адреса: закладки и ссылки не должны ломаться
               { path: 'friends', element: <Navigate to={profilePaths.friends} replace /> },
               { path: 'account', element: <Navigate to={profilePaths.settings} replace /> },

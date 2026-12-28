@@ -113,6 +113,24 @@ tags: [contract, api]
 | `GET /cities` | — ? `country=XX` | 200 `City[]` — с фильтром города одной страны, без него весь справочник по алфавиту |
 | `GET /countries` | — | 200 `Country[]` — страны, в которых есть города справочника |
 
+**Анкета.** Правила — `docs/profile.md` монорепозитория.
+
+| Метод и путь | Тело запроса | Успех |
+|---|---|---|
+| `GET /profile-options` | — | 200 `ProfileOptions` |
+| `GET /users/me/profile` | — | 200 `OwnProfile`; незаполненная — с пустыми полями |
+| `PATCH /users/me/profile` | JSON, хотя бы одно из `{ interests, languages, about, birth_date, visible_to_friends }` | 200 `OwnProfile` |
+| `GET /users/{username}/profile` | — | 200 `PublicProfile`; закрытая, пустая и чужая без дружбы — 404 |
+
+```
+ProfileOption  { code, name_ru, name_en }
+ProfileOptions { interest_groups: (ProfileOption & { interests: ProfileOption[] })[], languages: ProfileOption[] }
+PublicProfile  { username, city: City | null, age | null, interests: code[], languages: code[], about | null }
+OwnProfile     { age | null, birth_date | null, interests, languages, about | null, visible_to_friends }
+```
+
+`[]` очищает список, `null` — «О себе» и дату рождения; поле, которого нет в запросе, не меняется.
+
 Логин — единственный эндпоинт с form-encoded телом (так его отдаёт `OAuth2PasswordRequestForm`);
 остальные — JSON.
 
@@ -345,7 +363,7 @@ UserSearchResult        { username, relationship, request_id | null }
 | 403 | `forbidden`, `email_not_verified` |
 | 404 | `not_found`, `user_not_found`, `friend_request_not_found`, `generation_not_found` |
 | 409 | `email_taken`, `email_registered`, `username_taken`, `username_already_set`, `not_friends`, `already_friends`, `friend_request_exists`, `incoming_friend_request_exists`, `friend_request_not_pending`, `invalid_state`, `letter_empty`, `recipient_missing`, `city_change_too_soon`, `sender_city_missing`, `recipient_city_missing`, `not_enough_stamps`, `generation_in_progress`, `generation_not_ready` |
-| 422 | `recipient_not_found`, `friend_request_to_self`, `city_not_found`, `stamp_not_found`, `validation_error` (с `details`) |
+| 422 | `recipient_not_found`, `friend_request_to_self`, `city_not_found`, `stamp_not_found`, `invalid_interests`, `invalid_languages`, `about_too_long`, `invalid_birth_date`, `validation_error` (с `details`) |
 | 429 | `generation_quota_exceeded` |
 | 503 | `generation_unavailable` (выключена), `generation_busy` (дневной предел расходов) |
 | 502 | `identity_unavailable` — Firebase недоступен (вход, регистрация, сброс пароля) |

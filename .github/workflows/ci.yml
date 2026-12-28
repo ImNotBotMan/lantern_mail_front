@@ -7,6 +7,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Эти же проверки проходит выкладка (deploy.yml)
+  workflow_call:
 
 # Новый коммит в ту же ветку отменяет предыдущий прогон: PR не ждёт устаревшую сборку
 concurrency:
